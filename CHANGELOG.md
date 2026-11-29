@@ -1,5 +1,110 @@
 # Changelog
 
+## 7.0 — 2026-11-29
+
+The Orange Pi 5 Plus edition, **Plaid Pi Plus 7.0**: **Pure Audio**, the board as a quiet music player for a USB DAC that you
+run from a phone, and eight USB driver patches that bring the kernel's error recovery for USB audio up to current Linux. KDE Plasma 6.6 on Mesa's open Panthor GPU driver, Ubuntu 26.04 packages,
+kernel `6.1.191-vendor-rk35xx` (tag `pi-desktop-7.0`: 6.5's tree with patches 0029–0040 added). One image,
+`Plaid-Pi-Plus-7.0-orangepi5-plus.img.zst` (1.34 GiB). The Orange Pi 5B and 5 stay on 6.0. Checked on an Orange Pi 5 Plus:
+164 of 164 first-boot checks on the board, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop), and 137 of 137 checks of the image file.
+
+### Added
+- **Pure Audio** (the Pure Audio menu entry, or `pure-audio on`). The desktop closes, with no restart, and the board plays
+  your music to a USB DAC with mpv straight to the DAC: no PipeWire, no volume control on the board, no resampling when
+  the DAC takes the file's rate, gapless, from copies of the coming tracks in memory. You browse (folders, albums, artists; Refresh
+  picks up music just added), queue and control it from a phone or tablet at `http://<board>:8930/`; the page names the
+  DAC it plays to. The page shows BIT-PERFECT when nothing on the board changes
+  the samples, or says what changed: a rate the DAC does not take, a 24-bit file sent as 16-bit, a lossy or DSD file,
+  the DAC's own volume turned down or muted. It cannot see the USB link, the cable or what the DAC does. The music
+  comes from NFS shares (`pure-audio share NAS:/volume1/Music`: read-only, several at once, mounted on first use so the
+  board boots without the NAS; Synology's `#recycle`, `#snapshot` and `@eaDir` folders are left out). While it plays,
+  Wi-Fi is off when Ethernet carries the connection, Bluetooth is off, the player is pinned to one big core at real-time
+  priority with the DAC's USB interrupt on the same core, no desktop audio server starts even when someone logs in, and
+  the fan stays off until the chip reaches 70 °C (off again below 60 °C). The page's Desktop button switches back; Restart restarts
+  the board to the desktop, also when Pure Audio is set to start at power-on (`pure-audio boot on`); Shut down turns it
+  off. It is set up for the account made at first login and starts nothing by itself. "Pure Audio Guide.pdf" in that
+  account's Documents folder has every step. The page has no password: anyone on your home network can use it
+  (SECURITY.md). With a WiiM's address set (`WIIM_IP` in /etc/default/pure-audio), the page can also have that WiiM fetch
+  and play the files over the network.
+  What was tested, all on one Orange Pi 5 Plus: on 2026-11-20/21, before the release builds, the player's output
+  captured through a loopback device on the board was bit-identical to the files for 16/44.1, 16/48, 24/88.2 (ALAC),
+  24/96, 24/176.4 (AIFF) and 24/192 (FLAC, WAV), across gapless track changes and a 16→24-bit change; 32-bit float files
+  come out exactly as FFmpeg converts them. Nothing was measured after the board's USB port. On 2026-11-27, with 7.0's
+  kernel and a pre-release copy of the player, a USB-to-optical (S/PDIF) adapter on the USB-C port fed an Emotiva XMC-1
+  for about 2½ hours of 24/192 and 16/44.1: the page showed BIT-PERFECT, the XMC-1 showed the file's rate and playback was
+  gapless. Two drops were heard in the first session, while a monitoring script logged in every minute and each login
+  started the desktop audio server; with no logins none was heard, and Pure Audio now keeps that server off. That
+  adapter takes no 88.2 or 176.4 kHz: such files are resampled, and the page says so. Into a WiiM Ultra's optical input
+  16/44.1 played; 24/192 was silent or dropped out with the optical cable at hand, and played when its plug was held in
+  place. The release build itself (2026-11-29) played 24/96 and 16/44.1 into a WiiM Ultra's optical input with the badge green, and the build before it, with the same player, 24/192 and 16/44.1 with a gapless track change and an album switched mid-song (by ear; nothing measured at the cable).
+- **"Playing DVDs and Blu-rays.pdf"** in the first account's Documents folder: turning on disc support, playing a disc,
+  the region, the keys.
+
+### Fixed
+- **The first login when the location lookup is refused.** Armbian's first login looks the time zone up from your public
+  IP address; the lookup service now answers "Rate limit exceeded", and the first login then set the time zone to "null",
+  enabled every locale and spent many minutes generating them, so it looked hung (and a restart left the board without its
+  desktop). 7.0 asks for the time zone in a short menu (US zones, UK and Ireland, Central Europe, China, Taiwan, Japan,
+  Australia East, UTC, or the full list) and keeps English (US), changed later in System Settings. No location lookup:
+  the first-login questions contact nothing. 6.5 and 6.0 still have it: KNOWN-ISSUES BOOT-4.
+- **USB audio after a missed packet** (kernel 0030–0037). After a Missed Service Error followed by a ring underrun, the
+  6.1 xHCI driver skipped every queued isochronous transfer, and USB audio lost packets with no ALSA xrun to show for it.
+  Seven mainline fixes (6.11 to 6.15) are backported, with one 6.1-only fix (0037); this failure was found by reading the
+  driver, not seen on the board. The 5 Plus's controller still reports short bursts of 10 to 12 missed intervals, at
+  track skips, album loads and once at a track change, before and after the patches alike; nothing was heard at those
+  moments, and the seven track changes inside the 24/192 albums were clean.
+- **Blu-ray discs** (Cinemosk). Java menus need the full Java 21 runtime: 6.5's "Disc support" installed the headless
+  one, and a Java menu stayed black (6.5 boards: KNOWN-ISSUES). A disc now plays from its mounted copy instead of the raw
+  drive (a Java menu read from the raw drive never loaded), the region follows the time zone (libbluray's default, region
+  B, refused a region-A disc), the pop-up and top-menu keys show on screen when a disc starts, and an encrypted disc gets a
+  message instead of "couldn't open". Plaid Pi includes nothing to decrypt commercial DRM Blu-rays.
+- **The 5 Plus's fan no longer stops and starts** (kernel 0038–0040). The fan table ran it at a speed a small fan cannot
+  hold (PWM 50) from 50 °C and at an audible one (100) from 55 °C, with no margin between stepping up and down, and the
+  board idles at 51 to 57 °C: the fan stopped and started every few seconds. Now: one quiet speed (75) from 45 °C, the next
+  steps only under load (100 from 60 °C, full speed from 70 °C as before), a 5 °C margin before stepping down, and a
+  one-second start-up pulse, because a small fan can hold a speed it cannot start at. Measured on one board with one
+  2-pin fan: steady at 49 to 53 °C idle; 61 to 63 °C with all eight cores busy, the CPU at full speed. Unloading the fan
+  driver also crashed the kernel's temperature monitor (a missing unregister in Rockchip's driver); fixed. KNOWN-ISSUES
+  HW-2 has what to expect with other fans.
+- **The 5 Plus's eMMC pins** (kernel 0029). Its device tree enables the eMMC controller without the pin settings, so the
+  eMMC was found only when the boot loader had set them. 0029 adds them. On the test board a module is found at HS400
+  Enhanced Strobe (233 GiB); installing Plaid Pi to it is still untested (HW-2).
+- **Boot firmware** (5 Plus): Rockchip's DDR init v1.24 and BL31 v1.56, with Rockchip's high-temperature memory-refresh
+  change; four CPU/NPU voltage errors no longer appear at boot.
+
+### Changed
+- **PipeWire 1.6.12** (was 1.6.10): upstream's bugfix release, among them the pulse server's ring-buffer wrap (#5601),
+  link permission checks, data-loop and thread-loop start/stop races, a JACK shutdown deadlock, and ALSA plugin and
+  GStreamer fixes, plus 1.6.11's (Bluetooth fixes, an ALSA drain fix). The CVE-2026-14330 patch is kept. WirePlumber
+  stays 0.5.18. Listened to on the 5 Plus's desktop (Rhythmbox, to a USB S/PDIF adapter): nothing wrong heard.
+- **USB S/PDIF adapters start on "Digital Stereo"** on the desktop. PipeWire listed a USB-to-optical adapter as "Analog
+  Stereo" first, though it has no analog output. A WirePlumber rule now prefers Digital Stereo for USB adapters named
+  S/PDIF (keeping an input if the adapter has one); the sound is the same either way, and a profile you pick by hand
+  is still remembered.
+- **Ubuntu's updates up to 2026-11-28**, 89 packages besides PipeWire: most of KDE Plasma to 6.6.7 (was 6.6.6), fwupd 2.1.6,
+  NetworkManager, ALSA's library, Kerberos, SQLite, tzdata 2026f. Plasma 6.6.7 brings Qt's location module with it.
+- **A smaller image.** Firmware for chips this kernel has no driver for (Qualcomm phone SoCs, Wi-Fi 7 cards, other SoCs'
+  video and DSP firmware) and the kernel package's second copy of every device tree are left out, about 536 MB on disk;
+  dpkg keeps them out on updates. Every Wi-Fi, Bluetooth and network family this kernel drives stays.
+- **Armbian's "agentic desktop" stays out.** Armbian now publishes a Hyprland desktop with an AI-agent panel and, for
+  every release including Ubuntu 26.04, the claude-code, codex and grok-cli packages for it. An apt pin keeps all of them
+  from apt.armbian.com; anyone who wants one of those tools can get it from its maker.
+
+- **No more connection check to Ubuntu.** NetworkManager asked `connectivity-check.ubuntu.com`, over plain HTTP, whether the
+  board was online, when a network connected and every few minutes after, so Ubuntu saw the board's public IP address
+  each time. 7.0 switches the check off. A hotel or café Wi-Fi login page is no longer detected by itself: open a browser
+  to reach it. PRIVACY.md says how to switch it off on 6.5 and earlier, and how to turn it back on.
+- **Each board makes its own self-signed certificate.** Ubuntu's ssl-cert package made one while the image was built, so
+  until 6.5 every board had the same one, private key included; nothing in the image uses it. 7.0 boards make their own
+  on the first boot, as they already did their SSH keys.
+
+### Known
+- **To start the 5 Plus after Shut down, switch its power off and on.** Its power button turns the board off but does
+  not wake it.
+- **Wi-Fi and Ethernet on the same network** (NET-3): seen once on the 5 Plus. With Wi-Fi connected, the board answered
+  for its new wired address on its Wi-Fi interface too; five minutes later the wired port had no routes and the traffic
+  went over Wi-Fi. Under investigation. On a wired board, leaving Wi-Fi off (the first login's default) avoids it.
+
 ## 6.5 — 2026-11-17
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 6.5**. KDE Plasma 6.6 on Mesa's open Panthor GPU driver, Ubuntu 26.04

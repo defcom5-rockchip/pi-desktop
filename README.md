@@ -1,15 +1,15 @@
 # Plaid Pi (formerly Pi-Desktop)
 ### The Orange Pi 5, 5B and 5 Plus, as a desktop computer.
 
-**Plaid Pi Plus 6.5** (Orange Pi 5 Plus) · **Plaid Pi 6.0** (Orange Pi 5B and 5) · [Download](#download) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
+**Plaid Pi Plus 7.0** (Orange Pi 5 Plus) · **Plaid Pi 6.0** (Orange Pi 5B and 5) · [Download](#download) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
 [Privacy](PRIVACY.md) · [Legal](LEGAL.md) · [Security](SECURITY.md) · [Website](https://defcom5-rockchip.github.io/pi-desktop/)
 
 > The 2.0.x line on `ubuntu-rockchip` was retired at v2.0.2 (2026-09-23); 4.0 was its successor on a new base;
-> 5.0 (2026-10-19) continued it under the new name, then 5.5 and 6.0 (the Orange Pi 5B image); 6.5 (2026-11-17) adds the
-> Orange Pi 5 Plus with its own KDE Plasma image — see the [CHANGELOG](CHANGELOG.md).
+> 5.0 (2026-10-19) continued it under the new name, then 5.5 and 6.0 (the Orange Pi 5B image); 6.5 (2026-11-17) added the
+> Orange Pi 5 Plus with its own KDE Plasma image, and 7.0 (2026-11-29) adds Pure Audio to it — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor kernel
-merged with upstream stable Linux plus the Plaid Pi kernel patches: **Plaid Pi Plus 6.5** for the Orange Pi 5 Plus (RK3588; KDE
+merged with upstream stable Linux plus the Plaid Pi kernel patches: **Plaid Pi Plus 7.0** for the Orange Pi 5 Plus (RK3588; KDE
 Plasma 6.6 on Mesa's open Panthor GPU driver, kernel 6.1.191) and **Plaid Pi 6.0** for the Orange Pi 5B and Orange Pi 5
 (RK3588S; GNOME 50 on Arm's Mali driver, kernel 6.1.189). Not affiliated with or endorsed by Canonical or Armbian. Not a Raspberry Pi product.
 
@@ -21,11 +21,35 @@ Everything below was checked on an Orange Pi 5B: on the 5.0 release image (2026-
 passed, and again after all seven first-click apps and Pro Updates had run), again on the 5.5 release image
 (2026-10-22: 147 of 147) and on the 6.0 release image (2026-10-26: 152 of 152), unless an item says it was measured on 4.0.
 The 6.5 image was checked on an Orange Pi 5 Plus (2026-11-17: 150 of 150 first-boot checks, and again after Pro Updates
-and all seven first-click apps); items marked 6.5 were measured there.
+and all seven first-click apps); items marked 6.5 were measured there. The 7.0 image was checked on an Orange Pi 5 Plus
+(2026-11-29: 164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop)); items marked 7.0 were measured on that board, and each says on which build.
 
+- **Pure Audio (new in 7.0): the 5 Plus as a quiet music player for a USB DAC that you run from a phone.** The Pure Audio
+  menu entry (or `pure-audio on`) closes the desktop, with no restart, and mpv plays your music straight to a USB DAC: no
+  PipeWire, no volume control on the board, no resampling when the DAC takes the file's rate, gapless, from copies of the
+  coming tracks in memory. You browse, queue and control it at `http://<board>:8930/` on a phone or tablet; the page shows
+  BIT-PERFECT when nothing on the board changes the samples, or says what changed (it cannot see the USB link, the cable or
+  the DAC itself). The music comes from NFS shares, read-only (`pure-audio share NAS:/volume1/Music`). While
+  it plays, Bluetooth is off, Wi-Fi is off when Ethernet carries the connection, the player is pinned to one big core
+  at real-time priority, and the fan stays off until the chip reaches 70 °C. Tested on one 5 Plus before the release builds: the
+  output captured through a loopback device on the board was bit-identical to the files at 16/44.1, 16/48, 24/88.2, 24/96,
+  24/176.4 and 24/192 (FLAC, WAV, AIFF, ALAC), across gapless track changes (nothing was measured after the USB port); with
+  7.0's kernel and a pre-release player, a USB-to-optical adapter fed an Emotiva XMC-1 for about 2½ hours at 24/192 and
+  16/44.1, the page showing BIT-PERFECT and the XMC-1 the file's rate, gapless. The release build itself (2026-11-29) played 24/96 and 16/44.1 into a WiiM Ultra's optical input with the badge green, and the build before it, with the same player, 24/192 and 16/44.1 with a gapless track change and an album switched mid-song (by ear; nothing measured at the cable). That adapter takes no 88.2 or 176.4 kHz: such files are resampled, and the
+  page says so. The page has no password: anyone on your network can use it while Pure Audio is on
+  ([SECURITY.md](SECURITY.md)). After its Shut down, switch the board's power off and on to start it again. "Pure Audio
+  Guide.pdf" in the first account's Documents folder has every step;
+  [KNOWN-ISSUES AUD-3](KNOWN-ISSUES.md#aud-3-pure-audio--what-to-know-70) has what to know.
+- **The USB driver's recovery after a missed packet brought up to mainline (new in 7.0).** After a Missed Service Error
+  followed by a ring underrun, the 6.1 xHCI driver skipped every queued isochronous transfer, so USB audio could lose packets
+  with no ALSA xrun to show for it. Kernel patches 0030–0037 backport seven mainline fixes (6.11 to 6.15) and add one
+  6.1-only fix. This was found by reading the driver; the short bursts of missed intervals the board reports look the
+  same before and after, and no difference has been measured.
 - **An Orange Pi 5 Plus image (new in 6.5): KDE Plasma 6.6 on the open Panthor GPU driver.** The same video stack, the
   Plaid look on Plasma, Dolphin with the Network Drive and disc menus, 4K at 120 Hz on its HDMI 2.1 output; tested on one
   5 Plus here (what was not: [KNOWN-ISSUES HW-2](KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested)).
+  7.0 boots it with Rockchip's DDR init v1.24 and BL31 v1.56 (four CPU/NPU voltage errors no longer appear at boot) and
+  sets the eMMC pins its device tree leaves out (kernel patch 0029).
 - **DVDs and Blu-rays copied to folders play from the desktop (new in 6.5).** Right-click the folder in Dolphin ▸ *Play DVD
   or Blu-ray*, or double-click its VIDEO_TS.IFO; mpv opens the folder in place (0.42 adds ISO images and the disc menus). In a
   headless probe from the build PC, 53 of the 55 DVD folders on the maintainer's NAS opened as discs (the two that did not are
@@ -35,20 +59,21 @@ and all seven first-click apps); items marked 6.5 were measured there.
   disc's own menu (mpv 0.42). Bought DVDs need libdvdcss, which Plaid Pi cannot include: Cinemosk offers to build it on the
   computer. On the 5 Plus it took 1 min 50 s from Cinemosk's *Disc support* and 51 s from the first-time offer (one
   run each; it includes downloads, so it varies), and a bought DVD then played from the drive with its menu. Blu-ray discs
-  go through the same button, and *Disc support* adds Java 21 for Blu-ray menus written in Java; no Blu-ray disc was
-  tested. Bought Blu-rays stay encrypted.
+  go through the same button, and *Disc support* adds Java 21 for Blu-ray menus written in Java (from 7.0 the full
+  runtime: 6.5's headless one left a Java menu black, [KNOWN-ISSUES](KNOWN-ISSUES.md#fixed-in-70) has the one-line fix).
+  In 7.0 a disc plays from its mounted copy and the region follows the time zone. Plaid Pi includes nothing to decrypt commercial DRM Blu-rays. "Playing DVDs and Blu-rays.pdf" in the first account's Documents folder (7.0) has the steps and the keys.
 - **Cinemosk (new in 6.5):** a picture-settings window for films. Smooth, Balanced or Sharp enlargement, with the GPU cost
   of each measured on the board shown next to the choice; banding clean-up, screen fill and even 24 fps motion (measured at
   120 Hz) for DVDs;
   per-folder overrides from inside mpv (Alt+C), a meter (Alt+M).
-- **4K at 120 Hz over HDMI, out of the box** (the 5B since 4.0, the 5 Plus in 6.5). The vendor kernel reaches HDMI 2.1 FRL with our clock patches.
+- **4K at 120 Hz over HDMI, out of the box** (the 5B since 4.0, the 5 Plus since 6.5). The vendor kernel reaches HDMI 2.1 FRL with our clock patches.
   The three ways it failed on the way there — a black screen after 14 minutes to 3 hours, a hard hang when the
   screen turned off at 120 Hz, a black screen after the monitor was power-cycled — are fixed by kernel patches
   0008, 0010 and 0011, each re-tested on hardware. One boot argument hides 120 Hz again; 4K@60 needs none of this.
 - **A flicker-free desktop and browser.** On the 6.0 image the GPU's proprietary user-space driver instead of Mesa panfork, on
-  the 6.5 image Mesa's open Panthor driver, and AFBC scanout rejected in the kernel (patch 0001) on both. The Chromium typing and thumbnail flicker of 2.0.x is gone.
+  the 6.5 and 7.0 images Mesa's open Panthor driver, and AFBC scanout rejected in the kernel (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is gone.
 - **Hardware video, including 10-bit and AV1, in Chromium** (shipped on the 6.0 image, a first-click install on the 6.5
-  KDE image). Our
+  and 7.0 KDE images). Our
   [rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi) driver, 4.0.0, on our build of Rockchip's
   MPP library. Measured on 4.0 (2026-10-03): Chromium decodes a 4K HEVC **Main 10** file on the video engine — 595
   frames, none dropped, about a fifth of the CPU (21 % across its processes) — so Jellyfin direct-plays 10-bit
@@ -57,7 +82,7 @@ and all seven first-click apps); items marked 6.5 were measured there.
   **AV1** is new in 5.0: Firefox (first-click install; on the GNOME image with our small Mali library loaded by its
   launcher, on the KDE image on Mesa with nothing extra) plays
   YouTube 4K60 AV1 on the video engine with 1.2–1.5 % of frames dropped after start-up, where driver 3.0.0 dropped
-  91–95 %; Chromium and Chrome start AV1 playback clean in 10 of 10 measured first plays (VID-5). mpv (0.41 in 6.0, 0.42 in 6.5) goes
+  91–95 %; Chromium and Chrome start AV1 playback clean in 10 of 10 measured first plays (VID-5). mpv (0.41 in 6.0, 0.42 from 6.5) goes
   through VA-API, with profiles that keep DVDs and Blu-rays from stuttering at 120 Hz.
 - **The Number Nine Pepper video driver.** Our VA-API driver, rockchip-vaapi 4.0.0 "Pepper Pro", hands video to the
   RK3588's video engine, so Chromium, Chrome, Firefox and mpv decode H.264, HEVC, VP9 and AV1, 8- and 10-bit, in
@@ -94,9 +119,9 @@ and all seven first-click apps); items marked 6.5 were measured there.
 - **Bluetooth that survives Wi-Fi.** The two AP6275P fixes from 2.0.x — the boot race and the coexistence
   timing — are carried over with the self-healing sentinel. The ten-second mute at every YouTube ad on a
   Bluetooth speaker is gone (bluez's mpris-proxy was telling the speaker "stopped"; it is off).
-- **Audio.** PipeWire 1.6.10 and WirePlumber 0.5.18 with real-time priority from boot; GStreamer 1.28.9 in 6.5. The 3.5 mm jack works
+- **Audio.** PipeWire 1.6.10 (1.6.12 in 7.0) and WirePlumber 0.5.18 with real-time priority from boot; GStreamer 1.28.9 from 6.5. The 3.5 mm jack works
   (the vendor codec driver shipped it switched off) and follows plugging like a laptop; HDMI is the default
-  output and the outputs are named. Rhythmbox 3.5.1 — newest upstream, every feature on — Audacity (3.7.8 on 6.0, 4.0.2 on
+  output (a USB audio device, when one is plugged in) and the outputs are named. Rhythmbox 3.5.1 — newest upstream, every feature on — Audacity (3.7.8 on 6.0, 4.0.2 on
   6.5) and Brasero, on both images.
 - **A screensaver instead of screen blanking** on the GNOME image, with its own group in Settings ▸ Power (the KDE image
   uses Plasma's own power management); lock on demand; a login screen at every boot, with the Plaid Pi logo on it (GDM
@@ -104,7 +129,8 @@ and all seven first-click apps); items marked 6.5 were measured there.
 - **Fixes you would otherwise find yourself.** GUI password prompts hang on Ubuntu 26.04 with a 6.1 kernel
   (polkit's new helper wants Linux 6.5) — fixed. A large file copy could get the whole session killed by
   systemd-oomd — fixed. The first boot asks for a computer name instead of every board having the same name.
-- **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes). Firefox, LibreOffice, GIMP,
+- **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes);
+  7.0: 1.34 GiB (1,437,802,726 bytes), with the firmware for chips its kernel has no driver for left out. Firefox, LibreOffice, GIMP,
   Inkscape, Thunderbird, VSCodium and Google Chrome sit in the app grid or the Application Launcher (Chrome and Firefox in
   the GNOME dock; Chrome, Chromium and Firefox in the KDE panel) as placeholders that download the real app from its own
   repository on the first click, then step aside; on the KDE image Chromium is one more such install. All seven
@@ -112,7 +138,9 @@ and all seven first-click apps); items marked 6.5 were measured there.
   45 seconds to five minutes. VS Code is not offered: Microsoft's build ships with telemetry on.
 - **No snaps. No telemetry of our own.** What the Ubuntu and Armbian base still talks to is listed, with what we
   found, in [PRIVACY.md](PRIVACY.md). Armbian's browser policies (its start page and bookmarks, which made Chromium
-  and Chrome say "Managed by your organization") are not applied since 5.0.
+  and Chrome say "Managed by your organization") are not applied since 5.0. From 7.0 an apt pin keeps Armbian's "agentic
+  desktop" (a Hyprland desktop with an AI-agent panel) and the claude-code, codex and grok-cli packages it publishes for it
+  from apt.armbian.com; anyone who wants one of those tools can get it from its maker.
 - **No default passwords.** The first boot has you set your own; root cannot log in over SSH with a password, only
   with a key; system changes ask for your password, and Network Drive logins are stored readable by root only.
 - **Updates that cannot undo the work.** Ubuntu's security updates and the browsers' own repositories update daily
@@ -124,13 +152,13 @@ and all seven first-click apps); items marked 6.5 were measured there.
 
 ## Honest scope
 
-**Supported boards:** the **Orange Pi 5 Plus** (the 6.5 image is built for it and tested on it), the **Orange Pi 5B**,
+**Supported boards:** the **Orange Pi 5 Plus** (the 7.0 image, like 6.5, is built for it and tested on it), the **Orange Pi 5B**,
 which the 6.0 image is built for and tested on, and the original **Orange Pi 5**, which uses the 5B image: same chip, and the 5B's device tree is the 5's plus the eMMC and the
 Wi-Fi/Bluetooth module, minus the SPI flash. We have no Orange Pi 5 to test on, so the 5 is supported through
 [issues](../../issues), pull requests to the [recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe) and [Discussions](../../discussions); readers
 reported that the earlier 2.0.x image boots on it, and nobody has reported 4.0 or later on a 5 yet (see [KNOWN-ISSUES HW-1](KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us)).
 **Orange Pi 5 Plus:** its own image from 6.5 (KDE Plasma; the full RK3588, two 2.5 GbE ports), tested on one board here;
-[KNOWN-ISSUES HW-2](KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested) lists what was not tested (eMMC, the Broadcom Wi-Fi module).
+[KNOWN-ISSUES HW-2](KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested) lists what was not tested (installing to eMMC, the Broadcom Wi-Fi module).
 
 One maintainer, a vendor 6.1 kernel, best effort. It ships a [KNOWN-ISSUES](KNOWN-ISSUES.md) file on purpose —
 we'd rather tell you what's rough than let you find out. Suspend is disabled. 10-bit video is hardware-decoded in
@@ -148,8 +176,8 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 
 ## Download
 
-**Plaid Pi Plus 6.5 for the Orange Pi 5 Plus** — [Releases](../../releases): `Plaid-Pi-Plus-6.5-orangepi5-plus.img.zst` (1.48 GiB;
-7.14 GiB written; a 16 GB card or more) and its `.sha256`.
+**Plaid Pi Plus 7.0 for the Orange Pi 5 Plus** — [Releases](../../releases): `Plaid-Pi-Plus-7.0-orangepi5-plus.img.zst` (1.34 GiB;
+6.50 GiB written; a 16 GB card or more) and its `.sha256`.
 **Plaid Pi 6.0 for the Orange Pi 5B and 5** — `Plaid-Pi-6.0-orangepi5b.img.zst` (1.39 GiB; 6.50 GiB written) and its `.sha256`.
 Verify the checksum, write
 the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`), boot. The first boot grows the
@@ -164,19 +192,22 @@ recovery.
 
 **Built on Armbian, by hook.** Plaid Pi images are built from pinned Armbian build-framework inputs. Armbian owns
 the RK3588 boot chain: U-Boot, partition layout, kernel branch, device trees, modules, firmware, board-support
-packages and the first-boot filesystem resize. Plaid Pi changes the kernel there: upstream stable 6.1.191 (6.5) or 6.1.189
-(6.0) merged into Armbian's branch, and its own patches (25 in 6.5, numbered 0001–0028 with gaps; 0001–0017 in 6.0) applied
+packages and the first-boot filesystem resize. Plaid Pi changes the kernel there: upstream stable 6.1.191 (6.5 and 7.0) or 6.1.189
+(6.0) merged into Armbian's branch, and its own patches (34 in 7.0, numbered 0001–0037 with gaps; 25 in 6.5, 0001–0028;
+0001–0017 in 6.0) applied
 through Armbian's own `userpatches` mechanism, all published with the source. Everything else is a userspace layer
 applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in the recipe repository.
-The images are credential-free: there is no default user or password, the first boot creates yours.
+There is no default user or password: the first boot creates yours, and from 7.0 each board makes its own SSH keys and
+self-signed certificate.
 
 Don't trust the image; audit the recipe.
 
 - **Recipe** — the Armbian `userpatches/` layer: build config, customize script, overlay (every service, rule
   and script), kernel patches, package build scripts:
   [defcom5-rockchip/pi-desktop-recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe).
-- **Kernel** — Armbian's `rk-6.1-rkr7.2` at commit `44bbd021` merged with upstream stable v6.1.191 (6.5: tag
-  `pi-desktop-6.5`, the Plaid Pi patches applied from the recipe at build time) or v6.1.189 (5.0–6.0: tag `pi-desktop-5.0`,
+- **Kernel** — Armbian's `rk-6.1-rkr7.2` at commit `44bbd021` merged with upstream stable v6.1.191 (7.0: tag
+  `pi-desktop-7.0`, the same commit as 6.5's tag `pi-desktop-6.5`; the Plaid Pi patches applied from the recipe at build
+  time) or v6.1.189 (5.0–6.0: tag `pi-desktop-5.0`,
   all but 0016 also as commits on the tag; 0016 patches drivers Armbian adds at build time; 4.0: tag `pi-desktop-4.0`):
   [defcom5-rockchip/linux-rockchip](https://github.com/defcom5-rockchip/linux-rockchip).
 - **Video driver** — [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi),

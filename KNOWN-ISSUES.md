@@ -3,19 +3,43 @@
 Plaid Pi (formerly Pi-Desktop) is a niche distro with a single maintainer, running on the Rockchip vendor 6.1 kernel.
 This file exists on purpose. We'd rather tell you what's rough than let you find out.
 
-Current as of **Plaid Pi Plus 6.5** (the Orange Pi 5 Plus KDE image, 2026-11-17: 150 of 150 first-boot checks) and
-**Plaid Pi 6.0** (the Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 5.5, 5.0 and 4.0 findings kept where
+Current as of **Plaid Pi Plus 7.0** (the Orange Pi 5 Plus KDE image, 2026-11-29: 164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop)) and
+**Plaid Pi 6.0** (the Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 6.5, 5.5, 5.0 and 4.0 findings kept where
 they still apply. The 2.0.x
 sections further down are the retired line's history and stay as they were.
 
 ---
 
-## 4.0, 5.0, 5.5, 6.0 and 6.5
+## 4.0, 5.0, 5.5, 6.0, 6.5 and 7.0
 
-Each entry applies to 4.0, 5.0, 5.5, 6.0 and 6.5 unless its status line says otherwise; GNOME-only entries (the dock, GDM,
-Settings, the screensaver service) do not apply to the 6.5 KDE image. Problems that 6.5 fixes are listed under [Fixed in 6.5](#fixed-in-65), those
+Each entry applies to 4.0, 5.0, 5.5, 6.0, 6.5 and 7.0 unless its status line says otherwise; GNOME-only entries (the dock, GDM,
+Settings, the screensaver service) do not apply to the 6.5 and 7.0 KDE images. Problems that 7.0 fixes are listed under [Fixed in 7.0](#fixed-in-70), those that
+6.5 fixes under [Fixed in 6.5](#fixed-in-65), those
 that 6.0 fixes under [Fixed in 6.0](#fixed-in-60), those that 5.0 fixes under [Fixed in 5.0](#fixed-in-50), each with the
 one-time fix for the earlier release where there is one.
+
+### BOOT-4: The first login sets the time zone to "null" and hangs at "Generating locales" (6.0, 6.5; fixed in 7.0)
+
+**Status:** found 2026-11-28; fixed in 7.0 · **Severity:** major at first boot · **Affects:** 6.0 and 6.5 images set up now
+
+Armbian's first login looks the time zone up from the board's public IP address (ipinfo.io, then ipwhois.app). Since
+November 2026 the second service can answer "Rate limit exceeded" instead. The first login then says the time zone setup
+failed ("null"), enables every locale and generates them all: "Generating locales" sits there for several minutes. If
+the board is restarted meanwhile, the first login is cut off and the desktop does not start. 7.0 does no lookup: it asks for
+the time zone in a short menu and keeps English (US).
+
+**On 6.0 or 6.5:** let "Generating locales" finish. Then, in a terminal, set your time zone and the language:
+
+```
+sudo timedatectl set-timezone America/New_York        # your own zone; timedatectl list-timezones shows them all
+sudo update-locale LANG=en_US.UTF-8 LANGUAGE=en_US.UTF-8 LC_MESSAGES=en_US.UTF-8
+```
+
+and remove the empty `export LC_ALL=`, `export LANG=` and `export LANGUAGE=` lines the first login added at the end of
+`~/.bashrc` and `~/.xsessionrc`; log out and in. (These steps were worked out from the first-login script and the 7.0
+board, not tried on a 6.x board.)
+
+---
 
 ### PWR-1: No suspend
 
@@ -414,6 +438,37 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
 
 ---
 
+### AUD-3: Pure Audio — what to know (7.0)
+
+**Status:** as designed, or understood · **Severity:** informational · **Affects:** Pure Audio on the 5 Plus
+
+- **What BIT-PERFECT covers.** The badge is green when nothing on the board changes the samples: the player's settings,
+  the format and rate the DAC was opened with, and the DAC's own volume and mute. It cannot see the USB link, the adapter,
+  the cable or what the DAC does with the signal. The bit-for-bit test was made on the board, through a loopback device.
+- **The DAC must take the file's rate.** Only then is the output unchanged. For a rate the DAC does not take, the
+  player resamples to one it does, and the page says so (an amber badge). The USB-to-optical adapter tested here takes 44.1, 48, 96 and
+  192 kHz, not 88.2 or 176.4.
+- **Short bursts of missed USB intervals** (10 to 12 at a time) show in the kernel log at track skips, album loads and
+  once at a track change. Nothing was heard at those moments, and the seven track changes inside the 24/192 albums were
+  clean. 7.0's kernel patches 0030–0037 bring the driver's recovery after such a miss in line with mainline (by reading
+  the code); the bursts look the same before and after, and no difference has been measured.
+- **No password on the phone page.** Anyone on your network can play, stop, download the music, restart or shut the
+  board down while Pure Audio is on. Use it on a network you trust (SECURITY.md).
+- **192 kHz over an optical cable.** Not every optical cable carries 192 kHz cleanly: a WiiM Ultra's optical input was
+  silent or dropped out at 24/192 with the cable at hand, and played when the plug was held in place. The page still
+  shows BIT-PERFECT then; the loss is in the cable.
+- **Moving the DAC to another USB port:** switch Pure Audio off and on afterwards, so the DAC's interrupt is pinned again.
+  Unplugging it from the USB-C port removes that port's USB controller until it is plugged back.
+- **Tested with:** NFSv3 shares from a Synology, one USB-to-optical adapter (Realtek 0bda:4e27) and one board with 16 GB
+  of memory. The guide's notes on 4 and 8 GB boards are arithmetic.
+- **To start the board after Shut down, switch its power off and on.** The 5 Plus's power button turns it off but does
+  not wake it.
+- **An Emotiva XMC-1's own USB input** came up at USB full speed (16-bit, 44.1/48 kHz only) on every USB port of the 5 Plus
+  with the cable at hand, also after a power cycle; the XMC-1's USB input needs a high-speed (UAC2) link for 24/192. That
+  points at the cable or the XMC-1, not the board. The optical route (above) plays 24/192.
+
+---
+
 ### SYS-5: A network-core kernel bug lets a local program become root (ZDI-CAN-33367)
 
 **Status:** worked around in 5.5; kernel fix not yet published (2026-10-22) · **Severity:** high (local privilege
@@ -548,12 +603,24 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 
 **Status:** supported from 6.5 (its own image, tested on one board) · **Severity:** informational
 
-The 6.5 image is built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, HDMI 2.1 out, HDMI in, two M.2 slots) and was
-tested on one: 150 of 150 first-boot checks, 4K at 120 Hz on a 32-inch HDMI 2.1 monitor, hardware video in mpv (measured)
-and the browsers (by eye), Wi-Fi and Bluetooth audio on an Intel AX210 card in the M.2 E-key slot. Not tested, because the board here
-does not have it:
+The 6.5 and 7.0 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, HDMI 2.1 out, HDMI in, two M.2 slots) and were
+tested on one: on 6.5, 150 of 150 first-boot checks, 4K at 120 Hz on a 32-inch HDMI 2.1 monitor, hardware video in mpv
+(measured) and the browsers (by eye), Wi-Fi and Bluetooth audio on an Intel AX210 card in the M.2 E-key slot; on 7.0,
+164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop).
 
-- **eMMC.** The 5 Plus takes an eMMC module; the test board boots from microSD. [EMMC-INSTALL.md](EMMC-INSTALL.md) and the
+**The fan** (7.0). The fan table was tuned by ear and thermometer on one board with one small 2-pin 5 V fan, which may
+have a cable rubbing on it: that fan does not turn below about 60 of 255 and needs a push to start at 75, so the driver
+starts it with one second at 150. Your fan may behave differently. If it never turns below about 60 °C, or you hear a
+short burst now and then, that is the fan's starting behaviour, not a fault, and the chip is protected either way: full
+fan speed at 70 °C, the kernel slows the CPU at 85 °C and powers off at 115 °C. Right after the board starts, the fan can
+run at full speed for some seconds. Fans with three or four wires are not driven properly by this two-pin header and
+may only run at the higher speeds.
+
+Not tested:
+
+- **Installing to eMMC.** The 5 Plus takes an eMMC module; the test board boots from microSD. Its module is found (HS400
+  Enhanced Strobe, 233 GiB) once seated firmly, and 7.0's kernel patch 0029 sets the eMMC pins the device tree left out,
+  but nothing has been installed to it yet. [EMMC-INSTALL.md](EMMC-INSTALL.md) and the
   `flash-emmc.sh` helper were written for the 5B's onboard eMMC and have not been run on a 5 Plus.
 - **The Broadcom AP6275P Wi-Fi/Bluetooth module** (Orange Pi's optional card for this slot). The 6.5 recipe restores the
   configuration-file link Armbian's November firmware package broke, and the image file carries the fix, but no 5 Plus with
@@ -566,7 +633,7 @@ does not have it:
   firmware (only the MT7961 files that MT7921 cards use), and **Intel BE200**, because this 6.1 kernel's Intel Wi-Fi driver
   predates it. Intel AX200 and AX210 have their Wi-Fi and Bluetooth firmware in the image; the AX210 is the card tested.
 
-The Orange Pi 5B and the original 5 keep the 6.0 image; a 6.5 image for them follows once it has been through the same tests.
+The Orange Pi 5B and the original 5 keep the 6.0 image; a newer image for them follows once it has been through the same tests.
 
 ---
 
@@ -581,6 +648,20 @@ The Orange Pi 5B and the original 5 keep the 6.0 image; a 6.5 image for them fol
   and WPA3, as WPA3 (SAE). With a mistyped password the router rejected each attempt, NetworkManager logged that the saved
   secrets were still there and kept retrying them instead of asking again. Fix the password in System Settings > Wi-Fi & Internet >
   the network > Wi-Fi Security, or remove the network there and join it again.
+
+---
+
+### NET-3: Wi-Fi and Ethernet on the same network: the wired port can lose its routes (7.0)
+
+**Status:** seen once, under investigation · **Severity:** minor · **Affects:** a board with both Wi-Fi and Ethernet connected
+
+Seen once on the 5 Plus: Wi-Fi was connected when the Ethernet cable went back in. The board answered requests for its new
+wired address on the Wi-Fi interface as well (Linux does that by default), NetworkManager took that for an address
+conflict, and five minutes later the wired port had its address but no routes; the traffic went over Wi-Fi. Pure Audio
+then left Wi-Fi on, since it switches Wi-Fi off only while Ethernet carries the connection. It was seen on a 6.5-based
+card, before the first 7.0 build, so 6.5 has it too. Whether a restart or reconnecting the wired connection brings the
+routes back has not been checked yet; that the address-conflict report caused the loss is likely, not proven. On a wired board, leaving Wi-Fi off (the first login's default, NET-2)
+avoids it.
 
 ---
 
@@ -630,6 +711,18 @@ Supported means: nothing here is tested on a 5; reports from owners in [issues](
 We do not own a 5; if something is wrong there, report it and it will be looked at.
 
 ---
+
+## Fixed in 7.0
+
+- **The first login with a refused location lookup** (BOOT-4): 7.0 asks for the time zone in a short menu, with no lookup.
+- **Blu-ray Java menus stayed black.** 6.5's "Disc support" installed the headless Java 21, which libbluray's Java menus
+  cannot use. **On a 6.5 board:** `sudo apt install openjdk-21-jre`.
+- **Blu-ray discs** play from the mounted disc (a Java menu read from the raw drive never loaded), with the region from the
+  time zone and a message for encrypted discs. **On a 6.5 board** there is no one-time fix; 7.0's Cinemosk has them.
+- **USB audio after a missed packet** (kernel 0030–0037): the 6.1 xHCI driver skipped every queued isochronous transfer
+  after a Missed Service Error followed by a ring underrun. Kernel only; no fix for a 6.5 board short of 7.0's kernel.
+- **The 5 Plus's fan stopped and started every few seconds at idle** (kernel 0038–0040): a new fan table with a margin
+  and a start-up pulse. Kernel and device tree; no fix for a 6.5 board short of 7.0's kernel.
 
 ## Fixed in 6.5
 
