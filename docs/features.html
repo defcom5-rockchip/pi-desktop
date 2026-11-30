@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaid Pi — every feature on one page</title>
+<meta name="description" content="Everything Plaid Pi does, on one page: Pure Audio, 4K at 120 Hz, hardware video in Chromium, Chrome, Firefox and mpv with measured numbers, films and discs, audio, networking, apps, storage, privacy and updates, for the Orange Pi 5 Plus (7.0) and the Orange Pi 5B and 5 (6.0). Each item says which image has it and since which release.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/pi-desktop.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/pi-desktop.svg" alt="" width="40" height="40"><span>Plaid Pi</span></a>
+    <nav>
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="download.html">Download</a>
+      <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md">Known issues</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="legal.html">Legal</a>
+      <a href="security.html">Security</a>
+      <a href="https://github.com/defcom5-rockchip/pi-desktop">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Every feature, on one page</h1>
+    <p class="lede">What Plaid Pi does, which image does it, and since which release.</p>
+    <p>Each item is marked <span class="tag plus">5 Plus</span> for Plaid Pi Plus 7.0, <span class="tag b">5B and 5</span> for Plaid Pi 6.0, or <span class="tag both">Both</span>, then <span class="since">since 6.5</span>: the release that first had it. The Orange Pi 5 Plus got its first image with 6.5, so on that board nothing is older than 6.5.</p>
+
+    <ul class="toc">
+      <li><a href="#images">The two images</a></li>
+      <li><a href="#pure-audio">Pure Audio</a></li>
+      <li><a href="#display">Display and desktop</a></li>
+      <li><a href="#video">Hardware video</a></li>
+      <li><a href="#browsers">Browsers</a></li>
+      <li><a href="#stats">Stats for nerds</a></li>
+      <li><a href="#films">Films and discs</a></li>
+      <li><a href="#audio">Desktop audio</a></li>
+      <li><a href="#network">Wi-Fi, Bluetooth, network</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#storage">Storage and booting</a></li>
+      <li><a href="#privacy">Privacy and security</a></li>
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#plus">Orange Pi 5 Plus extras</a></li>
+      <li><a href="#not">What it does not do</a></li>
+    </ul>
+
+    <p class="note navy">Everything here was tested on one board of each kind, and each number says where it comes from. What is rough is in <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md">KNOWN-ISSUES</a>; what changed in each release is in the <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+
+    <h2 id="images">The two images</h2>
+    <div class="table"><table>
+      <tr><th></th><th>Plaid Pi Plus 7.0</th><th>Plaid Pi 6.0</th></tr>
+      <tr><td>Board</td><td>Orange Pi 5 Plus (RK3588)</td><td>Orange Pi 5B, and the Orange Pi 5 (RK3588S)</td></tr>
+      <tr><td>Desktop</td><td>KDE Plasma 6.6</td><td>GNOME 50</td></tr>
+      <tr><td>GPU driver</td><td>Mesa's open Panthor driver</td><td>Arm's Mali driver</td></tr>
+      <tr><td>Base</td><td colspan="2">Ubuntu 26.04 packages, built with the Armbian build framework</td></tr>
+      <tr><td>Kernel</td><td>Rockchip vendor 6.1.191, plus the Plaid Pi patches</td><td>Rockchip vendor 6.1.189, plus the Plaid Pi patches</td></tr>
+      <tr><td>Released</td><td>2026-11-29</td><td>2026-10-26</td></tr>
+      <tr><td>Download</td><td>1.34 GiB</td><td>1.39 GiB</td></tr>
+      <tr><td>First-boot checks passed</td><td>164 of 164, on one board (163 on the very first boot)</td><td>152 of 152, on one board</td></tr>
+      <tr><td>Get it</td><td><a href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v7.0.0">Release 7.0</a></td><td><a href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v6.0.0">Release 6.0</a></td></tr>
+    </table></div>
+    <p>The Orange Pi 5 (not the B) runs the 5B image, listed as supported since 5.5. Nobody here has one to test on, so it is supported through issues and reports (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us">HW-1</a>).</p>
+
+    <h2 id="pure-audio">Pure Audio</h2>
+    <figure>
+      <img src="img/pure-audio-hero.png" alt="The Pure Audio phone page, from the cover of the guide." loading="lazy">
+      <figcaption>The phone page, from the cover of the Pure Audio guide. The albums shown are made up.</figcaption>
+    </figure>
+    <ul>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>One click turns the board into a music player.</strong> The desktop closes, with no restart, and the board plays to a USB DAC. One tap on the phone page brings the desktop back.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Straight to the DAC.</strong> mpv plays to the DAC's own device: no desktop sound server, no volume control on the board, no resampling when the DAC takes the file's rate, gapless, from copies of the coming tracks in memory.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Run from a phone or tablet</strong> at <code>http://&lt;board&gt;:8930/</code>: folders, albums, artists and a queue. Refresh picks up music just added.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>A BIT-PERFECT badge</strong> when nothing on the board changes the samples. Otherwise the page says what changed: a rate the DAC does not take, a 24-bit file sent as 16-bit, a lossy or DSD file, the DAC's own volume turned down. It cannot see the USB link, the cable or the DAC itself.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>A quiet board while it plays:</strong> the fan stays off until the chip reaches 70 °C, Bluetooth is off, Wi-Fi is off when Ethernet carries the connection, and the player has one big core at real-time priority.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Music from a NAS</strong> over NFS shares, read-only, several at once, mounted on first use so the board starts without the NAS.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Start in Pure Audio at power-on,</strong> if you want the board to be a player first (<code>pure-audio boot on</code>).</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>A WiiM can fetch the files itself:</strong> with a WiiM's address set, the page can have that WiiM play the files over the network.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Formats checked bit for bit on the board:</strong> 16/44.1, 16/48, 24/88.2, 24/96, 24/176.4 and 24/192, in FLAC, WAV, AIFF and ALAC, across gapless track changes. Captured through a loopback device on the board; nothing was measured after the USB port.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Listened to:</strong> a USB-to-optical adapter into an Emotiva XMC-1 for about 2½ hours at 24/192 and 16/44.1, and into a WiiM Ultra's optical input at 24/96 and 16/44.1 on the release build.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>USB audio recovery brought up to current Linux:</strong> eight kernel patches (0030–0037) for the USB driver's handling of a missed packet. The fault was found by reading the driver; no difference has been measured.</li>
+    </ul>
+    <p>The page has no password: anyone on your home network can use it while Pure Audio is on. "Pure Audio Guide.pdf" in your Documents folder has every step, and <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#aud-3-pure-audio--what-to-know-70">AUD-3</a> has what to know.</p>
+
+    <h2 id="display">Display and desktop</h2>
+    <ul>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>4K at 120 Hz over HDMI, out of the box.</strong> The vendor kernel reaches HDMI 2.1 with our clock patches. Three ways it used to fail (a black screen after minutes to hours, a hang when the screen turned off, a black screen after the monitor was power-cycled) are fixed by kernel patches 0008, 0010 and 0011. <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#dsp-4-4k-at-120-hz-is-on-by-default-how-to-turn-it-off">DSP-4</a> says how to turn it off.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>A flicker-free desktop and browser.</strong> The typing and thumbnail flicker of older RK3588 desktops is gone (kernel patch 0001, and the GPU driver each image uses).</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 6.5</span> <strong>KDE Plasma 6.6 on Mesa's open Panthor GPU driver,</strong> with the Plaid look: Breeze Dark, the Plaid orange accent, the Plaid wallpaper.</li>
+      <li><span class="tag b">5B and 5</span> <span class="since">since 5.0</span> <strong>The Plaid look on GNOME 50</strong> is the default: the dock auto-hides until the pointer reaches the bottom edge. The Extensions app is installed for the dock's settings.</li>
+      <li><span class="tag b">5B and 5</span> <span class="since">since 4.0</span> <strong>A screensaver instead of screen blanking,</strong> with its own group in Settings. The KDE image uses Plasma's own power management.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>A login screen at every boot, from the first one,</strong> with the Plaid Pi logo on it, and lock on demand.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>Password prompts and big file copies work.</strong> On Ubuntu 26.04 with a 6.1 kernel, graphical password prompts hang and a large copy can get the whole session killed. Both are fixed.</li>
+      <li><span class="tag b">5B and 5</span> <span class="since">since 5.0</span> <strong>Killswitch:</strong> lists your network mounts, shows a dead server as STALE instead of freezing, and detaches the ones you choose.</li>
+    </ul>
+
+    <h2 id="video">Hardware video</h2>
+    <ul>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>H.264, HEVC and VP9, 8-bit and 10-bit, decoded by the RK3588's video engine</strong> in Chromium, Chrome and mpv. KNOWN-ISSUES lists the exceptions (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#vid-8-h264-and-hevc-streams-the-hardware-path-got-wrong--fixed-in-60-except-the-cases-below">VID-8</a>).</li>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>AV1 on the video engine,</strong> in the browsers too.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>Firefox decodes 8- and 10-bit video on the video engine,</strong> with Firefox itself unmodified.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>Both decoder cores work on VP9 together.</strong> Our fix was accepted by Rockchip (<a href="https://github.com/rockchip-linux/mpp/pull/976">mpp#976</a>). In Rockchip's test decoder, 4K60 VP9 runs 44 % faster for 10-bit and 29 % for 8-bit than on one core.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 6.0</span> <strong>Our own video driver at 4.0.0,</strong> <a href="https://github.com/defcom5-rockchip/rockchip-vaapi">rockchip-vaapi</a>, on our build of Rockchip's MPP library. In the conformance streams, H.264 decodes bit-exact in 111 of 135 (was 74) and HEVC in 141 of 147 (was 17).</li>
+      <li><span class="tag both">Both</span> <span class="since">since 6.0</span> <strong>AV1 film grain</strong> is drawn as the film intends.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>Hardware video for every account,</strong> not only the first one.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>Full-screen 4K video in mpv,</strong> drawn without copying, on a 4K monitor at 120 Hz (mpv 0.42 on 7.0, 0.41 on 6.0). Two limits: 10-bit 4K at 60 fps uses most of the GPU (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom">VID-6</a>), and 4K60 10-bit AV1 drops most frames in mpv for now (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv">VID-9</a>).</li>
+    </ul>
+
+    <h2 id="browsers">Browsers</h2>
+    <div class="table"><table>
+      <tr><th></th><th>Chromium</th><th>Google Chrome</th><th>Firefox</th></tr>
+      <tr><td>How you get it</td><td>In the 6.0 image; one click on 7.0</td><td>One click, from Google's repository</td><td>One click, from the Mozilla Team PPA</td></tr>
+      <tr><td>H.264, HEVC, VP9 on the video engine</td><td>Yes, since 4.0</td><td>Yes, since 4.0</td><td>Yes, since 5.0</td></tr>
+      <tr><td>AV1 on the video engine</td><td>Yes, since 5.0</td><td>Yes, since 5.0</td><td>Yes, since 5.0</td></tr>
+      <tr><td>10-bit on the video engine</td><td>Yes, since 4.0</td><td>Yes, since 4.0</td><td>Yes, since 5.0 (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#vid-5-10-bit-video-in-the-browsers--hardware-in-chromium-and-chrome-in-firefox-from-50-software-on-40">VID-5</a>)</td></tr>
+      <tr><td>Netflix, since 6.0 (with Chrome installed)</td><td>Plays</td><td>Plays</td><td>Plays</td></tr>
+      <tr><td>Prime Video, since 6.0 (with Chrome installed)</td><td>Not checked</td><td>Plays</td><td>Plays</td></tr>
+    </table></div>
+    <p>Netflix and Prime Video use Chrome's Widevine module, so keep Chrome installed. Linux gets Widevine's software level: the CPU decodes that video, and the service chooses the quality (Netflix sent 1080p, Prime Video standard definition). Checked on the 6.0 test builds.</p>
+    <p>On the Orange Pi 5 Plus every "since" in this table means 6.5, its first image.</p>
+
+    <h3 id="stats">Stats for nerds: what was measured</h3>
+    <div class="table"><table>
+      <tr><th>Played</th><th>On</th><th>Result</th></tr>
+      <tr><td>YouTube, AV1 10-bit, 4K at 30 fps, one video</td><td>7.0, Orange Pi 5 Plus, 2026-11-29</td><td><strong>Chrome:</strong> 0 dropped of about 1,500 frames. <strong>Chromium:</strong> 0 dropped. <strong>Firefox 161:</strong> 17 dropped of about 2,000 (under 1 %), with its decoder process at about 13 % of one core. Read from the page's own counter, one run each.</td></tr>
+      <tr><td>YouTube, AV1, 4K at 60 fps</td><td>5.0, Orange Pi 5B</td><td><strong>Firefox:</strong> 1.2 to 1.5 % of frames dropped after start-up. <strong>Chromium and Chrome:</strong> a clean start in 10 of 10 measured first plays; a rare stale frame mid-stream remains.</td></tr>
+      <tr><td>A 4K HEVC Main 10 file, 20 s, full screen</td><td>4.0, Orange Pi 5B, 2026-10-03</td><td><strong>Chromium:</strong> 595 frames, none dropped, about a fifth of the CPU across its processes. Jellyfin's web page plays such files without the server converting them.</td></tr>
+      <tr><td>A 4K AV1 film from a NAS share, two hours</td><td>5.5, Orange Pi 5B</td><td><strong>Firefox:</strong> no decoder stall, with the share added as a Network Drive.</td></tr>
+    </table></div>
+
+    <h2 id="films">Films and discs</h2>
+    <ul>
+      <li><span class="tag both">Both</span> <span class="since">since 5.5</span> <strong>Films from a NAS without skips.</strong> Network Drive adds a share as a drive that reads 32 MiB ahead, so a short pause on the NAS does not interrupt the film.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 6.5</span> <strong>Cinemosk:</strong> a picture-settings window for films. Smooth, Balanced or Sharp enlargement with the GPU cost of each shown next to the choice, banding clean-up, screen fill, and even 24 fps motion at 120 Hz for DVDs. Per-folder settings from inside the player (Alt+C) and a meter (Alt+M).</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 6.5</span> <strong>DVDs and Blu-rays copied to folders play from the desktop.</strong> Right-click the folder, or double-click its VIDEO_TS.IFO; ISO images and the disc menus work too.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 6.5</span> <strong>A disc in a USB drive plays with its menu.</strong> Bought DVDs need libdvdcss, which Plaid Pi cannot include: Cinemosk offers to build it on your computer (about one to two minutes). Blu-ray menus written in Java get Java 21 from the same place. Plaid Pi includes nothing to decrypt commercial DRM Blu-rays.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Blu-ray discs play from their mounted copy,</strong> the region follows your time zone, and the menu keys show on screen when a disc starts. "Playing DVDs and Blu-rays.pdf" in your Documents folder has the steps.</li>
+    </ul>
+
+    <h2 id="audio">Desktop audio</h2>
+    <ul>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>PipeWire and WirePlumber with real-time priority from boot</strong> (PipeWire 1.6.12 on 7.0, 1.6.10 on 6.0; WirePlumber 0.5.18).</li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>The 3.5 mm jack works</strong> and follows plugging like a laptop. HDMI is the default output, or a USB audio device when one is plugged in, and the outputs have plain names.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>USB-to-optical adapters start on Digital Stereo.</strong></li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>Rhythmbox 3.5.1, Audacity and Brasero</strong> are in both images; seeking in FLAC files works since 5.0.</li>
+    </ul>
+
+    <h2 id="network">Wi-Fi, Bluetooth, network</h2>
+    <ul>
+      <li><span class="tag b">5B and 5</span> <span class="since">since 4.0</span> <strong>Wi-Fi joins WPA3 and mixed WPA2/WPA3 networks.</strong> The vendor Wi-Fi driver never handled how Ubuntu 26.04 signals WPA3, so modern home networks refused the board. Our fix was merged by Armbian (<a href="https://github.com/armbian/linux-rockchip/pull/561">linux-rockchip#561</a>).</li>
+      <li><span class="tag b">5B and 5</span> <span class="since">since 4.0</span> <strong>Bluetooth that survives Wi-Fi,</strong> with a helper that heals the onboard module by itself. The ten-second mute at every YouTube ad on a Bluetooth speaker is gone.</li>
+      <li><span class="tag b">5B and 5</span> <span class="since">since 5.0</span> <strong>Bluetooth off and airplane mode stay off,</strong> and Bluetooth comes back after being switched off and on.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 6.5</span> <strong>Two 2.5 GbE ports,</strong> and Wi-Fi 6E with Bluetooth on an Intel AX210 card in the M.2 E-key slot (the card tested here). Orange Pi's own Broadcom card for that slot is untested.</li>
+    </ul>
+
+    <h2 id="apps">Apps</h2>
+    <ul>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>A small image; apps on the first click.</strong> Firefox, LibreOffice, GIMP, Inkscape, Thunderbird, VSCodium and Google Chrome sit in the menu as placeholders that download the real app from its own repository on the first click, then step aside. Six were timed: 45 seconds to five minutes.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>No snaps.</strong></li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>VS Code is not offered:</strong> Microsoft's build ships with telemetry on. VSCodium is.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>A smaller image:</strong> firmware for chips this kernel has no driver for is left out, about 536 MB on disk.</li>
+    </ul>
+
+    <h2 id="storage">Storage and booting</h2>
+    <ul>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>microSD</strong> is what both images were tested from.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Booting from an NVMe drive works on the test board,</strong> tested one way after the release: the running system copied from the card to the drive by hand, started by the boot loader already in the board's SPI flash. <code>armbian-install</code> is not tested (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested">HW-2</a> has the method).</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>The eMMC module is found</strong> (its pins were missing from the device tree; kernel patch 0029) and works as plain storage. Installing Plaid Pi to it is untested.</li>
+      <li><span class="tag b">5B and 5</span> <span class="since">since 4.0</span> <strong>Installing to the 5B's onboard eMMC</strong> has its own guide: <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/EMMC-INSTALL.md">EMMC-INSTALL</a>.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>The first boot asks for a computer name,</strong> so not every board has the same one.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>A hardware watchdog:</strong> if the kernel or systemd hangs for 30 seconds, the board resets itself instead of staying frozen.</li>
+    </ul>
+
+    <h2 id="privacy">Privacy and security</h2>
+    <ul>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>No telemetry of our own.</strong> What the Ubuntu and Armbian base still talks to is on the <a href="privacy.html">privacy page</a>.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>No default passwords.</strong> The first boot has you set your own. Root cannot log in over SSH with a password, only with a key.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>Armbian's browser policies are not applied,</strong> so Chromium and Chrome do not open on Armbian's page or say "Managed by your organization".</li>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>Package sources over https,</strong> and the rpcbind service (port 111) off until an NFS share needs it.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>A first login that asks nothing of the internet:</strong> a short time-zone menu, no location lookup.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>No connection check to Ubuntu</strong> every few minutes. A hotel or café Wi-Fi login page is no longer detected by itself: open a browser to reach it.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Each board makes its own self-signed certificate</strong> on the first boot, as it already did its SSH keys.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Armbian's "agentic desktop" stays out:</strong> an apt pin keeps that desktop and the AI command-line tools published for it from installing from Armbian's repository. Anyone who wants one can get it from its maker.</li>
+    </ul>
+    <p>The <a href="security.html">security page</a> says how to report a problem.</p>
+
+    <h2 id="updates">Updates</h2>
+    <ul>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>Ubuntu's security updates and the browsers' own repositories update daily by themselves.</strong></li>
+      <li><span class="tag both">Both</span> <span class="since">since 5.0</span> <strong>Pro Updates</strong> shows and applies the rest when you open it.</li>
+      <li><span class="tag both">Both</span> <span class="since">since 4.0</span> <strong>Updates cannot undo the work:</strong> the kernel, device tree, boot loader and firmware packages are held and change only with Plaid Pi releases. A new kernel means installing the new image.</li>
+    </ul>
+
+    <h2 id="plus">Orange Pi 5 Plus extras</h2>
+    <ul>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 6.5</span> <strong>Its own image,</strong> for the full RK3588: KDE Plasma, Dolphin with the Network Drive and disc menus.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>The fan no longer stops and starts at idle</strong> (kernel patches 0038–0040): one quiet speed, more only under load, and a one-second start-up pulse for small fans. Measured on one board with one 2-pin fan: steady at 49 to 53 °C idle, 61 to 63 °C with all eight cores busy.</li>
+      <li><span class="tag plus">5 Plus</span> <span class="since">since 7.0</span> <strong>Newer boot firmware:</strong> Rockchip's DDR init v1.24 and BL31 v1.56; four voltage errors no longer appear at boot.</li>
+    </ul>
+
+    <h2 id="not">What it does not do</h2>
+    <ul>
+      <li><strong>Suspend is disabled.</strong></li>
+      <li><strong>The 5 Plus's power button does not wake it:</strong> after Shut down, switch its power off and on.</li>
+      <li><strong>Not tested on the 5 Plus:</strong> the second HDMI output, the HDMI input, the USB-C display output, installing to eMMC, and Orange Pi's Broadcom Wi-Fi card.</li>
+      <li><strong>HDR looks pale</strong> on the one monitor we have, and that is the monitor (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#dsp-2-hdr-looks-pale--on-the-monitor-we-have-it-is-the-monitor">DSP-2</a>).</li>
+      <li><strong>A passive HDMI-to-DisplayPort adapter cannot work,</strong> on any computer (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#dsp-1-two-display-outputs-a-passive-hdmi-to-displayport-adapter-cannot-work">DSP-1</a>).</li>
+      <li><strong>No guaranteed support period.</strong> One maintainer, a vendor 6.1 kernel, best effort, and no commercial product behind it.</li>
+    </ul>
+    <p>The full list, with the workarounds, is <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md">KNOWN-ISSUES</a>.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Not affiliated with Canonical, Armbian, Rockchip, Arm, Google, Mozilla, Microsoft or Shenzhen Xunlong.</p>
+    <p>Code GPL-3.0-or-later · artwork CC BY-SA 4.0 · by defcom5-rockchip, with Claude as co-engineer · <a href="https://github.com/defcom5-rockchip/pi-desktop">source of this site</a></p>
+  </div>
+</footer>
+</body>
+</html>

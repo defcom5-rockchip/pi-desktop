@@ -84,3 +84,15 @@ footer.site p { margin: 4px 0; opacity: .9; }
 footer.site a { color: var(--cream); }
 
 img { max-width: 100%; }
+
+/* features page: contents list and the per-image tags */
+.toc { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.toc li { margin: 0; }
+.toc a { display: inline-block; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; background: #fff8; color: var(--navy); text-decoration: none; font-size: .92rem; }
+.toc a:hover { border-color: var(--orange); }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1; padding: 4px 7px; border-radius: 4px; vertical-align: .12em; white-space: nowrap; }
+.tag.plus { background: var(--orange); color: #fff; }
+.tag.b { background: var(--navy); color: var(--cream); }
+.tag.both { background: var(--cream); color: var(--navy); border: 1px solid var(--rule); }
+h2 .tag { margin-left: 6px; }
+.since { font-size: .78rem; color: var(--muted); white-space: nowrap; margin-right: 2px; }
