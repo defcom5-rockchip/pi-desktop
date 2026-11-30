@@ -616,16 +616,34 @@ fan speed at 70 °C, the kernel slows the CPU at 85 °C and powers off at 115 °
 run at full speed for some seconds. Fans with three or four wires are not driven properly by this two-pin header and
 may only run at the higher speeds.
 
+**Booting from NVMe** (7.0; tested after the release, 2026-11-29). It works on the test board, tested one way. With a
+2 TB NVMe drive in the M.2 M-key slot (the link comes up at PCIe Gen 3, four lanes), the running 7.0 system was copied
+from the microSD card to the drive by hand, and the board starts from the drive with the card taken out: one cold start
+and three restarts so far, 18 to 21 s from the kernel's start to the login screen. What that test depends on:
+
+- **A boot loader in the board's SPI flash.** The chip cannot start from NVMe by itself; the boot loader in the SPI flash
+  finds the drive and loads the kernel from it. The test board's flash holds Orange Pi's U-Boot 2017.09 (build of
+  2026-08-19). The 7.0 image does not write the SPI flash, so a board with nothing there cannot start from NVMe alone.
+- **How the copy was made.** One GPT partition; an ext4 file system made with
+  `-O ^64bit,^metadata_csum,^metadata_csum_seed,^orphan_file`, a precaution so that the old boot loader can read `/boot`
+  (whether it is needed was not tested); `rsync -aHAXx` of the running system; then the new partition's UUID in the
+  copy's `/etc/fstab` and in `rootdev=` in its `/boot/armbianEnv.txt`. No script for this is published yet.
+- **A card in the slot should come first.** That boot loader tries the microSD card before the drive, so take the card
+  out to start from the drive (not tested with a bootable card and the drive both in place).
+
+Not tested on NVMe: `armbian-install`, a different boot loader in the SPI flash, and any other drive. With the M.2 slot
+empty, the kernel logs a failed PCIe link, which is harmless.
+
 Not tested:
 
 - **Installing to eMMC.** The 5 Plus takes an eMMC module; the test board boots from microSD. Its module is found (HS400
   Enhanced Strobe, 233 GiB) once seated firmly, and 7.0's kernel patch 0029 sets the eMMC pins the device tree left out,
-  but nothing has been installed to it yet. [EMMC-INSTALL.md](EMMC-INSTALL.md) and the
+  and it works as plain storage (one ext4 partition, mounted at start-up), but Plaid Pi has not been installed to it or
+  started from it. [EMMC-INSTALL.md](EMMC-INSTALL.md) and the
   `flash-emmc.sh` helper were written for the 5B's onboard eMMC and have not been run on a 5 Plus.
 - **The Broadcom AP6275P Wi-Fi/Bluetooth module** (Orange Pi's optional card for this slot). The 6.5 recipe restores the
   configuration-file link Armbian's November firmware package broke, and the image file carries the fix, but no 5 Plus with
   that module has booted it. The 5B's helpers for that module are in the image and stand down when the module is absent.
-- **NVMe in the M.2 M-key slot** (empty here; the kernel logs the empty slot as a failed PCIe link, which is harmless).
 - **HDMI input, the second HDMI output and the USB-C DisplayPort output.** The single HDMI output used here is the one
   next to the power jack.
 - **Other Wi-Fi cards in the M.2 E-key slot.** Two cannot work with this image, judging by the image and the kernel source

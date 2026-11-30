@@ -69,6 +69,9 @@ kernel `6.1.191-vendor-rk35xx` (tag `pi-desktop-7.0`: 6.5's tree with patches 00
 - **The 5 Plus's eMMC pins** (kernel 0029). Its device tree enables the eMMC controller without the pin settings, so the
   eMMC was found only when the boot loader had set them. 0029 adds them. On the test board a module is found at HS400
   Enhanced Strobe (233 GiB); installing Plaid Pi to it is still untested (HW-2).
+- **Tested after the release (2026-11-29): booting from NVMe.** The running system, copied by hand from the card to a
+  2 TB NVMe drive, starts with the card taken out on the test board, using the boot loader already in its SPI flash.
+  KNOWN-ISSUES HW-2 has the method and what it depends on; `armbian-install` is not tested.
 - **Boot firmware** (5 Plus): Rockchip's DDR init v1.24 and BL31 v1.56, with Rockchip's high-temperature memory-refresh
   change; four CPU/NPU voltage errors no longer appear at boot.
 
