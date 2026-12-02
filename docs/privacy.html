@@ -45,7 +45,7 @@
         <tr><td>Daily</td><td><code>fwupd-refresh.timer</code></td><td><code>cdn.fwupd.org</code> (LVFS)</td><td>downloads the firmware catalogue. Nothing on this board is updated through it.</td></tr>
         <tr><td>When a network connects, then every few minutes, up to 6.5</td><td>NetworkManager's connectivity check (Ubuntu's default)</td><td><code>connectivity-check.ubuntu.com</code> over <strong>plain HTTP</strong></td><td>to tell a working connection from a hotel or caf&eacute; login page. Ubuntu learns your public IP address each time. <strong>7.0 switches it off</strong> (<code>/etc/NetworkManager/conf.d/20-connectivity-ubuntu.conf</code>, <code>enabled=false</code>): a Wi-Fi login page is then not detected by itself; open a browser to reach it. Delete that file to turn the check back on. On 6.5 and earlier, put the same two lines (<code>[connectivity]</code>, <code>enabled=false</code>) in a file of that name.</td></tr>
 <tr><td>On the local network</td><td>Avahi (mDNS)</td><td>your LAN only</td><td><code>.local</code> names.</td></tr>
-<tr><td>Only while you switch it on (7.0)</td><td>Pure Audio</td><td>your LAN only: its phone page on port 8930 (no password), and the NFS shares you added</td><td>playing music; it contacts nothing on the internet.</td></tr>
+<tr><td>Only while you switch it on (from 7.0)</td><td>Pure Audio</td><td>your LAN only: its phone page on port 8930 (no password), and the NFS shares you added</td><td>playing music; it contacts nothing on the internet.</td></tr>
       </tbody>
     </table>
     </div>

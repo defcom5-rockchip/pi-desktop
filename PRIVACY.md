@@ -24,7 +24,7 @@ dock's music pill off, nothing listening on port 111).
 | Daily | `fwupd-refresh.timer` | `cdn.fwupd.org` (LVFS) | downloads the firmware catalogue. Nothing on this board is updated through it. |
 | When a network connects, then every few minutes, up to 6.5 | NetworkManager's connectivity check (Ubuntu's default) | `connectivity-check.ubuntu.com` over **plain HTTP** | to tell a working connection from a hotel or café login page. Ubuntu learns your public IP address each time. **7.0 switches it off** (`/etc/NetworkManager/conf.d/20-connectivity-ubuntu.conf`, `enabled=false`): a Wi-Fi login page is then not detected by itself; open a browser to reach it. Delete that file to turn the check back on. On 6.5 and earlier, put the same two lines (`[connectivity]`, `enabled=false`) in a file of that name. |
 | On the local network | Avahi (mDNS) | your LAN only | `.local` names. |
-| Only while you switch it on (7.0) | Pure Audio | your LAN only: its phone page on port 8930 (no password), and the NFS shares you added | playing music; it contacts nothing on the internet. |
+| Only while you switch it on (from 7.0) | Pure Audio | your LAN only: its phone page on port 8930 (no password), and the NFS shares you added | playing music; it contacts nothing on the internet. |
 
 ## What does not phone home
 

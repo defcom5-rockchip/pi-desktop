@@ -20,16 +20,16 @@ embargo process beyond what GitHub's advisory workflow provides.
 
 **In scope** — what Plaid Pi adds or changes:
 
-- the kernel: Armbian's Rockchip vendor tree merged with upstream stable 6.1.191 (6.5 and 7.0) or 6.1.189 (6.0), Plaid Pi's
+- the kernel: Armbian's Rockchip vendor tree merged with upstream stable 6.1.191 (6.5, 7.0 and 7.5) or 6.1.189 (6.0), Plaid Pi's
   patches and its configuration changes;
 - the recipe and overlay: services, the first-click installers (key pinning, repository files, the polkit
   actions), polkit rules, udev rules, sshd and apt configuration, the os-release keeper;
 - the rebuilt packages: gnome-control-center `+pd3`, Rhythmbox 3.5.1, PipeWire/WirePlumber (PipeWire 1.6.12 `~pd66` in
-  7.0), MPP, rockchip-vaapi, librga, the libmali-hook shim, mpv (`0.42.0-1~pd4` in 6.5 and 7.0 with libplacebo `~pd2` and
-  libdvdread `~pd1`; `+pd3` in 6.0), GStreamer 1.28.9 `~pd1` (6.5 and 7.0) and gst-plugins-good `+pd1` (6.0);
+  7.0 and 7.5), MPP, rockchip-vaapi, librga, the libmali-hook shim, mpv (`0.42.0-1~pd4` in 6.5, 7.0 and 7.5 with libplacebo `~pd2` and
+  libdvdread `~pd1`; `+pd3` in 6.0), GStreamer 1.28.9 `~pd1` (6.5, 7.0 and 7.5) and gst-plugins-good `+pd1` (6.0);
 - Cinemosk (6.5): the picture-settings window, its mpv script (it runs inside mpv with the user's rights) and the disc
   player `cinemosk-play`, plus the Dolphin service menus and the KDE look-and-feel package;
-- Pure Audio (7.0): the `pure-audio` command, its player and phone page (`pure-audio-player`), its tune script, the
+- Pure Audio (from 7.0): the `pure-audio` command, its player and phone page (`pure-audio-player`), its tune script, the
   systemd units and the polkit rule that lets the account it is set up for start the four Pure Audio units without a
   password;
 - Killswitch (5.0), which detaches a stale network mount with one `umount -f -l` through pkexec and never offers
@@ -46,9 +46,9 @@ embargo process beyond what GitHub's advisory workflow provides.
 components, and in Google Chrome, Firefox, Thunderbird, LibreOffice, GIMP, Inkscape and VSCodium (upstream
 builds installed on first click). If Plaid Pi's configuration is what exposes an upstream bug, tell us too.
 
-## Security-relevant defaults (5.0; 6.5 and 7.0 where noted)
+## Security-relevant defaults (5.0; 6.5, 7.0 and 7.5 where noted)
 
-- **Kernel:** Linux 6.1.191 in 6.5 and 7.0 (7.0 adds patches 0029–0040) and 6.1.189 in 6.0 (upstream stable) merged into
+- **Kernel:** Linux 6.1.191 in 6.5, 7.0 and 7.5 (7.0 adds patches 0029–0040, 7.5 the GPU fixes 0041–0043) and 6.1.189 in 6.0 (upstream stable) merged into
   Armbian's Rockchip vendor tree, with Plaid Pi's patches. It adds Ubuntu's usual hardening: Yama ptrace restrictions, hardened usercopy, slab freelist
   hardening and randomisation, and zeroing memory on allocation. User namespaces stay on, because GNOME's image
   sandbox needs them. The kernel packages are held: kernel fixes arrive only with a new Plaid Pi image, which
@@ -57,7 +57,7 @@ builds installed on first click). If Plaid Pi's configuration is what exposes an
   security updates plus new versions of anything installed from the xtradeb and Mozilla Team PPAs and Google's
   repository (Chromium, Firefox, Thunderbird, Chrome …). Armbian's own packages are left out. Armbian's own BSP
   package switches this daily job off; Plaid Pi 5.0 switches it back on (4.0 did not, see below).
-- **Armbian's "agentic desktop" stays out** (7.0): an apt pin keeps Armbian's Hyprland desktop with its AI-agent panel,
+- **Armbian's "agentic desktop" stays out** (from 7.0): an apt pin keeps Armbian's Hyprland desktop with its AI-agent panel,
   and the claude-code, codex and grok-cli packages Armbian publishes for it, from being installed from apt.armbian.com.
   Plaid Pi ships none of them; anyone who wants one of those tools can get it from its maker.
 - **apt sources use https:** Ubuntu's ports archive and Armbian's repository were plain http on 4.0. Packages
@@ -78,7 +78,7 @@ builds installed on first click). If Plaid Pi's configuration is what exposes an
 - **Held packages** do not update until a new Plaid Pi release: the kernel, device tree, boot loader, BSP and
   firmware; PipeWire and WirePlumber; the video stack (MPP, rockchip-vaapi, librga); mpv (and libmpv2 from 6.5); Rhythmbox;
   on the GNOME image also the Mali user-space driver and GNOME Settings (gnome-control-center). `apt-mark showhold` lists them.
-- **GStreamer** is rebuilt (6.5 and 7.0: the 1.28.9 `~pd1` packages; 6.0: gst-plugins-good `+pd1`, a FLAC seeking fix) but not held:
+- **GStreamer** is rebuilt (6.5, 7.0 and 7.5: the 1.28.9 `~pd1` packages; 6.0: gst-plugins-good `+pd1`, a FLAC seeking fix) but not held:
   an Ubuntu security update of the same or a newer upstream version replaces Plaid Pi's build, which keeps you on Ubuntu's
   security fixes (and, on 6.0, drops the FLAC fix until Ubuntu ships it).
 - **SSH** is on and listening from the first boot. Root may log in with a key only; your own account can log in
@@ -86,7 +86,7 @@ builds installed on first click). If Plaid Pi's configuration is what exposes an
   `/etc/ssh/sshd_config.d/` if you don't need it.
 - **No firewall** is installed (no `ufw`). rpcbind (port 111) is off by default; it starts on demand when you mount
   an NFSv3 share.
-- **Pure Audio** (7.0) starts nothing by itself (unless `pure-audio boot on` sets it to start at power-on). While it is
+- **Pure Audio** (from 7.0) starts nothing by itself (unless `pure-audio boot on` sets it to start at power-on). While it is
   on, its phone page listens on port 8930 on every network interface, with no password: anyone who can reach the board
   on your network can browse, play and download the music and use Desktop, Restart and Shut down: use it on a network you
   trust. It answers only to an IP address or the board's own name (a guard against DNS rebinding), refuses commands sent
