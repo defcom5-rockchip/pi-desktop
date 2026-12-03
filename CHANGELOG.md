@@ -1,6 +1,6 @@
 # Changelog
 
-## 7.5 — 2026-12-02
+## 7.5 — 2026-12-03
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 7.5**: 7.0 with video driver 4.5.0, three GPU fixes in the kernel, one
 Dolphin default and Ubuntu's updates up to 2026-12-01. KDE Plasma 6.6 on Mesa's open Panthor GPU driver, Ubuntu 26.04
