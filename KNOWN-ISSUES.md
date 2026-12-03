@@ -3,7 +3,7 @@
 Plaid Pi (formerly Pi-Desktop) is a niche distro with a single maintainer, running on the Rockchip vendor 6.1 kernel.
 This file exists on purpose. We'd rather tell you what's rough than let you find out.
 
-Current as of **Plaid Pi Plus 7.5** (the Orange Pi 5 Plus KDE image, 2026-12-02: 167 of 167 first-boot checks, after one restart (166 of 167 on the first boot, which also resizes the card and took 31 s to reach the desktop)) and
+Current as of **Plaid Pi Plus 7.5** (the Orange Pi 5 Plus KDE image, 2026-12-02: 167 of 167 first-boot checks after one restart; 166 of 167 on the very first boot, when resizing the card brought the login screen up 1 s past the check's 30 s limit) and
 **Plaid Pi 6.0** (the Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept where
 they still apply. The 2.0.x
 sections further down are the retired line's history and stay as they were.
@@ -253,6 +253,35 @@ as SDR, and played without the grain, it dropped as many. The decoder keeps up: 
 frames a second. The same-size HEVC and VP9 clips drop a handful (VID-6), so the cost comes after the decoder; one
 suspect is the driver's conversion of 10-bit AV1 output. Browsers and 4K30 AV1 were not measured. It is being
 investigated for the next video release; meanwhile a 4K30 or 1080p version of the video plays without this.
+
+---
+
+### VID-10: Chrome and Chromium flicker in the lower picture in demanding 4K60 AV1 scenes (7.5)
+
+**Status:** open · found and measured 2026-12-02 on the 7.5 release image (Chrome 158, rockchip-vaapi 4.5.0) · fix
+planned for version 8 · **Severity:** visible flicker · **Affects:** Chrome and Chromium (Chromium seen by eye only)
+playing 4K60 AV1 (YouTube) in its most demanding scenes. In every case we saw, YouTube had started the video in VP9 or
+H.264 and then switched to AV1; at such a switch the browser hands the driver its own picture buffers. Whether it also
+happens without a switch was not checked. With 7.0's driver the picture froze at that switch instead (fixed in 7.5).
+Firefox is not affected.
+
+In the hardest scenes of a demanding 4K60 AV1 video the picture flickers, mostly in its lower part: for one screen
+update it shows an earlier picture, usually from less than half a second before, while the rest already shows the new
+one. When the decoder falls behind, the browser shows each picture as soon as it has it, and the driver copies the
+picture into the browser's buffer from the top down; the browser can show that buffer before the copy has finished.
+A recording of what the screen showed at every update (read from the display's own buffers) caught 152 such updates in
+about 30 seconds of the test video's hardest scenes and 30 in another heavy scene, and none in its calm scenes. The
+recording adds load and may raise the count; by eye the flicker is plainly visible without it. Firefox, which waits
+for each picture, showed none in the same scenes. It is the same timing problem as the rare stale frame noted under
+VID-5 (the driver's KI-16); with the browser's own buffers, which the driver copies each picture into, it shows up as
+this flicker in demanding scenes.
+
+A driver setting that makes the browser wait for every picture (`RKVA_PACE_START=all` in the browser's environment)
+removed the flicker by eye in our test, but costs frames in exactly those scenes: on the test video 12–25 % of the
+frames dropped where the default dropped 0–1 %; in its hardest scene, which drops 21 % even by default, 39 %; and in one
+of our two runs YouTube stalled to buffer. That is why it is not the default. Firefox plays these videos without the
+flicker; a lower YouTube quality is lighter for the decoder but was not measured. The fix, in which the browser waits
+for the copy without holding up the decoder, is planned for version 8.
 
 ---
 
@@ -606,13 +635,14 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 The 6.5, 7.0 and 7.5 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, HDMI 2.1 out, HDMI in, two M.2 slots) and were
 tested on one: on 6.5, 150 of 150 first-boot checks, 4K at 120 Hz on a 32-inch HDMI 2.1 monitor, hardware video in mpv
 (measured) and the browsers (by eye), Wi-Fi and Bluetooth audio on an Intel AX210 card in the M.2 E-key slot; on 7.0,
-164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop).
+164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop);
+on 7.5, 167 of 167 after one restart (166 of 167 on the first boot, 31 s to the login screen while the card was resized).
 
 **The fan** (7.0). The fan table was tuned by ear and thermometer on one board with one small 2-pin 5 V fan, which may
 have a cable rubbing on it: that fan does not turn below about 60 of 255 and needs a push to start at 75, so the driver
 starts it with one second at 150. Your fan may behave differently. If it never turns below about 60 °C, or you hear a
 short burst now and then, that is the fan's starting behaviour, not a fault, and the chip is protected either way: full
-fan speed at 70 °C, the kernel slows the CPU at 85 °C and powers off at 115 °C. Right after the board starts, the fan can
+fan speed at 70 °C, the kernel slows the CPU (and, from 7.5, the GPU) at 85 °C and powers off at 115 °C. Right after the board starts, the fan can
 run at full speed for some seconds. Fans with three or four wires are not driven properly by this two-pin header and
 may only run at the higher speeds.
 
@@ -733,19 +763,25 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
 ## Fixed in 7.5
 
 - **Chrome and Chromium froze the picture when YouTube switched a video from VP9 to AV1** (video driver 4.5.0; the
-  driver's KNOWN-ISSUES, KI-23): the sound played on over the last VP9 picture. **On a 7.0 board:** install
-  `rockchip-vaapi_4.5.0-1_arm64.deb` from the driver's
-  [v4.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.5.0) with
-  `sudo apt install --allow-change-held-packages ./rockchip-vaapi_4.5.0-1_arm64.deb` (the image holds the package).
-- **The GPU's "performance" setting ran it at 200 MHz after its first idle moment** (kernel 0041, from upstream Linux).
-  The default setting was not measurably affected. Kernel only; no fix for a 7.0 board short of 7.5's kernel.
-- **The GPU was never slowed down for heat** (kernel 0043): with the Panthor driver it kept its full clock up to the 115 °C
-  shutdown. Kernel and device tree; no fix for a 7.0 board short of 7.5's kernel.
+  driver's KNOWN-ISSUES, KI-23): the picture stuck on the last pictures of the old codec while the sound played on.
+  **On a 7.0 board:** install the driver by hand: download `rockchip-vaapi_4.5.0-1_arm64.deb` from the driver's
+  [v4.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.5.0), then in that folder run
+  `sudo apt install --allow-change-held-packages ./rockchip-vaapi_4.5.0-1_arm64.deb` (the image holds the driver so
+  that updates leave it alone; the flag lets you replace it), and restart the browser. In the most demanding 4K60 AV1
+  scenes Chrome and Chromium can then flicker instead ([VID-10](#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75)). Plaid Pi 6.0 (Orange Pi 5B and
+  5) has driver 4.0.0; whether its browsers freeze the same way was not checked, and 4.5.0 was not tried on that image.
+- **The GPU was never slowed down for heat** (kernel 0043): with the Panthor driver it kept its full clock up to the
+  115 °C shutdown. The fix is in the kernel and its board description (device tree); a 7.0 board needs the 7.5 image.
 - **A GPU speed change while the GPU was going to sleep or waking up could freeze the board** (kernel 0042). On 7.0 that
-  needed the GPU's limits changed by hand at the wrong moment. Kernel only.
-- **Network Drive's folder button asked for a password** (KDE): Dolphin restored its last session's tabs, and a tab on an
-  `smb://` address asked for that share's password. **On a 7.0 board:** Configure Dolphin…, page Interface, set "Show on
-  startup" to a folder instead of the last session.
+  needed the GPU's limits changed by hand at that moment. No fix for a 7.0 board short of the 7.5 image; there, leave the
+  GPU's limits alone.
+- **The GPU's "performance" speed setting (governor) ran it at 200 MHz after its first idle moment** (kernel 0041, a fix
+  queued in upstream Linux). The default setting was not measurably affected. **On a 7.0 board:** keep the default
+  setting (`simple_ondemand`); there is no other fix short of the 7.5 image.
+- **Network Drive's folder button asked for a password:** Dolphin restored its last session's tabs, and a tab on an
+  `smb://` address asked for that share's password although Network Drive had mounted the drive with its stored login.
+  **On a 7.0 board:** Configure Dolphin… ▸ Interface ▸ Folders & Tabs, and set "Show on startup" to a folder instead of
+  "Folders, tabs, and window state from last time".
 
 ## Fixed in 7.0
 

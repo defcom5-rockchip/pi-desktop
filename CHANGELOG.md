@@ -4,58 +4,67 @@
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 7.5**: 7.0 with video driver 4.5.0, three GPU fixes in the kernel, one
 Dolphin default and Ubuntu's updates up to 2026-12-01. KDE Plasma 6.6 on Mesa's open Panthor GPU driver, Ubuntu 26.04
-packages, kernel `6.1.191-vendor-rk35xx` (tag `pi-desktop-7.5` = 7.0's tree; the recipe applies patches 0001–0043, of
-which 0041–0043 are new). One image, `Plaid-Pi-Plus-7.5-orangepi5-plus.img.zst` (1,435,668,868 bytes, 1.34 GiB). The Orange Pi 5B and 5 stay
-on 6.0. Checked on an Orange Pi 5 Plus on 2026-12-02: 167 of 167 first-boot checks on the board after one restart (166 of 167
-on the first boot, which also resizes the card and took 31 s to reach the desktop), and 142 of 142 checks of the image
-file.
+packages, kernel `6.1.191-vendor-rk35xx` (tag `pi-desktop-7.5`, the same commit as 7.0's; the recipe applies 40 patches,
+numbered 0001–0043 with gaps, of which 0041–0043 are new). One image, `Plaid-Pi-Plus-7.5-orangepi5-plus.img.zst`
+(1,435,668,868 bytes, 1.34 GiB). The Orange Pi 5B and 5 stay on 6.0. Checked: 142 of 142 checks of the image file
+(2026-12-01), and on an Orange Pi 5 Plus (2026-12-02) 167 of 167 first-boot checks after one restart; on the very first
+boot 166 of 167, because resizing the card brought the login screen up after 31 s, 1 s past the check's limit.
 
 ### Fixed
 - **Chrome and Chromium froze the picture when a video switched codec.** YouTube can start a 4K video in VP9 and move it
-  to AV1 partway through (on our test video, about 20 seconds in). In Chrome and Chromium the picture then stopped on
-  the last VP9 pictures while the sound played on, until a reload or a later change of resolution. When the browser
-  restarts its video decoder at the switch, it hands the driver the picture buffers it shows; the old driver ignored
-  them and decoded into buffers of its own that nobody showed. Video driver **rockchip-vaapi 4.5.0 Number Nine "Pepper
-  Pro"** puts each picture into the browser's buffers. Checked on an Orange Pi 5 Plus: across the switch the driver
-  took every buffer Chromium 156 and Chrome 158 handed it (Chrome with the same code built from source) and the picture
-  kept moving; Firefox (VP9) and mpv still decode in hardware. On the 7.5 release image, Chrome's picture kept moving
-  through the switch (by eye). Not checked: a long session, a 10-bit video that switches
-  codec (YouTube sent the test video as 8-bit), and AV1 in Firefox. Details: the driver's KNOWN-ISSUES, KI-23.
-- **The GPU's "performance" setting ran it at 200 MHz** (kernel 0041). This only matters if you or a tool switched the
-  GPU's speed policy (its governor) away from the default. After the GPU's first idle moment, `performance` left it at
-  its lowest clock, a fifth of full speed (a fixed speed set with `userspace` had the same problem, by the code). A GPU
-  benchmark run after a tool that selects `performance` (sbc-bench in review mode leaves it set) measured the GPU at
-  that clock: glmark2 scored 994 instead of 2642. 0041 is the fix from upstream Linux (queued for its next release and
-  marked for the stable kernels). Now `performance` holds 1 GHz after idle and `userspace` keeps the speed it was given.
-  The default (`simple_ondemand`) was not measurably affected; it raises the clock again at its next check.
+  to AV1 partway through (on our test video, about 20 seconds in, when it happened). In Chrome and Chromium the picture
+  then stuck on the last pictures of the old codec while the sound played on; a reload helped only when the video then
+  started on AV1. When the browser restarts its video decoder at the switch, it hands the driver the picture buffers it
+  shows; the old driver ignored them and wrote into buffers of its own that nobody showed. Video driver
+  **rockchip-vaapi 4.5.0 Number Nine "Pepper Pro"** puts each picture into the browser's buffers. Checked on an Orange
+  Pi 5 Plus: across the switch the driver took every buffer Chromium 156 and Chrome 158 handed it (Chrome with a source
+  build of the same driver code) and the picture kept moving; Firefox (VP9) and mpv still decode in hardware. On the
+  7.5 release image, Chrome's picture kept moving through the switch (by eye), and Firefox played the test video's 4K60
+  AV1 on the video engine (the AV1 decoder's interrupt rate showed it; smooth by eye). In the most demanding scenes Chrome and Chromium can now flicker instead (see Known below,
+  VID-10). Not checked: a long browsing session, a 10-bit video that switches codec (YouTube sent the test video as
+  8-bit), and the Plaid Pi 6.0 image for the Orange Pi 5B and 5 (driver 4.0.0). Details: the driver's KNOWN-ISSUES, KI-23.
 - **The GPU was never slowed down for heat** (kernel 0043). With the Panthor GPU driver the kernel's heat protection
   left the GPU out: at 85 °C it slowed the CPUs, while the GPU kept its full clock up to the 115 °C critical shutdown.
   The GPU now has the same 85 °C limit as the CPUs. Checked with the limit set 2 °C above the board's temperature for a
-  test: the GPU stepped down to 400 MHz with the CPUs, and in an earlier run of the same setup it returned to full speed
-  once the load stopped.
-- **A GPU speed change while the GPU was going to sleep could freeze the board** (kernel 0042, our fix). If the GPU's
-  speed limit changed just as the GPU was going to sleep or waking up, the new speed was sent to its clock while that
-  clock was switched off; the board froze and its watchdog (a timer that restarts a hung board) restarted it, with
-  nothing in the logs. In 7.0 that needed someone to change the GPU's limits by hand as it went idle; with 0043 the heat
-  protection changes them on its own, so 0043 is only safe with 0042. A change that arrives while the clock is off now
-  waits until the GPU wakes. Checked: a stress test that froze the board within seconds on 7.0's kernel ran 10 minutes
-  without a freeze on 7.5's kernel (1.5 million speed changes, none sent while the clock was off), and 30 minutes on an
-  earlier test kernel with the same fix.
-- **Opening a network drive asked for a password** (KDE). Network Drive's folder button opened the drive in Dolphin, and
-  Dolphin also brought back the tabs of its last session; a tab that had browsed the NAS directly (an `smb://` address)
-  asked for that share's password, though the drive needs none. Dolphin now opens just the folder it is asked for. To
-  have it restore your tabs again: Configure Dolphin…, page Interface, "Show on startup". On the 7.5 release image the
-  folder button opened a drive with no password prompt (by eye).
+  test: the GPU stepped down to 400 MHz with the CPUs; in an earlier test with the first form of this change it
+  returned to full speed once the load stopped. Not checked: a board that reaches 85 °C by itself.
+- **A GPU speed change while the GPU was going to sleep or waking up could freeze the board** (kernel 0042, our fix).
+  The new speed was sent to the GPU's clock while that clock was switched off; the board froze and its watchdog (a
+  timer that restarts a hung board) restarted it, with nothing in the logs. Now the change waits until the GPU wakes.
+  On 7.0 this needed someone to change the GPU's limits by hand at that moment; in 7.5 the heat protection (0043)
+  changes them on its own, so the two fixes ship together. Checked: a stress test that froze the board within seconds
+  without 0042 (on a test kernel with 7.0's Panthor driver) ran 10 minutes without a freeze on 7.5's kernel (1.5
+  million speed changes, none sent while the clock was off), and 30 minutes on an earlier test kernel with the same fix.
+- **The GPU's "performance" speed setting ran it at 200 MHz** (kernel 0041). This matters only if you or a tool switched
+  the GPU's speed setting (its "governor") away from the default. After the GPU's first idle moment, `performance` left
+  it at its lowest clock, a fifth of its full 1 GHz (by reading the code, a fixed speed set with `userspace` had the
+  same problem; not tested). A GPU benchmark run after a tool that selects `performance` (sbc-bench in review mode
+  leaves it set) measured the GPU at that clock: glmark2 scored 994 instead of 2642. 0041 is a fix queued in upstream
+  Linux for its next release and marked for its stable kernels. Now `performance` holds 1 GHz after idle and, by the
+  code, `userspace` keeps the speed it was given. The default (`simple_ondemand`) was not measurably affected: it raises
+  the clock again at its next check, and on 7.0 it still reached 1 GHz under load (glmark2 2642).
+- **Network Drive's folder button asked for a password.** It opened the drive in Dolphin, and Dolphin also brought back
+  the tabs of its last session; a tab that had browsed the NAS directly (an `smb://` address) asked for that share's
+  password, although Network Drive had already mounted the drive with its stored login. Dolphin now opens just the
+  folder it is asked for. To have it restore your tabs again: Configure Dolphin… ▸ Interface ▸ Folders & Tabs ▸ "Show
+  on startup": "Folders, tabs, and window state from last time". On the 7.5 release image the folder button opened a
+  drive with no password prompt (by eye).
 
 ### Changed
 - Video driver: rockchip-vaapi 4.5.0 Number Nine "Pepper Pro" (was 4.0.0).
-- **Ubuntu's updates up to 2026-12-01**, 16 packages: ca-certificates, expat, git, jq, libevent, Cyrus SASL, S-Lang,
-  libsndfile, SQLite, rsync (3.5.2, was 3.4.1), rsyslog and zip. No package was added or removed; apart from these, the
-  video driver and the rebuilt kernel, every package is the one 7.0 shipped.
+- **Ubuntu's updates up to 2026-12-01**, 16 packages from 12 sources: ca-certificates, expat, git, jq, libevent, Cyrus
+  SASL, S-Lang, libsndfile, SQLite, rsync (3.5.2, was 3.4.1), rsyslog and zip. No package was added or removed; apart
+  from these, the video driver and the rebuilt kernel, every package has the version 7.0 shipped.
 
 ### Known
+- **New: Chrome and Chromium flicker in the lower picture in demanding 4K60 AV1 scenes (VID-10).** In the hardest
+  scenes the browser can show a picture before the driver has finished copying it in, so for one screen update the
+  lower part shows an earlier picture. Firefox is not affected. Making the browser wait for every picture removed it by
+  eye in our test but dropped 12–25 % of the frames in those scenes, so it is not the default; the fix is planned for
+  version 8.
 - As in 7.0: to start the 5 Plus after Shut down, switch its power off and on (its power button turns the board off but
-  does not wake it); Wi-Fi and Ethernet on the same network (NET-3), seen once, under investigation.
+  does not wake it); Wi-Fi and Ethernet on the same network can leave the wired port without routes (NET-3), seen once,
+  under investigation.
 
 ## 7.0 — 2026-11-29
 

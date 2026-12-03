@@ -24,9 +24,9 @@ passed, and again after all seven first-click apps and Pro Updates had run), aga
 The 6.5 image was checked on an Orange Pi 5 Plus (2026-11-17: 150 of 150 first-boot checks, and again after Pro Updates
 and all seven first-click apps); items marked 6.5 were measured there. The 7.0 image was checked on an Orange Pi 5 Plus
 (2026-11-29: 164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop)); items marked 7.0 were measured on that board, and each says on which build. The 7.5
-image was checked on an Orange Pi 5 Plus (2026-12-02: 167 of 167 first-boot checks, after one restart (166 of 167 on the first boot, which also resizes the card
-and took 31 s to reach the desktop)); items marked 7.5
-were measured on that board.
+image was checked on an Orange Pi 5 Plus (2026-12-02: 167 of 167 first-boot checks after one restart; 166 of 167 on the
+very first boot, when resizing the card brought the login screen up 1 s past the check's 30 s limit); items marked 7.5
+were checked on that board, and each says how.
 
 - **Pure Audio (new in 7.0): the 5 Plus as a quiet music player for a USB DAC that you run from a phone.** The Pure Audio
   menu entry (or `pure-audio on`) closes the desktop, with no restart, and mpv plays your music straight to a USB DAC: no
@@ -75,10 +75,11 @@ were measured on that board.
   screen turned off at 120 Hz, a black screen after the monitor was power-cycled — are fixed by kernel patches
   0008, 0010 and 0011, each re-tested on hardware. One boot argument hides 120 Hz again; 4K@60 needs none of this.
 - **A flicker-free desktop and browser.** On the 6.0 image the GPU's proprietary user-space driver instead of Mesa panfork, on
-  the 6.5 and 7.0 images Mesa's open Panthor driver, and AFBC scanout rejected in the kernel (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is gone.
-- **Hardware video, including 10-bit and AV1, in Chromium** (shipped on the 6.0 image, a first-click install on the 6.5
-  and 7.0 KDE images). Our
-  [rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi) driver, 4.5.0, on our build of Rockchip's
+  the 6.5, 7.0 and 7.5 images Mesa's open Panthor driver, and AFBC scanout rejected in the kernel (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is gone. Video in Chrome and Chromium is a separate matter:
+  [VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75).
+- **Hardware video, including 10-bit and AV1, in Chromium** (shipped on the 6.0 image, a first-click install on the 6.5,
+  7.0 and 7.5 KDE images). Our
+  [rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi) driver (4.5.0 on 7.5, 4.0.0 on 6.0), on our build of Rockchip's
   MPP library. Measured on 4.0 (2026-10-03): Chromium decodes a 4K HEVC **Main 10** file on the video engine — 595
   frames, none dropped, about a fifth of the CPU (21 % across its processes) — so Jellyfin direct-plays 10-bit
   without transcoding, out of the box; Chromium is 155 in 5.0. H.264, 8-bit HEVC and VP9 likewise, and VP9 now
@@ -88,22 +89,25 @@ were measured on that board.
   YouTube 4K60 AV1 on the video engine with 1.2–1.5 % of frames dropped after start-up, where driver 3.0.0 dropped
   91–95 %; Chromium and Chrome start AV1 playback clean in 10 of 10 measured first plays (VID-5). mpv (0.41 in 6.0, 0.42 from 6.5) goes
   through VA-API, with profiles that keep DVDs and Blu-rays from stuttering at 120 Hz.
-- **The Number Nine Pepper video driver.** Our VA-API driver, rockchip-vaapi 4.5.0 "Pepper Pro", hands video to the
+- **The Number Nine Pepper video driver.** Our VA-API driver, rockchip-vaapi "Pepper Pro" (4.5.0 on 7.5, 4.0.0 on 6.0), hands video to the
   RK3588's video engine, so Chromium, Chrome, Firefox and mpv decode H.264, HEVC, VP9 and AV1, 8- and 10-bit, in
   hardware (KNOWN-ISSUES lists the exceptions). 4.0.0 rebuilds the H.264 and HEVC headers per picture, so most of the
-  streams earlier releases decoded wrong now decode bit-exact (VID-8: H.264 conformance 74 → 111 of 135, HEVC 17 → 141 of 147). 4.5.0 (7.5)
-  decodes into the picture buffers a browser hands it, so the picture no longer freezes in Chrome and Chromium when
-  YouTube switches a video from VP9 to AV1 (checked on the 5 Plus with Chromium 156 and Chrome 158, and in Chrome by eye on the
-  7.5 release image). For AV1 it rebuilds the headers MPP needs from the VA-API parameters,
-  and with our MPP build each picture is decoded once. A fork of Eduardo García-Mádico Portabella's driver:
+  streams earlier releases decoded wrong now decode bit-exact (VID-8: H.264 conformance 74 → 111 of 135, HEVC 17 → 141 of 147). For AV1 it rebuilds the headers MPP needs from the VA-API parameters,
+  and with our MPP build each picture is decoded once. 4.5.0 (7.5) puts each picture into the buffers a browser hands
+  it, so the picture no longer freezes in Chrome and Chromium when YouTube switches a video from VP9 to AV1 (checked on
+  the 5 Plus with Chromium 156 and Chrome 158, and in Chrome by eye on the 7.5 release image). In the most demanding
+  4K60 AV1 scenes Chrome and Chromium can flicker instead, in the lower part of the picture; Firefox does not
+  ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75),
+  fix planned for version 8). A fork of Eduardo García-Mádico Portabella's driver:
   [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi). *Number Nine* is a tribute to
   the 1980s graphics-card maker, whose Pepper co-processor boards name the releases; not affiliated with or endorsed
   by Number Nine or the successors to its assets.
-- **GPU fixes (7.5, kernel 0041–0043).** The GPU now slows down for heat at 85 °C with the CPUs (with the Panthor
-  driver it kept its full clock up to the 115 °C shutdown); its "performance" setting holds full speed after an idle
-  moment instead of 200 MHz (the fix from upstream Linux); and a speed change that arrives while the GPU is going to sleep
-  or waking up waits for it, where it could freeze the board (our fix; a stress test that froze 7.0's kernel within
-  seconds ran 10 minutes clean on 7.5's).
+- **GPU fixes (7.5, kernel 0041–0043).** The GPU now slows down for heat at 85 °C with the CPUs; with the Panthor
+  driver it kept its full clock up to the 115 °C shutdown. A speed change that arrives while the GPU is going to sleep or
+  waking up now waits until the GPU is awake; before, it could freeze the board (our fix; a stress test that froze the
+  board within seconds without it ran 10 minutes without a freeze on 7.5's kernel). Its "performance" speed setting
+  (governor) holds full speed (1 GHz) after an idle moment instead of dropping to 200 MHz (a fix queued in upstream
+  Linux); the default setting was not measurably affected.
 - **Dual-core VP9.** The RK3588's two video decoder cores work on VP9 together again. A frame label that the hardware
   compares in 16 bits made both cores reset after 65,536 frames (about 18 minutes of 60 fps video), so upstream MPP
   and Plaid Pi 4.0 decoded VP9 on one core. Our fix wraps the label where the hardware does; Rockchip's reviewer
@@ -176,7 +180,8 @@ reported that the earlier 2.0.x image boots on it, and nobody has reported 4.0 o
 One maintainer, a vendor 6.1 kernel, best effort. It ships a [KNOWN-ISSUES](KNOWN-ISSUES.md) file on purpose —
 we'd rather tell you what's rough than let you find out. Suspend is disabled. 10-bit video is hardware-decoded in
 Chromium, Chrome and mpv, and in Firefox (on the GNOME image through our launcher library; VID-5, VID-7); AV1 in Chromium
-can show a rare stale frame mid-stream.
+can show a rare stale frame mid-stream, and on 7.5, in the most demanding 4K60 AV1 scenes, Chrome and Chromium can flicker
+in the lower part of the picture ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75); Firefox is not affected).
 HDR on the maintainer's monitor stays pale, and that is the monitor. The Orange Pi 5B and 5 have two display outputs,
 HDMI 2.1 and DisplayPort over USB-C, nothing else (the 5 Plus adds a second HDMI output and an HDMI input, untested here:
 HW-2); a passive HDMI-to-DisplayPort adapter cannot work on any computer
@@ -224,7 +229,8 @@ Don't trust the image; audit the recipe.
   all but 0016 also as commits on the tag; 0016 patches drivers Armbian adds at build time; 4.0: tag `pi-desktop-4.0`):
   [defcom5-rockchip/linux-rockchip](https://github.com/defcom5-rockchip/linux-rockchip).
 - **Video driver** — [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi),
-  release [v4.5.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.5.0).
+  release [v4.5.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.5.0) (7.5;
+  [v4.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.0.0) for 6.0).
 
 [LEGAL.md](LEGAL.md) has the complete corresponding-source table, the licences and the trademark notes.
 

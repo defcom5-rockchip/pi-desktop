@@ -68,17 +68,17 @@ sync</code></pre>
     <h2>3. First boot</h2>
     <ol>
       <li>Insert the card, connect the monitor, keyboard and mouse, power on. The first boot takes longer: it grows the filesystem to the whole card.</li>
-      <li>Armbian's setup runs in a text console: it first asks for a <strong>root password</strong>, then a user name, a password, your real name and a shell. Plaid Pi then asks for a <strong>computer name</strong> (it suggests <code>&lt;user&gt;-plaidpi</code>). The time zone and locale are suggested from your public IP address (see the <a href="privacy.html">privacy page</a>) and can be changed.</li>
+      <li>Armbian's setup runs in a text console: it first asks for a <strong>root password</strong>, then a user name, a password, your real name and a shell. Plaid Pi then asks for a <strong>computer name</strong> (it suggests <code>&lt;user&gt;-plaidpi</code>). On 6.0 the time zone and locale are suggested from your public IP address (see the <a href="privacy.html">privacy page</a>) and can be changed. On 7.5 Plaid Pi asks for the time zone in a short menu and keeps English (US); it looks nothing up.</li>
       <li>After the setup you get the login screen, at this and every later boot (on 4.0 the setup session logged you in once without asking). On the 7.0 and 7.5 images the account you created has two guides in its Documents folder: <em>Pure Audio Guide.pdf</em> and <em>Playing DVDs and Blu-rays.pdf</em>.</li>
       <li>On an HDMI 2.1 monitor, 120 Hz is in <strong>Settings ▸ Displays ▸ Refresh Rate</strong> (7.5, KDE: <strong>System Settings ▸ Display &amp; Monitor</strong>). <em>Plaid Pi How-To.txt</em> on the desktop explains screen scaling at 120 Hz, how to get Google Chrome, and the apps that install on first click.</li>
       <li>Firefox, LibreOffice, GIMP, Inkscape, Thunderbird, VSCodium and Google Chrome are in the app grid (6.0) or the Application Launcher (7.5, where Chromium is one more) as placeholders; the first click downloads the real app from its own repository (you will be asked for your password).</li>
     </ol>
     <div class="note">
-      <strong>Wi-Fi during setup:</strong> the wizard can join a Wi-Fi network for the time-zone lookup. WPA3 and WPA2/WPA3 networks work on both images (the 5B's AP6275P needed kernel patch 0006, which Armbian merged on 2026-10-21; the 5 Plus test board uses an Intel AX210).
+      <strong>Wi-Fi during setup:</strong> on 6.0 the wizard can join a Wi-Fi network for the time-zone lookup (7.5 does no lookup). WPA3 and WPA2/WPA3 networks work on both images (the 5B's AP6275P needed kernel patch 0006, which Armbian merged on 2026-10-21; the 5 Plus test board uses an Intel AX210).
     </div>
 
     <h2>4. Installing to eMMC</h2>
-    <p><strong>Orange Pi 5B only, for now:</strong> the guide and the helper were written for the 5B's onboard eMMC and have not been run on a 5 Plus (on the test board the eMMC module is found, and kernel patch 0029 (since 7.0) sets its pins, but nothing has been installed to it yet: HW-2).</p>
+    <p><strong>Orange Pi 5B only, for now:</strong> the guide and the helper were written for the 5B's onboard eMMC and have not been run on a 5 Plus (on the test board the eMMC module is found, and kernel patch 0029, in the image since 7.0, sets its pins, but nothing has been installed to it yet: HW-2).</p>
     <p>The 5B's onboard eMMC is faster and more reliable than any microSD, and it is also where most "I installed it and the board misbehaves" reports come from: on RK3588 the bootloader and the operating system can come from different places, and copying a root filesystem onto the eMMC does <em>not</em> install a bootloader. Write the <strong>whole image</strong> to the eMMC, from a running Plaid Pi on a microSD, and read <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/EMMC-INSTALL.md">EMMC-INSTALL.md</a> first — it covers identifying the right device, wiping a factory-Android eMMC, and maskrom recovery.</p>
 
     <h2>Something wrong?</h2>
