@@ -50,7 +50,7 @@ were checked on that board, and each says how.
   6.1-only fix. This was found by reading the driver; the short bursts of missed intervals the board reports look the
   same before and after, and no difference has been measured.
 - **An Orange Pi 5 Plus image (new in 6.5): KDE Plasma 6.6 on the open Panthor GPU driver.** The same video stack, the
-  Plaid look on Plasma, Dolphin with the Network Drive and disc menus, 4K at 120 Hz on its HDMI 2.1 output; tested on one
+  Plaid look on Plasma, Dolphin with the Network Drive and disc menus, 4K at 120 Hz on its first HDMI output; tested on one
   5 Plus here (what was not: [KNOWN-ISSUES HW-2](KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested)).
   7.0 boots it with Rockchip's DDR init v1.24 and BL31 v1.56 (four CPU/NPU voltage errors no longer appear at boot) and
   sets the eMMC pins its device tree leaves out (kernel patch 0029).
@@ -71,6 +71,9 @@ were checked on that board, and each says how.
   120 Hz) for DVDs;
   per-folder overrides from inside mpv (Alt+C), a meter (Alt+M).
 - **4K at 120 Hz over HDMI, out of the box** (the 5B since 4.0, the 5 Plus since 6.5). The vendor kernel reaches HDMI 2.1 FRL with our clock patches.
+  On the 5 Plus, plug the monitor into its first HDMI output, which KDE's Display Configuration lists as HDMI-A-1. The
+  second output (HDMI-A-2) runs on a display channel that stops at 4K at 60 Hz, so there 120 Hz is offered only up to
+  2560×1440 (both checked on our board, 2026-12-03).
   The three ways it failed on the way there — a black screen after 14 minutes to 3 hours, a hard hang when the
   screen turned off at 120 Hz, a black screen after the monitor was power-cycled — are fixed by kernel patches
   0008, 0010 and 0011, each re-tested on hardware. One boot argument hides 120 Hz again; 4K@60 needs none of this.
