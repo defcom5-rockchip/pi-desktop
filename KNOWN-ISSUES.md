@@ -682,7 +682,7 @@ Not tested:
   firmware (only the MT7961 files that MT7921 cards use), and **Intel BE200**, because this 6.1 kernel's Intel Wi-Fi driver
   predates it. Intel AX200 and AX210 have their Wi-Fi and Bluetooth firmware in the image; the AX210 is the card tested.
 
-The Orange Pi 5B and the original 5 use the 6.0 image, which was withdrawn and is being rebuilt; a newer image for them follows once it has been through the same tests.
+The Orange Pi 5B and the original 5 use the 6.0 image, which was withdrawn and is being rebuilt; the rebuilt image will be linked from the download page.
 
 ---
 
