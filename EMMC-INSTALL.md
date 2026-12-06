@@ -3,7 +3,7 @@
 > **The Orange Pi 5B and 5 image (Plaid Pi 6.0, `Plaid-Pi-6.0-orangepi5b.img.zst` in the commands below) was withdrawn and is
 > being rebuilt.** The steps are for when it is back.
 
-> **Orange Pi 5 Plus (Plaid Pi Plus 6.5 and 7.0):** this guide and `flash-emmc.sh` were written for the 5B's onboard eMMC and
+> **Orange Pi 5 Plus (Plaid Pi Plus 6.5, 7.0 and 7.5):** this guide and `flash-emmc.sh` were written for the 5B's onboard eMMC and
 > have not been run on a 5 Plus. The test board boots from microSD; its eMMC module is found (HS400 Enhanced Strobe, 233 GiB)
 > once seated firmly, and 7.0's kernel patch 0029 sets the eMMC pins the 5 Plus device tree left out (before it, the eMMC was
 > found only when the boot loader had set them), but nothing has been installed to it yet (KNOWN-ISSUES HW-2). The steps
