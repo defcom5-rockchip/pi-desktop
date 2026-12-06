@@ -27,7 +27,7 @@
 <section class="hero">
   <div class="wrap">
     <h1>The Orange Pi 5, 5B and 5 Plus, as a desktop computer.<small><span class="version">Plaid Pi Plus 7.5</span> for the Orange Pi 5 Plus (KDE Plasma 6.6) and <span class="version">6.0</span> for the 5B and 5 (GNOME 50) — Ubuntu 26.04 packages, built with the Armbian framework</small></h1>
-    <p>Plaid Pi — the new name of Pi-Desktop — gives you 4K at 120 Hz over HDMI out of the box, a flicker-free desktop, hardware video including AV1, Wi-Fi that joins your network, Bluetooth that survives Wi-Fi — and a known-issues file on purpose.</p>
+    <p>Plaid Pi — the new name of Pi-Desktop — gives you 4K at 120 Hz over HDMI out of the box, a flicker-free desktop, hardware video including AV1, Wi-Fi that joins your network, Bluetooth that survives Wi-Fi (5B) — and a known-issues file on purpose.</p>
     <a class="btn" href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v7.5.0">Download Plaid Pi Plus 7.5 (Orange Pi 5 Plus)</a>
     <a class="btn secondary" href="download.html">How to install</a>
     <a class="btn secondary" href="features.html">Every feature</a>
@@ -57,7 +57,7 @@
       <li><strong>Netflix and Prime Video in the browsers (new in 6.0).</strong> Install Google Chrome with one click; Chromium and Firefox then use Chrome's Widevine module too, so keep Chrome installed (nothing is copied; it stays Google's install). Checked on the 6.0 test builds: Netflix plays in Chrome, Chromium and Firefox, Prime Video in Firefox and Chrome, and the sign-ins survive a reboot; other services using Widevine were not tried. Linux gets Widevine's software level, so the video is decoded by the CPU, not the video engine, and services choose the quality: Netflix sent 1080p at 24 fps, Prime Video standard definition.</li>
       <li><strong>Films from a NAS without skips (new in 5.5).</strong> Network Drive (Utilities, or right-click a share in Files ▸ <em>Add as Network Drive…</em>) adds the share as a drive that reads 32 MiB ahead, so a short pause on the NAS doesn't interrupt the film; in a two-hour test a 4K AV1 film played from one in Firefox with no decoder stall.</li>
       <li><strong>Wi-Fi joins WPA3 and WPA2/WPA3 networks.</strong> A one-branch bug in the vendor Wi-Fi driver refused every modern home network with Ubuntu 26.04's wpa_supplicant; fixed, and merged by Armbian into its vendor-kernel branch on 2026-10-21 (armbian/linux-rockchip#561).</li>
-      <li><strong>Bluetooth that survives Wi-Fi.</strong> The AP6275P boot-race and coexistence fixes from 2.0.x, carried over with the self-healing sentinel. The ten-second mute at every YouTube ad on a Bluetooth speaker is gone.</li>
+      <li><strong>Bluetooth that survives Wi-Fi (5B).</strong> The AP6275P boot-race and coexistence fixes from 2.0.x, carried over with the self-healing sentinel. The ten-second mute at every YouTube ad on a Bluetooth speaker is gone.</li>
       <li><strong>Audio.</strong> PipeWire 1.6.10 (1.6.12 from 7.0) with real-time priority from boot; the 3.5 mm jack works and follows plugging; Rhythmbox 3.5.1, Audacity, Brasero.</li>
       <li><strong>Screensaver instead of blanking</strong> on the GNOME image (the KDE image uses Plasma's power management), lock on demand, a login screen at every boot with the Plaid Pi logo on it.</li>
       <li><strong>Fixes you would otherwise find yourself.</strong> GUI password prompts that hang on Ubuntu 26.04 with a 6.1 kernel; a large file copy that could get the whole session killed; every board called "pidesktop".</li>
