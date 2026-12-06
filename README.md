@@ -1,7 +1,7 @@
 # Plaid Pi (formerly Pi-Desktop)
 ### The Orange Pi 5, 5B and 5 Plus, as a desktop computer.
 
-**Plaid Pi Plus 7.5** (Orange Pi 5 Plus) · **Plaid Pi 6.0** (Orange Pi 5B and 5) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
+**Plaid Pi Plus 7.5** (Orange Pi 5 Plus) · **Plaid Pi 6.0** (Orange Pi 5B and 5; image being rebuilt) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
 [Privacy](PRIVACY.md) · [Legal](LEGAL.md) · [Security](SECURITY.md) · [Website](https://defcom5-rockchip.github.io/pi-desktop/)
 
 > The 2.0.x line on `ubuntu-rockchip` was retired at v2.0.2 (2026-09-23); 4.0 was its successor on a new base;
@@ -12,7 +12,7 @@
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor kernel
 merged with upstream stable Linux plus the Plaid Pi kernel patches: **Plaid Pi Plus 7.5** for the Orange Pi 5 Plus (RK3588; KDE
 Plasma 6.6 on Mesa's open Panthor GPU driver, kernel 6.1.191) and **Plaid Pi 6.0** for the Orange Pi 5B and Orange Pi 5
-(RK3588S; GNOME 50 on Arm's Mali driver, kernel 6.1.189). Not affiliated with or endorsed by Canonical or Armbian. Not a Raspberry Pi product.
+(RK3588S; GNOME 50 on Arm's Mali driver, kernel 6.1.189; its image is being rebuilt). Not affiliated with or endorsed by Canonical or Armbian. Not a Raspberry Pi product.
 
 ![The 6.0 GNOME image. Plaid Pi on a 32-inch 4K monitor at 120 Hz: tartan-canopied penguins parachuting over a dusk horizon under the Plaid top bar; the dock auto-hides until the pointer reaches the bottom edge.](docs/img/desktop.png)
 
@@ -199,7 +199,7 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 
 **Plaid Pi Plus 7.5 for the Orange Pi 5 Plus** — [Releases](../../releases): `Plaid-Pi-Plus-7.5-orangepi5-plus.img.zst` (1.34 GiB;
 6.50 GiB written; a 16 GB card or more) and its `.sha256`.
-**Plaid Pi 6.0 for the Orange Pi 5B and 5** — `Plaid-Pi-6.0-orangepi5b.img.zst` (1.39 GiB; 6.50 GiB written) and its `.sha256`.
+**Plaid Pi 6.0 for the Orange Pi 5B and 5** — the image was withdrawn and is being rebuilt; the rebuilt image will be linked here.
 Verify the checksum, write
 the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`), boot. The first boot grows the
 filesystem to the card, then asks (in a text console) for a root password, then a user, a password and a computer name. Step by step on the
