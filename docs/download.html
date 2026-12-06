@@ -37,7 +37,7 @@
     <ul>
       <li>An Orange Pi 5 Plus (the 7.5 image), an Orange Pi 5B or the original Orange Pi 5 (both use the 6.0 image, being rebuilt). The 5 Plus and the 5B are the boards the images are built for and tested on; the 5 is supported through <a href="https://github.com/defcom5-rockchip/pi-desktop/issues">issues</a> and the recipe (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us">HW-1</a>); what was not tested on the 5 Plus is in <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested">HW-2</a>.</li>
       <li>A microSD card of 16 GB or more (the 7.5 image is about 6.50 GiB uncompressed, the 6.0 image 6.50 GiB; both grow to fill the card on first boot), or the 5B's eMMC.</li>
-      <li>An HDMI monitor, keyboard and mouse for the first boot. 120 Hz needs an HDMI 2.1 monitor and cable; 4K at 60 Hz works on any 4K HDMI monitor.</li>
+      <li>An HDMI monitor, keyboard and mouse for the first boot. 120 Hz needs an HDMI 2.1 monitor and cable; 4K at 60 Hz works on any 4K HDMI monitor. On the 5 Plus, 4K at 120 Hz works only on the first HDMI output (<code>kscreen-doctor -o</code> names it HDMI-A-1): if 4K at 120 Hz is not offered, move the cable to the other HDMI output.</li>
       <li>A power supply rated for the board. A marginal phone charger browns out under load and looks exactly like a software crash.</li>
     </ul>
 

@@ -586,7 +586,8 @@ ten times per HDMI hotplug (it probes the empty USB-C DisplayPort). None of thes
 **Status:** by design · **Severity:** recovery note · **Affects:** HDMI monitors that accept 4K at 120 Hz
 
 Plaid Pi enables HDMI 2.1 (FRL) modes with the boot argument `rockchipdrm.allow_frl=1`, so a capable monitor gets
-4K at 120 Hz. The fixes behind it (kernel patches 0008, 0010, 0011) were tested on one monitor and one cable. If a
+4K at 120 Hz (on the Orange Pi 5 Plus only through the first HDMI output, HDMI-A-1; the second stops at 4K at 60 Hz,
+HW-2). The fixes behind it (kernel patches 0008, 0010, 0011) were tested on one monitor and one cable. If a
 monitor or cable shows a black screen or drops out at 120 Hz: on another computer, open the card's boot partition,
 edit `armbianEnv.txt` and remove `rockchipdrm.allow_frl=1` from the `extraargs=` line. The board then offers at most
 4K at 60 Hz, which needs none of this. Using HDMI at 120 Hz and DisplayPort over USB-C at the same time has not been
@@ -632,7 +633,7 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 
 **Status:** supported from 6.5 (its own image, tested on one board) · **Severity:** informational
 
-The 6.5, 7.0 and 7.5 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, HDMI 2.1 out, HDMI in, two M.2 slots) and were
+The 6.5, 7.0 and 7.5 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, two HDMI outputs, HDMI in, two M.2 slots) and were
 tested on one: on 6.5, 150 of 150 first-boot checks, 4K at 120 Hz on a 32-inch HDMI 2.1 monitor, hardware video in mpv
 (measured) and the browsers (by eye), Wi-Fi and Bluetooth audio on an Intel AX210 card in the M.2 E-key slot; on 7.0,
 164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop);
@@ -674,8 +675,8 @@ Not tested:
 - **The Broadcom AP6275P Wi-Fi/Bluetooth module** (Orange Pi's optional card for this slot). The 6.5 recipe restores the
   configuration-file link Armbian's November firmware package broke, and the image file carries the fix, but no 5 Plus with
   that module has booted it. The 5B's helpers for that module are in the image and stand down when the module is absent.
-- **HDMI input, the second HDMI output and the USB-C DisplayPort output.** The single HDMI output used here is the one
-  next to the power jack.
+- **HDMI input and the USB-C DisplayPort output.** 4K at 120 Hz was tested on the first HDMI output (HDMI-A-1). The
+  second (HDMI-A-2) was also used here, at 4K at 60 Hz; it offers 120 Hz only up to 2560×1440 (2026-12-03).
 - **Other Wi-Fi cards in the M.2 E-key slot.** Two cannot work with this image, judging by the image and the kernel source
   (no such card was tried): **MediaTek MT7922** (AMD RZ616) cards, because the image's firmware package has no MT7922
   firmware (only the MT7961 files that MT7921 cards use), and **Intel BE200**, because this 6.1 kernel's Intel Wi-Fi driver

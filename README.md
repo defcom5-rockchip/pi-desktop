@@ -71,12 +71,13 @@ were checked on that board, and each says how.
   120 Hz) for DVDs;
   per-folder overrides from inside mpv (Alt+C), a meter (Alt+M).
 - **4K at 120 Hz over HDMI, out of the box** (the 5B since 4.0, the 5 Plus since 6.5). The vendor kernel reaches HDMI 2.1 FRL with our clock patches.
-  On the 5 Plus, plug the monitor into its first HDMI output, which KDE's Display Configuration lists as HDMI-A-1. The
-  second output (HDMI-A-2) runs on a display channel that stops at 4K at 60 Hz, so there 120 Hz is offered only up to
-  2560×1440 (both checked on our board, 2026-12-03).
   The three ways it failed on the way there — a black screen after 14 minutes to 3 hours, a hard hang when the
   screen turned off at 120 Hz, a black screen after the monitor was power-cycled — are fixed by kernel patches
   0008, 0010 and 0011, each re-tested on hardware. One boot argument hides 120 Hz again; 4K@60 needs none of this.
+  On the 5 Plus, 4K at 120 Hz needs the first HDMI output (`kscreen-doctor -o` lists it as HDMI-A-1); if 3840×2160 at
+  120 Hz is not offered, move the cable to the other HDMI output. The second output (HDMI-A-2) runs on a display channel
+  that stops at 4K at 60 Hz, so there 120 Hz is offered only up to 2560×1440 (both outputs' limits checked on our board,
+  2026-12-03).
 - **A flicker-free desktop and browser.** On the 6.0 image the GPU's proprietary user-space driver instead of Mesa panfork, on
   the 6.5, 7.0 and 7.5 images Mesa's open Panthor driver, and AFBC scanout rejected in the kernel (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is gone. Video in Chrome and Chromium is a separate matter:
   [VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75).
@@ -186,7 +187,7 @@ Chromium, Chrome and mpv, and in Firefox (on the GNOME image through our launche
 can show a rare stale frame mid-stream, and on 7.5, in the most demanding 4K60 AV1 scenes, Chrome and Chromium can flicker
 in the lower part of the picture ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75); Firefox is not affected).
 HDR on the maintainer's monitor stays pale, and that is the monitor. The Orange Pi 5B and 5 have two display outputs,
-HDMI 2.1 and DisplayPort over USB-C, nothing else (the 5 Plus adds a second HDMI output and an HDMI input, untested here:
+HDMI 2.1 and DisplayPort over USB-C, nothing else (the 5 Plus adds a second HDMI output, which stops at 4K at 60 Hz, and an HDMI input, untested here:
 HW-2); a passive HDMI-to-DisplayPort adapter cannot work on any computer
 ([DSP-1](KNOWN-ISSUES.md#dsp-1-two-display-outputs-a-passive-hdmi-to-displayport-adapter-cannot-work)).
 
