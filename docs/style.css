@@ -98,3 +98,8 @@ img { max-width: 100%; }
 .tag.both { background: var(--cream); color: var(--navy); border: 1px solid var(--rule); }
 h2 .tag { margin-left: 6px; }
 .since { font-size: .78rem; color: var(--muted); white-space: nowrap; margin-right: 2px; }
+.src { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.src a, .srcrow a { color: inherit; }
+.src code { white-space: nowrap; }
+@media (min-width: 360px) { .src a { white-space: nowrap; } }
+.srcrow td { font-size: .82rem; color: var(--muted); }
