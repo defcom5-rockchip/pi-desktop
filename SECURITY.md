@@ -87,7 +87,8 @@ builds installed on first click). If Plaid Pi's configuration is what exposes an
 - **Root's password** is Armbian's default, 1234, until the setup wizard's first question is answered with a new one; an
   empty answer keeps it. It works at the console and with `su` (in an SSH session too); root cannot log in over SSH
   with it. `sudo passwd root` sets a new one ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)).
-- **No firewall** is installed (no `ufw`). rpcbind (port 111) is off by default; it starts on demand when you mount
+- **No firewall is switched on.** The Orange Pi 5 Plus images (6.5 on) include `ufw`, switched off, and Plasma's
+  settings page for it; the 5B image has no `ufw`. rpcbind (port 111) is off by default; it starts on demand when you mount
   an NFSv3 share.
 - **Pure Audio** (from 7.0) starts nothing by itself (unless `pure-audio boot on` sets it to start at power-on). While it is
   on, its phone page listens on port 8930 on every network interface, with no password: anyone who can reach the board
