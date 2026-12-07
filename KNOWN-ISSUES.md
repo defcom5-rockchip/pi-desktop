@@ -528,6 +528,45 @@ Open vSwitch users do the same for `openvswitch`.
 
 ---
 
+### SYS-6: The first boot accepts an empty password
+
+**Status:** open · **Severity:** high if either question got an empty answer (local privilege escalation: anyone or
+anything already on the board can become root); none if you typed both. No login over the network · **Affects:** 4.0
+to 7.5
+
+The image is built with Armbian's default root password, `1234`. The first boot asks for a new root password and then
+for your own account's, and it takes an empty answer to either:
+
+- **Root:** press Enter at "Create root password" and again at "Repeat root password" and the setup goes on. It prints
+  only "Warning: Weak password, it is WAY too short!"; the command that sets the password then fails with its message
+  thrown away, and root keeps `1234`.
+- **Your account:** an empty answer creates the account with no password. Armbian allows that on purpose.
+
+What it means: with root on `1234`, anyone at the keyboard (a text console or the serial port takes root and `1234`),
+and any program or person already logged in under any account, an SSH session included, can become root with `su`.
+With no password on your account, `su` into it and `sudo` from it need none; the console and the login screen use the
+same password check (not tested there). As the image ships, neither opens a way in over the network: root logs in over
+SSH with a key only, and SSH refuses an empty password.
+
+If you typed both passwords at the first boot, nothing is wrong. `passwd -S` shows `NP` as its second word when your
+own account has none. For root there is no such test, so if you are not sure, set it:
+
+```
+sudo passwd root       # set a new root password (this removes 1234)
+sudo passwd -l root    # optional, afterwards: lock it; no password works for root then, and sudo does the work
+passwd                 # set your own
+```
+
+What we got wrong: until 2026-12-07 the README, the home page and the features page said "No default passwords. The
+first boot has you set your own", and the README, the home page, the legal page and the 4.0 release notes said "no
+default user or password". There is no default user; there is a default root password unless you replace it. Checked
+on an Orange Pi 5 Plus that day with test accounts: the setup's own command, given two empty answers, left the password
+as it was; `su` into an account with no password, and `sudo` from it, took an empty answer; such an account set its own
+password with `passwd`; SSH is set to refuse both. The first-boot questions themselves, and root's login at a text
+console and the serial port, were read in Armbian's scripts and the login settings, not replayed on a board.
+
+---
+
 ### SYS-3: Browsers could silently switch to Armbian's copies (4.0)
 
 **Status:** fixed in 5.0; one-time fix below for 4.0 · **Severity:** policy / update source

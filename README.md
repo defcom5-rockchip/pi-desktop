@@ -162,8 +162,10 @@ were checked on that board, and each says how.
   and Chrome say "Managed by your organization") are not applied since 5.0. From 7.0 an apt pin keeps Armbian's "agentic
   desktop" (a Hyprland desktop with an AI-agent panel) and the claude-code, codex and grok-cli packages it publishes for it
   from apt.armbian.com; anyone who wants one of those tools can get it from its maker.
-- **No default passwords.** The first boot has you set your own; root cannot log in over SSH with a password, only
-  with a key; system changes ask for your password, and Network Drive logins are stored readable by root only.
+- **Set both passwords at the first boot.** The image is built with Armbian's default root password, 1234; the first
+  boot asks you to replace it and to choose your own, and an empty answer leaves root on 1234 or your account without a
+  password ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Root cannot log in over SSH with a password, only with a key; system
+  changes ask for your password, and Network Drive logins are stored readable by root only.
 - **Updates that cannot undo the work.** Ubuntu's security updates and the browsers' own repositories update daily
   by themselves; Pro Updates 1.5.0 shows and applies the rest when you open it. The kernel, device
   tree, bootloader, BSP and firmware packages are held and change only with Plaid Pi releases — otherwise
@@ -203,7 +205,8 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 **Plaid Pi 6.0 for the Orange Pi 5B and 5** — the image was withdrawn and is being rebuilt; the rebuilt image will be linked here.
 Verify the checksum, write
 the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`), boot. The first boot grows the
-filesystem to the card, then asks (in a text console) for a root password, then a user, a password and a computer name. Step by step on the
+filesystem to the card, then asks (in a text console) for a root password, then a user, a password and a computer name. Type both
+passwords: an empty answer is accepted ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Step by step on the
 [download page](https://defcom5-rockchip.github.io/pi-desktop/download.html).
 
 **Installing to eMMC? Read [EMMC-INSTALL.md](EMMC-INSTALL.md) first** (written for the 5B's onboard eMMC; untested on the 5 Plus). Copying a root filesystem onto eMMC does
@@ -219,7 +222,8 @@ packages and the first-boot filesystem resize. Plaid Pi changes the kernel there
 25 in 6.5, 0001–0028; 0001–0017 in 6.0) applied
 through Armbian's own `userpatches` mechanism, all published with the source. Everything else is a userspace layer
 applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in the recipe repository.
-There is no default user or password: the first boot creates yours, and from 7.0 each board makes its own SSH keys and
+There is no default user: the first boot creates yours. Root has Armbian's default password, 1234, unless you set a new
+one when the first boot asks ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). From 7.0 each board makes its own SSH keys and
 self-signed certificate.
 
 Don't trust the image; audit the recipe.
