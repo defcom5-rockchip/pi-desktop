@@ -54,8 +54,9 @@ self-signed certificate.
 - **Code** — the recipe (build config, customize script, overlay scripts, systemd units, polkit actions, udev
   rules), the first-click installers, the screensaver daemon, the Files add-on, the Bluetooth and audio services,
   and the package build scripts — is **GPL-3.0-or-later** ([LICENSE](LICENSE)). So is the guide "Playing DVDs and
-  Blu-rays" (from 7.0; its source is `userpatches/docs/playing-discs.html` in the recipe). Plaid Pi's kernel patches are under the
-  kernel's GPL-2.0-only; its patches to other packages carry the licence of the files they change.
+  Blu-rays" (from 7.0; its source is `userpatches/docs/playing-discs.html` in the recipe). Plaid Pi's patches to other projects carry the
+  licence of the files they change (kernel: GPL-2.0-only, GPL-2.0-or-later, or a choice between GPL and MIT,
+  depending on the file; mpv: LGPL-2.1-or-later).
 - **Pure Audio** (from 7.0) — the headless music mode: its player and phone page, the `pure-audio` command, its tune
   script, systemd units and polkit rule, and its guide ("Pure Audio Guide.pdf") — is **MIT**, by the Plaid Pi maintainer.
   The licence text is next to its sources in the recipe (`userpatches/overlay/pidesktop/pure-audio/LICENSE`) and in the
@@ -159,6 +160,9 @@ Corrected in December 2026. Until then:
   not all of it.
 - This page said a patch to another package "is under that package's licence". A patch carries the licence of the
   files it changes; for mpv the two differ.
+- This page said Plaid Pi's kernel patches are under "the kernel's GPL-2.0-only", and the recipe's README said
+  "GPL-2.0 for the kernel". They carry the licence of the files they change: GPL-2.0-only for some files,
+  GPL-2.0-or-later for others, a choice between GPL and MIT for others.
 - The Mali hook's source link was dead.
 - The Plaid icon theme's licence was given as "CC BY-SA 3.0 US or LGPL-3.0", without "only" after the LGPL and
   without "at your option".
@@ -169,7 +173,8 @@ Corrected in December 2026. Until then:
 The notice inside the 7.0 and 7.5 images, `/usr/share/doc/pi-desktop/copyright`, still calls the kernel patches Plaid
 Pi's, still counts the film-grain fix among nine Plaid Pi patches, still says "vendor licences" for the firmware, and
 has no paragraph for the Plymouth files. The notice inside the 4.0 image says "vendor licences" too, and has no
-paragraph for the Plymouth files either. The corrected notice is in the recipe and goes into images built from it.
+paragraph for the Plymouth files either. In all three images the notice also gives GPL-2.0 for the kernel patches.
+The corrected notice is in the recipe and goes into images built from it.
 The recipe's release tags (`inputs-7.5` and earlier) keep the old statements too; the corrected ones are on the
 recipe's `main` branch. At the `inputs-7.0` and `inputs-7.5` tags the recipe also keeps the older Rockchip text, as
 `userpatches/rkbin/LICENSE.TXT`.
