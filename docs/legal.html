@@ -116,6 +116,26 @@
     </table>
     </div>
 
+    <h2>Corrections</h2>
+    <p>Corrected in December 2026. Until then:</p>
+    <ul>
+      <li>This page, the README, the changelog, SECURITY.md and the site called the kernel patch set "the Plaid Pi patches" or "Plaid Pi's patches". In 7.5, 15 of the 40 are Armbian's or upstream fixes. The list of 6.5's patches, here and in the changelog, counted one of them, the stmmac statistics fix, as a driver adaptation of ours.</li>
+      <li>The AV1 film-grain fix was counted among "nine Plaid Pi patches" to MPP. It is nyanmisaka's, posted by lukaszsobala.</li>
+      <li>The artwork row put the recipe's whole <code>branding/</code> folder under CC BY-SA 4.0. The boot splash descriptor in it is Plymouth's, edited, and GPL-2.0-or-later. The same row named a <code>screensaver/</code> folder and a generator script that the recipe does not have.</li>
+      <li>The firmware row said "Each file under its vendor's redistribution terms" and that Armbian's firmware package ships no licence texts. From 5.0 on it ships some, and none for the files the row names. The row also named a Mali firmware file as in use on the 5B; the 5B's kernel driver for the Mali GPU has its firmware built in.</li>
+      <li>The boot-binaries row pointed at rockchip-linux/rkbin for the terms of both pairs of boot blobs. Armbian's pair comes with a different Rockchip licence text.</li>
+      <li>The recipe row gave GPL-3.0-or-later for everything in the recipe. Other people's files there keep their own licences.</li>
+      <li>This page did not say that rockchip-vaapi is a fork of Eduardo García-Mádico Portabella's driver.</li>
+      <li>This page said "Plaid Pi is distributed under the GNU General Public License". The GPL covers part of Plaid Pi, not all of it.</li>
+      <li>This page said a patch to another package "is under that package's licence". A patch carries the licence of the files it changes; for mpv the two differ.</li>
+      <li>The Mali hook's source link was dead.</li>
+      <li>The Plaid icon theme's licence was given as "CC BY-SA 3.0 US or LGPL-3.0", without "only" after the LGPL and without "at your option".</li>
+      <li>The README, the home page and this page did not say that kernel patch 0003 is based on jamautt's work.</li>
+      <li>The GStreamer row named the upstream commit of the FLAC seek fix in 5.0 to 6.0 and not its author, Sebastian Dröge.</li>
+      <li><a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/LICENSE">LICENSE</a> in the repository was a copy that carried another project's example notice.</li>
+    </ul>
+    <p>The notice inside the 7.0 and 7.5 images, <code>/usr/share/doc/pi-desktop/copyright</code>, still calls the kernel patches Plaid Pi's, still counts the film-grain fix among nine Plaid Pi patches, still says "vendor licences" for the firmware, and has no paragraph for the Plymouth files. The notice inside the 4.0 image says "vendor licences" too, and has no paragraph for the Plymouth files either. The corrected notice is in the recipe and goes into images built from it. The recipe's release tags (<code>inputs-7.5</code> and earlier) keep the old statements too; the corrected ones are on the recipe's <code>main</code> branch.</p>
+
     <h2>No warranty</h2>
     <p>Plaid Pi's own code is under the licences given above. For the part under GPL-3.0-or-later, the GNU General Public License says (version 3, section 15):</p>
     <blockquote>THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.</blockquote>

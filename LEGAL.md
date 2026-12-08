@@ -131,6 +131,43 @@ Rockchip commit.
 | Radio and GPU firmware | package `armbian-firmware` 26.11.0-trunk — Armbian's bundle of vendor firmware for many boards (Broadcom/Cypress/Infineon, Realtek and others). On the Orange Pi 5B the files in use are the AP6275P Wi-Fi/Bluetooth firmware (`fw_bcm43752a2_pcie_ag.bin`, `clm_bcm43752a2_pcie_ag.blob`, `nvram_AP6275P.txt`, `BCM4362A2.hcd`). On the Orange Pi 5 Plus images (6.5, 7.0 and 7.5) the Panthor GPU driver loads Arm's Mali CSF firmware from this package (`mali_csffw.bin` in `arm/mali/arch10.8/`). On the 5B and 5 the kernel driver for the Mali GPU loads no firmware file: the firmware is built into the kernel, and the `mali_csffw.bin` in `/usr/lib/firmware/` of the 6.0 image belongs to the libmali package (first row of this table) | Proprietary vendor firmware, taken from Armbian's `armbian-firmware` package. From 5.0 on, the package's `LICENSES/` folder under `/usr/lib/firmware/` holds licence texts for some NVIDIA, Qualcomm and Amlogic firmware (the 4.0 image has no such folder); it holds none for the Broadcom files or the Mali CSF file named here. The Mali CSF file the Panthor driver loads is the same file, byte for byte, as the one in linux-firmware, which lists it as redistributable under `LICENCE.mali_csffw_vpu`. Plaid Pi appends three Bluetooth-coexistence parameters to the AP6275P NVRAM text file (diverted, so firmware updates keep them). |
 | Widevine (6.0) | Google's DRM module, which streaming services require. Plaid Pi ships none of it: Google Chrome, once the user installs it from Google, brings `/opt/google/chrome/WidevineCdm`; Plaid Pi's Chromium snippet and Firefox launcher only point those browsers at that folder (a hint file in Chromium's profile, two links in Firefox's cache folder). Nothing is copied or redistributed. | Google's terms, as part of the user's Chrome installation |
 
+## Corrections
+
+Corrected in December 2026. Until then:
+
+- This page, the README, the changelog, SECURITY.md and the site called the kernel patch set "the Plaid Pi patches"
+  or "Plaid Pi's patches". In 7.5, 15 of the 40 are Armbian's or upstream fixes. The list of 6.5's patches, here and
+  in the changelog, counted one of them, the stmmac statistics fix, as a driver adaptation of ours.
+- The AV1 film-grain fix was counted among "nine Plaid Pi patches" to MPP. It is nyanmisaka's, posted by lukaszsobala.
+- The artwork row put the recipe's whole `branding/` folder under CC BY-SA 4.0. The boot splash descriptor in it is
+  Plymouth's, edited, and GPL-2.0-or-later. The same row named a `screensaver/` folder and a generator script that the
+  recipe does not have.
+- The firmware row said "Each file under its vendor's redistribution terms" and that Armbian's firmware package ships
+  no licence texts. From 5.0 on it ships some, and none for the files the row names. The row also named a Mali
+  firmware file as in use on the 5B; the 5B's kernel driver for the Mali GPU has its firmware built in.
+- The boot-binaries row pointed at rockchip-linux/rkbin for the terms of both pairs of boot blobs. Armbian's pair
+  comes with a different Rockchip licence text.
+- The recipe row gave GPL-3.0-or-later for everything in the recipe. Other people's files there keep their own
+  licences.
+- This page did not say that rockchip-vaapi is a fork of Eduardo García-Mádico Portabella's driver.
+- This page said "Plaid Pi is distributed under the GNU General Public License". The GPL covers part of Plaid Pi,
+  not all of it.
+- This page said a patch to another package "is under that package's licence". A patch carries the licence of the
+  files it changes; for mpv the two differ.
+- The Mali hook's source link was dead.
+- The Plaid icon theme's licence was given as "CC BY-SA 3.0 US or LGPL-3.0", without "only" after the LGPL and
+  without "at your option".
+- The README, the home page and this page did not say that kernel patch 0003 is based on jamautt's work.
+- The GStreamer row named the upstream commit of the FLAC seek fix in 5.0 to 6.0 and not its author, Sebastian Dröge.
+- `LICENSE` in this repository was a copy that carried another project's example notice.
+
+The notice inside the 7.0 and 7.5 images, `/usr/share/doc/pi-desktop/copyright`, still calls the kernel patches Plaid
+Pi's, still counts the film-grain fix among nine Plaid Pi patches, still says "vendor licences" for the firmware, and
+has no paragraph for the Plymouth files. The notice inside the 4.0 image says "vendor licences" too, and has no
+paragraph for the Plymouth files either. The corrected notice is in the recipe and goes into images built from it.
+The recipe's release tags (`inputs-7.5` and earlier) keep the old statements too; the corrected ones are on the
+recipe's `main` branch.
+
 ## No warranty
 
 Plaid Pi's own code is under the licences given above. For the part under GPL-3.0-or-later, the GNU General Public
