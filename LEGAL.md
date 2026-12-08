@@ -133,7 +133,8 @@ Rockchip commit.
 
 ## No warranty
 
-Plaid Pi is distributed under the GNU General Public License, which says (version 3, section 15):
+Plaid Pi's own code is under the licences given above. For the part under GPL-3.0-or-later, the GNU General Public
+License says (version 3, section 15):
 
 > THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED
 > IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY OF ANY KIND,
