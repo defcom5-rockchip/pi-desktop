@@ -305,7 +305,8 @@ Same base as 5.5 (Ubuntu 26.04, GNOME 50, kernel `6.1.189-vendor-rk35xx`, tag `p
   `KillMode=process` on psd-resync) — verified across reboots on the test board; reported to Armbian (configng#1072).
 - **"Could not download" on the first Chrome click** after a fresh install: the system's own first-boot updates held the
   package lock. The installers now wait for it (up to 10 minutes) and say so.
-- **AV1 film grain** is now applied by the hardware decoder (MPP +pd35, the fix from rockchip-linux/mpp issue #974):
+- **AV1 film grain** is now applied by the hardware decoder (MPP +pd35, with nyanmisaka's one-line fix, which lukaszsobala
+  posted in rockchip-linux/mpp issue #974 and Rockchip later merged as `9b56348c`):
   the conformance film-grain vectors decode bit-exact; no other change in the AV1 suites. mpv +pd3 (the +pd2
   binaries with a new `mpv.conf`) lets the decoder apply it: mpv's default hands grain to a shader that does not compile
   on the Mali driver for 10-bit video, so the grain was lost and the first frame failed.

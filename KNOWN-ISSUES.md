@@ -878,7 +878,8 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   the first login and click again.
 - **AV1 film grain was missing:** the hardware decoder's grain synthesis was never switched on, and mpv's default
   handed grain to a shader that does not compile on the Mali driver for 10-bit video (it also failed the first frame).
-  6.0's MPP applies the grain in hardware (rockchip-linux/mpp issue #974) and mpv lets the decoder do it
+  6.0's MPP applies the grain in hardware (nyanmisaka's fix, which lukaszsobala posted in rockchip-linux/mpp issue #974)
+  and mpv lets the decoder do it
   (`vd-lavc-film-grain=cpu` in `/etc/mpv/mpv.conf`). **On 5.5** that line stops the failed first frame; the grain itself
   needs MPP `+pd35` from its [release](https://github.com/defcom5-rockchip/mpp/releases/tag/pd35).
 
