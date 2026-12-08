@@ -10,7 +10,7 @@
 > picture that froze in Chrome and Chromium when YouTube switched a video's codec, and three GPU problems — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor kernel
-merged with upstream stable Linux plus the Plaid Pi kernel patches: **Plaid Pi Plus 7.5** for the Orange Pi 5 Plus (RK3588; KDE
+merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 7.5, backported upstream fixes): **Plaid Pi Plus 7.5** for the Orange Pi 5 Plus (RK3588; KDE
 Plasma 6.6 on Mesa's open Panthor GPU driver, kernel 6.1.191) and **Plaid Pi 6.0** for the Orange Pi 5B and Orange Pi 5
 (RK3588S; GNOME 50 on Arm's Mali driver, kernel 6.1.189; its image is being rebuilt). Not affiliated with or endorsed by Canonical or Armbian. Not a Raspberry Pi product.
 
@@ -70,7 +70,8 @@ were checked on that board, and each says how.
   of each measured on the board shown next to the choice; banding clean-up, screen fill and even 24 fps motion (measured at
   120 Hz) for DVDs;
   per-folder overrides from inside mpv (Alt+C), a meter (Alt+M).
-- **4K at 120 Hz over HDMI, out of the box** (the 5B since 4.0, the 5 Plus since 6.5). The vendor kernel reaches HDMI 2.1 FRL with our clock patches.
+- **4K at 120 Hz over HDMI, out of the box** (the 5B since 4.0, the 5 Plus since 6.5). The vendor kernel reaches HDMI 2.1 FRL with our clock patches
+  (0003 is based on jamautt's work in [ubuntu-rockchip#1326](https://github.com/Joshua-Riek/ubuntu-rockchip/pull/1326)).
   The three ways it failed on the way there — a black screen after 14 minutes to 3 hours, a hard hang when the
   screen turned off at 120 Hz, a black screen after the monitor was power-cycled — are fixed by kernel patches
   0008, 0010 and 0011, each re-tested on hardware. One boot argument hides 120 Hz again; 4K@60 needs none of this.
@@ -218,8 +219,9 @@ recovery.
 **Built on Armbian, by hook.** Plaid Pi images are built from pinned Armbian build-framework inputs. Armbian owns
 the RK3588 boot chain: U-Boot, partition layout, kernel branch, device trees, modules, firmware, board-support
 packages and the first-boot filesystem resize. Plaid Pi changes the kernel there: upstream stable 6.1.191 (6.5, 7.0 and 7.5) or 6.1.189
-(6.0) merged into Armbian's branch, and its own patches (40 in 7.5, numbered 0001–0043 with gaps; 37 in 7.0, 0001–0040;
-25 in 6.5, 0001–0028; 0001–0017 in 6.0) applied
+(6.0) merged into Armbian's branch, and the recipe's patches (40 in 7.5, numbered 0001–0043 with gaps; 37 in 7.0,
+0001–0040; 25 in 6.5, 0001–0028; 16 in 6.0, 0001–0017; of 7.5's 40 patches, 25 are Plaid Pi's, 3 Armbian's and 12
+upstream fixes) applied
 through Armbian's own `userpatches` mechanism, all published with the source. Everything else is a userspace layer
 applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in the recipe repository.
 There is no default user: the first boot creates yours. Root has Armbian's default password, 1234, unless you set a new
@@ -232,7 +234,7 @@ Don't trust the image; audit the recipe.
   and script), kernel patches, package build scripts:
   [defcom5-rockchip/pi-desktop-recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe).
 - **Kernel** — Armbian's `rk-6.1-rkr7.2` at commit `44bbd021` merged with upstream stable v6.1.191 (7.5: tag
-  `pi-desktop-7.5`, the same commit as 7.0's `pi-desktop-7.0` and 6.5's `pi-desktop-6.5`; the Plaid Pi patches applied from the recipe at build
+  `pi-desktop-7.5`, the same commit as 7.0's `pi-desktop-7.0` and 6.5's `pi-desktop-6.5`; the recipe's patches applied at build
   time) or v6.1.189 (5.0–6.0: tag `pi-desktop-5.0`,
   all but 0016 also as commits on the tag; 0016 patches drivers Armbian adds at build time; 4.0: tag `pi-desktop-4.0`):
   [defcom5-rockchip/linux-rockchip](https://github.com/defcom5-rockchip/linux-rockchip).

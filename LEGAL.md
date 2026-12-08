@@ -42,8 +42,8 @@ it is built from or runs on (nominative use). None of them is affiliated with Pl
 **Built on Armbian, by hook.** Plaid Pi images are built from pinned Armbian build-framework inputs. Armbian owns
 the RK3588 boot chain: U-Boot, partition layout, kernel branch, device trees, modules, firmware, board-support
 packages and the first-boot filesystem resize. Plaid Pi changes the kernel there: from 5.0 it merges upstream stable
-fixes into Armbian's branch and applies its own patches through Armbian's `userpatches` mechanism, all published
-with the source. Everything else is a userspace layer
+fixes into Armbian's branch and applies its own and other people's patches (each names its author) through Armbian's
+`userpatches` mechanism, all published with the source. Everything else is a userspace layer
 applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in the recipe repository.
 There is no default user: the first boot creates yours. Root has Armbian's default password, 1234, unless you set a new
 one when the first boot asks ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). From 7.0 each board makes its own SSH keys and
@@ -54,7 +54,7 @@ self-signed certificate.
 - **Code** — the recipe (build config, customize script, overlay scripts, systemd units, polkit actions, udev
   rules), the first-click installers, the screensaver daemon, the Files add-on, the Bluetooth and audio services,
   and the package build scripts — is **GPL-3.0-or-later** ([LICENSE](LICENSE)). So is the guide "Playing DVDs and
-  Blu-rays" (from 7.0; its source is `userpatches/docs/playing-discs.html` in the recipe). The kernel patches are under the
+  Blu-rays" (from 7.0; its source is `userpatches/docs/playing-discs.html` in the recipe). Plaid Pi's kernel patches are under the
   kernel's GPL-2.0-only; a patch to another package is under that package's licence.
 - **Pure Audio** (from 7.0) — the headless music mode: its player and phone page, the `pure-audio` command, its tune
   script, systemd units and polkit rule, and its guide ("Pure Audio Guide.pdf") — is **MIT**, by the Plaid Pi maintainer.
@@ -73,7 +73,7 @@ installation — is published at the places below.
 
 | Component | Version (7.5, the Orange Pi 5 Plus KDE image; 7.0, 6.5, 6.0, 5.5, 5.0 and 4.0 where noted) | Licence | Source |
 |---|---|---|---|
-| Linux kernel | 7.5: `6.1.191-vendor-rk35xx`: 7.0's tree (`ea135f2`), plus the 40 Plaid Pi patches, numbered 0001–0043 (7.0's 37 plus three GPU fixes: the devfreq resume-frequency fix from upstream, 0041, the Panthor devfreq clock guard, 0042, and the Panthor GPU cooling map, 0043). 7.0: `6.1.191-vendor-rk35xx`: 6.5's tree (`ea135f2`), plus the 37 Plaid Pi patches, numbered 0001–0040 (6.5's 25 plus the Orange Pi 5 Plus eMMC pins, 0029, eight USB xHCI isochronous error-recovery fixes, 0030–0037: seven backported from mainline 6.11 to 6.15, one for 6.1, and the fan driver and Orange Pi 5 Plus fan table, 0038–0040). 6.5: `6.1.191-vendor-rk35xx`: the Armbian commit below merged with upstream stable v6.1.189 and then v6.1.191 (merge `adcf1751`, vendor-driver interface fixes `ea135f2`), plus the 25 Plaid Pi patches, numbered 0001–0028 (6.0's set plus the Orange Pi 5 Plus display clock, two 6.1.191 driver adaptations, three upstream Bluetooth MGMT fixes, the HDR max-bpc/passthrough hooks, the ext4 buddy-cache NULL fix and the revert of Rockchip's extra p2p Wi-Fi interface). 5.0, 5.5 and 6.0: `6.1.189-vendor-rk35xx`: Armbian `rk-6.1-rkr7.2` (armbian/linux-rockchip `44bbd021d7808cab93d1f2d64c1f092038257576`) merged with upstream stable v6.1.189 (merge `7b6195db`, vendor-driver interface fixes `f3411423`), plus the Plaid Pi patches 0001–0017 (the display, Wi-Fi and Bluetooth fixes, Armbian's rtw88 Wi-Fi backport and two Wi-Fi build fixes); Armbian's build also adds its out-of-tree Wi-Fi drivers. 4.0: 6.1.172, the same Armbian commit plus 11 Plaid Pi patches | GPL-2.0-only | [defcom5-rockchip/linux-rockchip](https://github.com/defcom5-rockchip/linux-rockchip): tag `pi-desktop-7.5` (7.5: the same commit, `ea135f2`, as `pi-desktop-7.0` and `pi-desktop-6.5`; the patches are applied from the recipe at build time), tag `pi-desktop-7.0` (7.0: the same commit; likewise), tag `pi-desktop-6.5` (6.5: the 6.1.191 merge, `ea135f2`; the patches are applied from the recipe at build time), tag `pi-desktop-5.0` (5.0–6.0, the 6.1.189 merge plus the in-tree patches as commits), tag `pi-desktop-4.0` (4.0); all patches also in the recipe (`kernel/`, including the fix for the Armbian-added drivers, which exist only inside Armbian's build); the Armbian-added drivers come from the Armbian build framework (`lib/functions/compilation/patch/drivers_network.sh`) |
+| Linux kernel | 7.5: `6.1.191-vendor-rk35xx`: 7.0's tree (`ea135f2`), plus the recipe's 40 patches, numbered 0001–0043 (7.0's 37 plus three GPU fixes: the devfreq resume-frequency fix from upstream, 0041, the Panthor devfreq clock guard, 0042, and the Panthor GPU cooling map, 0043). 7.0: `6.1.191-vendor-rk35xx`: 6.5's tree (`ea135f2`), plus the recipe's 37 patches, numbered 0001–0040 (6.5's 25 plus the Orange Pi 5 Plus eMMC pins, 0029, eight USB xHCI isochronous error-recovery fixes, 0030–0037: seven backported from mainline 6.11 to 6.15, one for 6.1, and the fan driver and Orange Pi 5 Plus fan table, 0038–0040). 6.5: `6.1.191-vendor-rk35xx`: the Armbian commit below merged with upstream stable v6.1.189 and then v6.1.191 (merge `adcf1751`, vendor-driver interface fixes `ea135f2`), plus the recipe's 25 patches, numbered 0001–0028 (6.0's set plus the Orange Pi 5 Plus display clock, the bcmdhd adaptation to 6.1.191, the upstream stmmac statistics fix, three upstream Bluetooth MGMT fixes, the HDR max-bpc/passthrough hooks, the ext4 buddy-cache NULL fix and the revert of Rockchip's extra p2p Wi-Fi interface). 5.0, 5.5 and 6.0: `6.1.189-vendor-rk35xx`: Armbian `rk-6.1-rkr7.2` (armbian/linux-rockchip `44bbd021d7808cab93d1f2d64c1f092038257576`) merged with upstream stable v6.1.189 (merge `7b6195db`, vendor-driver interface fixes `f3411423`), plus the recipe's 16 patches, numbered 0001–0017 (the display, Wi-Fi and Bluetooth fixes, two Wi-Fi build fixes and Armbian's three rtw88 Wi-Fi patches); Armbian's build also adds its out-of-tree Wi-Fi drivers. 4.0: 6.1.172, the same Armbian commit plus 11 Plaid Pi patches. Who wrote which patch: [Kernel patches by release](#kernel-patches-by-release), below | GPL-2.0-only | [defcom5-rockchip/linux-rockchip](https://github.com/defcom5-rockchip/linux-rockchip): tag `pi-desktop-7.5` (7.5: the same commit, `ea135f2`, as `pi-desktop-7.0` and `pi-desktop-6.5`; the patches are applied from the recipe at build time), tag `pi-desktop-7.0` (7.0: the same commit; likewise), tag `pi-desktop-6.5` (6.5: the 6.1.191 merge, `ea135f2`; the patches are applied from the recipe at build time), tag `pi-desktop-5.0` (5.0–6.0, the 6.1.189 merge plus the in-tree patches as commits), tag `pi-desktop-4.0` (4.0); all patches also in the recipe (`kernel/`, including the fix for the Armbian-added drivers, which exist only inside Armbian's build); the Armbian-added drivers come from the Armbian build framework (`lib/functions/compilation/patch/drivers_network.sh`) |
 | U-Boot | Armbian's build of [radxa/u-boot](https://github.com/radxa/u-boot) branch `next-dev-v2024.10`, commit `39cd993e5d6296635438e84f4576b3a9bf76f86e`, unmodified by Plaid Pi (package `linux-u-boot-orangepi5b-vendor`; `linux-u-boot-orangepi5-plus-vendor` on the 5 Plus) | GPL-2.0-or-later | that repository and commit; Armbian's build configuration in [armbian/build](https://github.com/armbian/build) |
 | The recipe | Armbian `userpatches/`: `config-pidesktop3.conf`, `customize-image.sh`, `overlay/`, `kernel/`, `bootenv/`, package build scripts | GPL-3.0-or-later | [defcom5-rockchip/pi-desktop-recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe) |
 | gnome-control-center | `1:50.3-0ubuntu0.2+pd3.4` (4.0: `+pd3.3`) — Ubuntu's source plus one patch (the Screensaver group in Power) | GPL-2.0-or-later | Ubuntu source package `1:50.3-0ubuntu0.2`; `pidesktop-power-screensaver.patch` and the build script `rebuild-settings.sh` in the recipe (`gcc/`) |
@@ -100,6 +100,26 @@ Everything not in the table is an unmodified binary package from Ubuntu 26.04 (`
 release (also `/etc/pi-desktop-manifest.txt` in the image). Their source is available from those archives
 (`apt source <package>`). If a source package named here is missing from the recipe repository, open an issue
 and it will be added.
+
+### Kernel patches by release
+
+The patches are in the recipe (`userpatches/kernel/rk35xx-vendor-6.1/`), and each file names its author.
+
+| Release | Patches | Plaid Pi's | Armbian's | Upstream fixes, carried as backports |
+|---|---|---|---|---|
+| 7.5 | 40, numbered 0001–0043 | 25 | 3 | 12: 7.0's 11 and 0041 (Arun Iyengar; from the devfreq maintainer's tree, not in a released kernel when 7.5 was built) |
+| 7.0 | 37, numbered 0001–0040 | 23 | 3 | 11: 6.5's 4, 0030 (Niklas Neronin) and 0031–0036 (Michal Pecio), from mainline 6.11 to 6.15 |
+| 6.5 | 25, numbered 0001–0028 | 18 | 3 | 4: 0022 (Jisheng Zhang), 0023 (Luiz Augusto von Dentz), 0024 (Pauli Virtanen), 0025 (Wang Tao) |
+| 5.0, 5.5 and 6.0 | 16, numbered 0001–0017 | 13 | 3: 0012 and 0013 (Patrick Yavitz), 0014 (SuperKali) | none |
+| 4.0 | 11, numbered 0001–0011 | 11 | none | none |
+
+0002 was dropped after 4.0, and 0018 and 0019 were never in a release. Armbian's three are its rtw88 Wi-Fi patches: 0012 is
+the upstream rtw88 driver as of Linux 6.7.4, backported by Patrick Yavitz, and the driver's authors are named in the
+files it adds; 0013 (Patrick Yavitz) brings over a FreeBSD change by Bjoern A. Zeeb (FreeBSD commit `e140d551b786`),
+which the patch links; 0014 is by SuperKali, and mainline has the same fix as `58de1f91e033`, by Ping-Ke Shih. Of Plaid
+Pi's patches, 0003 is based on jamautt's work in
+[Joshua-Riek/ubuntu-rockchip#1326](https://github.com/Joshua-Riek/ubuntu-rockchip/pull/1326), and 0028 reverts a
+Rockchip commit.
 
 ## Third-party binary components
 

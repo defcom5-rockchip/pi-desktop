@@ -20,8 +20,8 @@ embargo process beyond what GitHub's advisory workflow provides.
 
 **In scope** — what Plaid Pi adds or changes:
 
-- the kernel: Armbian's Rockchip vendor tree merged with upstream stable 6.1.191 (6.5, 7.0 and 7.5) or 6.1.189 (6.0), Plaid Pi's
-  patches and its configuration changes;
+- the kernel: Armbian's Rockchip vendor tree merged with upstream stable 6.1.191 (6.5, 7.0 and 7.5) or 6.1.189 (6.0), the recipe's
+  kernel patches (Plaid Pi's own, and the Armbian and upstream fixes it carries) and Plaid Pi's configuration changes;
 - the recipe and overlay: services, the first-click installers (key pinning, repository files, the polkit
   actions), polkit rules, udev rules, sshd and apt configuration, the os-release keeper;
 - the rebuilt packages: gnome-control-center `+pd3`, Rhythmbox 3.5.1, PipeWire/WirePlumber (PipeWire 1.6.12 `~pd66` in
@@ -49,7 +49,7 @@ builds installed on first click). If Plaid Pi's configuration is what exposes an
 ## Security-relevant defaults (5.0; 6.5, 7.0 and 7.5 where noted)
 
 - **Kernel:** Linux 6.1.191 in 6.5, 7.0 and 7.5 (7.0 adds patches 0029–0040, 7.5 the GPU fixes 0041–0043) and 6.1.189 in 6.0 (upstream stable) merged into
-  Armbian's Rockchip vendor tree, with Plaid Pi's patches. It adds Ubuntu's usual hardening: Yama ptrace restrictions, hardened usercopy, slab freelist
+  Armbian's Rockchip vendor tree, with the recipe's patches (Plaid Pi's, Armbian's and upstream fixes). It adds Ubuntu's usual hardening: Yama ptrace restrictions, hardened usercopy, slab freelist
   hardening and randomisation, and zeroing memory on allocation. User namespaces stay on, because GNOME's image
   sandbox needs them. The kernel packages are held: kernel fixes arrive only with a new Plaid Pi image, which
   means reflashing (there is no in-place kernel update channel yet).
