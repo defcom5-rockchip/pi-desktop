@@ -60,8 +60,8 @@ self-signed certificate.
   script, systemd units and polkit rule, and its guide ("Pure Audio Guide.pdf") — is **MIT**, by the Plaid Pi maintainer.
   The licence text is next to its sources in the recipe (`userpatches/overlay/pidesktop/pure-audio/LICENSE`) and in the
   image (`/usr/local/lib/pure-audio/src/LICENSE`).
-- **Artwork** — the Plaid wallpaper, the penguin-drop screensaver video and the script that generates it, the
-  tartan Plaid Pi logo and the installer icons — is **CC BY-SA 4.0**. Attribution: "Plaid Pi artwork by
+- **Artwork** — the Plaid wallpaper, the penguin-drop screensaver video (the script that renders it is not in the
+  recipe), the tartan Plaid Pi logo and the installer icons — is **CC BY-SA 4.0**. Attribution: "Plaid Pi artwork by
   defcom5-rockchip, CC BY-SA 4.0".
 - Everything else in this repository is under [LICENSE](LICENSE) unless a file says otherwise.
 
@@ -93,7 +93,7 @@ installation — is published at the places below.
 | Dhruva (the dock, 5.0–6.0 GNOME images; not in the 6.5, 7.0 and 7.5 KDE images) | 3.1 by NarkAgni, [narkagni/dhruva](https://github.com/narkagni/dhruva) commit `95462d4`, with one Plaid Pi change (`src/core/autohide/EdgeDetection.js`, 2026-10-13: the dock's pressure barrier is rebuilt when the monitor geometry changes), built with the project's own `manage.sh pack` plus its LICENSE file | GPL-3.0-or-later | that repository at that commit; the source tarball of that commit (including the translation sources behind the compiled `.mo` files) and the Plaid Pi change as a patch (`dhruva-plaid-pi-EdgeDetection.patch`) are published with the 5.0 release; `/usr/share/pi-desktop/look/README` records how it was built |
 | Plaid icon theme (5.0) | the Adwaita icon theme's folder icons (GNOME Project, adwaita-icon-theme 50.0) recoloured to the Plaid palette, plus 16 px renders | CC BY-SA 3.0 US or LGPL-3.0, as Adwaita | `/usr/share/icons/Plaid` and its COPYING; the recolouring script `/usr/share/pi-desktop/look/make-plaid-icons.sh` |
 | Boot splash (Plymouth theme) | `pi-desktop.plymouth`: Plymouth's `spinner.plymouth` as Ubuntu 26.04 ships it, plus the firmware-logo lines of Plymouth's `bgrt.plymouth`. Plaid Pi's edits: the name and description, the fonts, the Plaid colours, the image folder and the watermark position (unused: the build removes the watermark). The centred logo, `bgrt-fallback.png`, is Plaid Pi's (the Artwork row, below). The theme's other pictures are copied unchanged from Ubuntu's spinner theme at build time. The spinner frames and three of the password-prompt pictures (`entry.png`, `lock.png`, `keyboard.png`) are Ubuntu's own, which Ubuntu's packaging installs in place of Plymouth's; the other three (`bullet.png`, `capslock.png`, `keymap-render.png`) are Plymouth's | GPL-2.0-or-later: Plymouth's licence, and the one Ubuntu's `plymouth` package states for its own files | the recipe overlay (`overlay/pidesktop/branding/pi-desktop.plymouth`); Plymouth's files and Ubuntu's pictures are in Ubuntu's `plymouth` source package |
-| Artwork | wallpaper, screensaver video and generator, logo, icons | CC BY-SA 4.0 | the recipe overlay (`overlay/pidesktop/backgrounds/`, `…/screensaver/`, the installer icons, and `…/branding/` except `pi-desktop.plymouth`) |
+| Artwork | wallpaper, screensaver video, logo, installer icons | CC BY-SA 4.0 | the recipe overlay (`overlay/pidesktop/backgrounds/`, the installer icons, and `…/branding/` except `pi-desktop.plymouth`); the screensaver video is published with the recipe's input releases (`inputs-*`), and the script that renders it is not in the recipe |
 
 Everything not in the table is an unmodified binary package from Ubuntu 26.04 (`ports.ubuntu.com`), the
 `xtradeb/apps` and `mozillateam/ppa` PPAs on Launchpad, or Armbian (`apt.armbian.com`, source at
