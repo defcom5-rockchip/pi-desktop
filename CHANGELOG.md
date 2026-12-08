@@ -200,10 +200,11 @@ One image, `Plaid-Pi-Plus-6.5-orangepi5-plus.img.zst`, for the Orange Pi 5 Plus.
 - **Kernel 6.1.191.** The upstream stable fixes since 6.1.189, among them the ext4 e4b bitmap fix (CVE-2026-45942), whose
   6.1.y backport tests for an error pointer where 6.1 still returns NULL: on an unpatched 6.1.191 any allocation after the
   buddy bitmap left the page cache was a kernel NULL dereference (patch 0027; an allocation test under `drop_caches` passed
-  on the board, output not kept). An upstream Bluetooth MGMT use-after-free fix and its two follow-ups (0023–0025), and the vendor-driver
-  adaptations the merge needed: bcmdhd listed two cipher suites twice, which 6.1.191 rejects, so the 5B's Wi-Fi driver could
-  not register and the board had no Wi-Fi (0021; sent to Armbian as linux-rockchip #620); the wired driver's statistics
-  reset (0022). The ext4 and stmmac fixes are also queued upstream for 6.1.193. Two inert hooks for compositor HDR
+  on the board, output not kept). An upstream Bluetooth MGMT use-after-free fix and its two follow-ups (0023–0025, by
+  Luiz Augusto von Dentz, Pauli Virtanen and Wang Tao); the vendor-driver adaptation the merge needed: bcmdhd listed two
+  cipher suites twice, which 6.1.191 rejects, so the 5B's Wi-Fi driver could not register and the board had no Wi-Fi
+  (0021; sent to Armbian as linux-rockchip #620); and the upstream fix for the wired driver's statistics reset (0022, by
+  Jisheng Zhang). The ext4 and stmmac fixes are also queued upstream for 6.1.193. Two inert hooks for compositor HDR
   experiments (0026: the standard "max bpc" property and a vop2 `hdr_passthrough` module parameter, both off by default).
 - **One Wi-Fi interface per card.** Rockchip's kernel gave every Wi-Fi card whose driver uses mac80211 and supports P2P a
   second, unusable interface (`p2p0`). On the 5 Plus with an Intel AX210 both got the same name from udev, the one in use
@@ -389,7 +390,8 @@ A 4.5 was built on 2026-10-11 and passed its image checks but was never publishe
 renamed Plaid Pi and AV1 hardware decoding was pulled forward, so everything since 4.0 ships together as 5.0.
 
 Ubuntu 26.04 and GNOME 50.1 as in 4.0, on a newer kernel: Armbian's Rockchip vendor tree merged with upstream stable
-6.1.189, plus the Plaid Pi patches. Image `Plaid-Pi-5.0-orangepi5b.img.zst`, 1.38 GiB compressed (6.46 GiB
+6.1.189, plus the recipe's 16 patches (13 are Plaid Pi's, 3 Armbian's).
+Image `Plaid-Pi-5.0-orangepi5b.img.zst`, 1.38 GiB compressed (6.46 GiB
 written), built 2026-10-19 on Armbian 26.11.0-trunk. Unless an item says otherwise, each was verified on the
 development board. The 6.1.189 kernel (`6.1.189-vendor-rk35xx`) has run on that board since 2026-10-11: 4K at
 120 Hz, hardware video decoding, Wi-Fi and Bluetooth. The release image passed its 49 build-time checks and, on
@@ -553,12 +555,14 @@ our Settings package with the new name (+pd3.4, 2026-10-11).
   4,263 changed files, 21 conflicted with Rockchip's changes; each resolution is recorded, upstream fixes were ported
   by hand where the vendor driver differs (SPI controller removal, USB audio gadget, PDM audio clock order), and four
   vendor drivers were updated for upstream interface changes (the RK806 power chip's pin controller, Winbond SPI
-  flash, the Broadcom Wi-Fi driver, Rockchip UFS). The Plaid Pi patches apply on top: ten of 4.0's eleven, five for
-  drivers on 6.1.189 (0012–0016) and one new one (0017, below). The CMA-size patch and the CMA part of the v0pll
+  flash, the Broadcom Wi-Fi driver, Rockchip UFS). The recipe's patches apply on top: ten of 4.0's eleven, five for
+  drivers on 6.1.189 (0012–0016; 0012–0014 are Armbian's) and one new one (0017, below).
+  The CMA-size patch and the CMA part of the v0pll
   patch were dropped: the `cma=` boot argument overrides the device tree, so they never took effect. The VP1/VP2
   clock-limit change was dropped too: only HDMI 4K@120 on VP0 needs the higher limit, and the USB-C DisplayPort on
-  VP2 stays at the stock 600 MHz. Every Plaid Pi patch says `Assisted-by: LLM` (0012–0014 are Armbian's and upstream's, unchanged). The kernel also carries Armbian's Realtek rtw88 Wi-Fi backport
-  (USB and SDIO dongles) as three patches, one hunk dropped because 6.1.189 already contains it, and two build fixes
+  VP2 stays at the stock 600 MHz. Every Plaid Pi patch says `Assisted-by: LLM`. 0012–0014 are Armbian's three Realtek
+  rtw88 Wi-Fi patches (USB and SDIO dongles): 0012 lost one hunk, which 6.1.189 already contains, and 0013 and 0014
+  are unchanged. The kernel also carries two build fixes
   for vendor and Armbian-added Wi-Fi drivers (aic8800, rtl8192eu, rtl8811cu, rtl8812au, rtl88x2bu, uwe5622) whose
   version checks did not expect two interface changes stable backported to 6.1 (the USB driver structure in 6.1.188,
   the TDLS callback in 6.1.189), plus a rate limit on the Bluetooth UART driver's "Frame reassembly failed" line,
@@ -604,8 +608,9 @@ our Settings package with the new name (+pd3.4, 2026-10-11).
 
 ### Kernel (source: tag `pi-desktop-5.0` in defcom5-rockchip/linux-rockchip)
 - `6.1.189-vendor-rk35xx`: Armbian `rk-6.1-rkr7.2` at `44bbd021` merged with upstream stable v6.1.189 (merge commit
-  `7b6195db`, vendor-driver interface fixes `f3411423`), plus the Plaid Pi patches 0001–0017 (0002 was dropped, see
-  Changed; 0012–0016 are the rtw88 backport and the two Wi-Fi build fixes; 0017 the Bluetooth rate limit). All but 0016 are
+  `7b6195db`, vendor-driver interface fixes `f3411423`), plus the recipe's patches 0001–0017 (0002 was dropped, see
+  Changed; 0012–0014 are Armbian's rtw88 patches, 0015 and 0016 the two Wi-Fi build fixes;
+  0017 the Bluetooth rate limit). All but 0016 are
   also commits on the tag; 0016 lives only in the recipe because it patches drivers Armbian adds at build time.
   Running on the development board since 2026-10-11.
 - The kernel base is pinned to the commit 4.0 was built from (Armbian `rk-6.1-rkr7.2` @ `44bbd021`) plus the stable
