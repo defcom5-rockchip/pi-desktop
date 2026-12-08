@@ -55,7 +55,7 @@ self-signed certificate.
   rules), the first-click installers, the screensaver daemon, the Files add-on, the Bluetooth and audio services,
   and the package build scripts — is **GPL-3.0-or-later** ([LICENSE](LICENSE)). So is the guide "Playing DVDs and
   Blu-rays" (from 7.0; its source is `userpatches/docs/playing-discs.html` in the recipe). Plaid Pi's kernel patches are under the
-  kernel's GPL-2.0-only; a patch to another package is under that package's licence.
+  kernel's GPL-2.0-only; its patches to other packages carry the licence of the files they change.
 - **Pure Audio** (from 7.0) — the headless music mode: its player and phone page, the `pure-audio` command, its tune
   script, systemd units and polkit rule, and its guide ("Pure Audio Guide.pdf") — is **MIT**, by the Plaid Pi maintainer.
   The licence text is next to its sources in the recipe (`userpatches/overlay/pidesktop/pure-audio/LICENSE`) and in the
