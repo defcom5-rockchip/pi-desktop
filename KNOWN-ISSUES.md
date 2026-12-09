@@ -583,8 +583,8 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
   replace the queue (if it was saved or changed, Undo brings it back for ten seconds); save it first if you want to
   keep it.
 - **The guide in the 8.0 image was written for 7.0.** "Pure Audio Guide.pdf" in the Documents folder has no playlists
-  section and calls ▶ Play now "Play selected"; the page's ☰ and ⋮ menus hold the playlist actions. The 8.0 guide,
-  with a playlists section, is attached to the 8.0 release as Pure-Audio-Guide-8.0.pdf
+  section and calls ▶ Play now "Play selected"; the page's ☰ and ⋮ menus hold the playlist actions. The newer guide,
+  written for 8.0 and with a playlists section, is attached to the 8.0 release as `Pure-Audio-Guide-8.0.pdf`
   ([download](https://github.com/defcom5-rockchip/pi-desktop/releases/download/v8.0.0/Pure-Audio-Guide-8.0.pdf)).
 - **192 kHz over an optical cable.** Not every optical cable carries 192 kHz cleanly: a WiiM Ultra's optical input was
   silent or dropped out at 24/192 with the cable at hand, and played when the plug was held in place. The page still
