@@ -113,8 +113,8 @@ Chromium and Chrome both played a 10-bit HDR VP9 4K60 file on the video engine w
 
 ### VID-6: 10-bit 4K60 in mpv leaves little GPU headroom
 
-**Status:** measured 2026-10-09 (5.0, mpv `0.41.0-2ubuntu4+pd1`) and 2026-10-24 (6.0); on the 5 Plus image 2026-12-09
-(8.0, below) · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv. On 4.0, mpv plays 10-bit
+**Status:** measured on the Orange Pi 5B images 2026-10-09 (5.0, mpv `0.41.0-2ubuntu4+pd1`) and 2026-10-24
+(6.0), and on the 5 Plus image 2026-12-09 (8.0, below) · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv. On 4.0, mpv plays 10-bit
 through copy-back, which runs 10-bit 4K60 at about half speed.
 
 5.0's mpv draws 8-bit and 10-bit video zero-copy (VID-7). Measured on the development board, full screen on a 4K@120 output,
@@ -148,12 +148,15 @@ extensions off or on, and with USB devices unplugged; it is cosmetic and not a d
 logged no display or decoder errors. mpv's binaries, the GPU driver and the kernel are the same as 5.5's, so this is
 likely not new in 6.0, but 5.5 was never measured at 4K@120.
 
-**On the Orange Pi 5 Plus image (Mesa's Panfrost driver), `gpu-next` has much less room.** The tables above are from
-the Orange Pi 5B images, on the Mali blob driver. On 8.0 (2026-12-09), a 10-bit HDR10 VP9 4K60 YouTube video dropped
-551 frames in 20 s with `gpu-next`, in a window on the 4K@120 output, with the GPU at its 1 GHz maximum most of the
-time; with `--vo=dmabuf-wayland`, where the desktop draws the video, it dropped 5-8. An 8-bit AV1 4K60 video
-(3840x1600) dropped 29 with `gpu-next`. VID-9 has the AV1 numbers and a way to ask mpv for the VP9 version of a
-YouTube video.
+**On the Orange Pi 5 Plus image (Mesa's Panfrost driver), `gpu-next` drops close to half the frames of a 10-bit 4K60
+VP9 video.** Everything above is from the Orange Pi 5B images, on the Mali blob driver; the desktop (GNOME there, KDE
+here), mpv's version and the clips differ too. On 8.0 (2026-12-09), a downloaded 10-bit HDR10 VP9 4K60 YouTube video,
+in a window on the 4K@120 output with the image's settings, dropped 529-534 of about 1,200 frames in 20 s with
+`gpu-next`, and 3-5, all at the start, with `--vo=dmabuf-wayland`, where the desktop draws the video. The GPU ran at
+its 1 GHz maximum in both (87-88 % busy with `gpu-next`, 97-98 % with `--vo=dmabuf-wayland`), so the desktop's way has
+little to spare too. An 8-bit AV1 4K60 video (3840x1600) played smoothly with `gpu-next` after the start (21 dropped,
+16 of them in the first 5 s). 10-bit HEVC at 4K60 was not measured on this image. VID-9 has the AV1 numbers and a way
+to ask mpv for the VP9 version of a YouTube video.
 
 Plaid Pi's mpv is held. If Ubuntu's mpv replaces it anyway (after `apt-mark unhold mpv` and an upgrade), dpkg
 installs Ubuntu's own `/etc/mpv/mpv.conf` without asking, because the file still matches Plaid Pi's package. That
@@ -253,34 +256,44 @@ plays correctly, it is one of the remaining cases. Browsers have no such switch;
 
 ### VID-9: AV1 at 4K60 10-bit drops most frames in mpv
 
-**Status:** open · measured 2026-10-24 (6.0 test image, mpv `+pd2` binaries = `+pd3`'s, MPP `+pd35`, rockchip-vaapi
-3.5.0; not re-measured with 4.0.0, whose only change after the decoder, a lock in the 10-bit copy, measured equal on
-HEVC and VP9), and on 2026-12-09 on 8.0 (Orange Pi 5 Plus, MPP `+pd36`, rockchip-vaapi 5.0.0; below) · **Severity:**
-performance · **Affects:** 10-bit AV1 at 4K and 50-60 fps in mpv; earlier releases were not measured.
+**Status:** open · measured 2026-10-24 on the 6.0 test image (Orange Pi 5B, Mali driver, mpv `+pd2` binaries =
+`+pd3`'s, MPP `+pd35`, rockchip-vaapi 3.5.0) and 2026-12-09 on 8.0 (Orange Pi 5 Plus, Mesa's Panfrost driver, mpv
+`0.42.0-1~pd4`, MPP `+pd36`, rockchip-vaapi 5.0.0) · **Severity:** performance · **Affects:** 10-bit AV1 at 4K and
+50-60 fps in mpv; on 7.5 a user measured about the same as on 8.0; other releases were not measured.
 
-A 20 s 4K60 10-bit AV1 test clip (SVT-AV1, with film grain, tagged HDR10) played full screen on the 4K@120 output: in
-the 10 s after warm-up mpv dropped 408-476 of about 600 frames, with either of its renderers (`gpu`, `gpu-next`).
-Retagged as SDR, and played without the grain, it dropped as many. The decoder keeps up: it dropped nothing and
-decodes about 60 frames a second. The same-size HEVC and VP9 clips drop a handful (VID-6), so the cost comes after the
-decoder; one suspect is the driver's conversion of 10-bit AV1 output. Browsers and 4K30 AV1 were not measured. It is
-still open; meanwhile a 4K30 or 1080p version of the video plays without this, and so does the VP9 version of a
-YouTube video (below).
+**On 6.0 (Orange Pi 5B, Mali driver):** a 20 s 4K60 10-bit AV1 test clip (SVT-AV1, with film grain, tagged HDR10)
+played full screen on the 4K@120 output: in the 10 s after warm-up mpv dropped 408-476 of about 600 frames, with
+either of its renderers (`gpu`, `gpu-next`). Retagged as SDR, and played without the grain, it dropped as many. The
+decoder dropped nothing and decoded about 60 frames a second, and on that image same-size HEVC and VP9 clips dropped
+only a handful (VID-6), so most of the cost came after the decoder; one suspect was the driver's conversion of 10-bit
+AV1 output.
 
-**On 8.0 (2026-12-09)**, with a YouTube video a user reported (4K60 HDR10, its AV1 and its VP9 version, 20 s per run
-in a window on the 4K@120 output, the image's settings): AV1 dropped 739-936 frames with mpv's default renderer
-`gpu-next` and 296 with `--vo=dmabuf-wayland`, where the desktop draws the video; the VP9 version dropped 551 with
-`gpu-next` and 5-8 with `--vo=dmabuf-wayland`. Decoding alone, with no picture shown, ran at 67-72 frames a second for
-the AV1 version and about 150 for the VP9 version, so on this video the AV1 decoder only just keeps up. An 8-bit AV1
-4K60 video (3840x1600) dropped 29 with `gpu-next`. Less HDR work in `gpu-next` (no peak detection, clipped tone
-mapping, no dithering) did not help, and neither did the older `gpu` renderer. The video has no film grain.
+**On 8.0 (Orange Pi 5 Plus, Panfrost, 2026-12-09)** we measured a 4K60 HDR10 YouTube video that a user reported, in
+its AV1 and its VP9 version, from downloaded copies without sound: 20 s per run (about 1,200 frames), in a window on
+the 4K@120 output, with the image's settings. The AV1 version dropped 912 frames with mpv's default renderer
+`gpu-next` and 215 with `--vo=dmabuf-wayland`, where the desktop draws the video. The VP9 version dropped 529-534 with
+`gpu-next` (VID-6) and 3-5, all at the start, with `--vo=dmabuf-wayland`. Decoding alone, with no picture shown, ran
+at 67-72 frames a second for the AV1 version and about 150 for the VP9 version: at 60 frames a second the AV1 decoder
+has little to spare, the VP9 decoder plenty. In earlier runs without the image's KDE profile, less HDR work in
+`gpu-next` (no peak detection, clipped tone mapping, no dithering) and the older `gpu` renderer dropped as many frames
+of the AV1 version as the default renderer did (771-993 against 739-936). This video has no film grain, so grain is
+not the cause here. An 8-bit AV1 4K60 video (3840x1600) played smoothly with `gpu-next` after the start (21 dropped,
+16 of them in the first 5 s). Browsers were not measured with 10-bit AV1 at 4K60.
 
-For a 10-bit 4K60 YouTube video, ask mpv for the VP9 version and let the desktop draw it. mpv opens YouTube links
-through yt-dlp, which is not on the image; install it first. Put the video's link in place of `URL`; on the video
-above this picks the 4K60 HDR10 VP9 stream:
+A 10-bit AV1 file on disk has no way round this yet: `--vo=dmabuf-wayland` drops fewer frames than the default
+renderer, but still about one in six. For a 10-bit 4K60 YouTube video, ask mpv for the VP9 version and let the desktop
+draw it. mpv opens YouTube links through yt-dlp, which is not on the image; install it first (`sudo apt install
+yt-dlp`). Put the video's link inside the single quotes, in place of `URL`. On the video above this picks the 4K60
+HDR10 VP9 stream (format 337); a video with no VP9 stream up to 2160 lines gets its best stream up to 2160 lines
+instead, usually AV1.
 
 ```bash
-mpv --vo=dmabuf-wayland --ytdl-format="bv*[vcodec~='^vp0?9'][height<=2160][protocol=https]+ba/b" URL
+mpv --vo=dmabuf-wayland --ytdl-format="bv*[vcodec~='^vp0?9'][height<=2160][protocol=https]+ba/bv*[height<=2160]+ba/b" 'URL'
 ```
+
+The stream choice was checked with yt-dlp, and with the image's mpv, on a PC; a downloaded copy of the VP9 stream
+played this way on the board. Streaming it on the board and a desktop with HDR turned on were not tried, and we
+counted frames without checking the picture by eye.
 
 ---
 
