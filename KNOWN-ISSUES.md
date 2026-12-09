@@ -841,6 +841,10 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   [v5.0.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.0.0) and follow
   [issue #2](https://github.com/defcom5-rockchip/rockchip-vaapi/issues/2#issuecomment-7494384568); without the module
   the 5.0.0 driver works as 4.5.0 did.
+- **Two empty answers to the root question at the first boot left Armbian's root password, 1234**
+  ([SYS-6](#sys-6-the-first-boot-accepts-an-empty-password), root's half): from 8.0 they lock root when the setup is
+  finished. An empty answer for your own account is still accepted, now with a warning. **On 4.0 to 7.5:**
+  `sudo passwd root` sets a new root password; `sudo passwd -l root` afterwards locks it, if you want none at all.
 
 ## Fixed in 7.5
 
