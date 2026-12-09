@@ -245,16 +245,34 @@ plays correctly, it is one of the remaining cases. Browsers have no such switch;
 
 ### VID-9: AV1 at 4K60 10-bit drops most frames in mpv
 
-**Status:** open · measured 2026-10-24 (6.0 test image, mpv `+pd2` binaries = `+pd3`'s, MPP `+pd35`, rockchip-vaapi 3.5.0;
-not re-measured with 4.0.0, whose only change after the decoder, a lock in the 10-bit copy, measured equal on HEVC and VP9)
-· **Severity:** performance · **Affects:** 10-bit AV1 at 4K and 50-60 fps in mpv; earlier releases were not measured.
+**Status:** open · measured 2026-10-24 (6.0 test image, mpv `+pd2` binaries = `+pd3`'s, MPP `+pd35`, rockchip-vaapi
+3.5.0; not re-measured with 4.0.0, whose only change after the decoder, a lock in the 10-bit copy, measured equal on
+HEVC and VP9), and on 2026-12-09 on 8.0 (Orange Pi 5 Plus, MPP `+pd36`, rockchip-vaapi 5.0.0; below) · **Severity:**
+performance · **Affects:** 10-bit AV1 at 4K and 50-60 fps in mpv; earlier releases were not measured.
 
 A 20 s 4K60 10-bit AV1 test clip (SVT-AV1, with film grain, tagged HDR10) played full screen on the 4K@120 output: in
-the 10 s after warm-up mpv dropped 408-476 of about 600 frames, with either of its renderers (`gpu`, `gpu-next`). Retagged
-as SDR, and played without the grain, it dropped as many. The decoder keeps up: it dropped nothing and decodes about 60
-frames a second. The same-size HEVC and VP9 clips drop a handful (VID-6), so the cost comes after the decoder; one
-suspect is the driver's conversion of 10-bit AV1 output. Browsers and 4K30 AV1 were not measured. It is being
-investigated for the next video release; meanwhile a 4K30 or 1080p version of the video plays without this.
+the 10 s after warm-up mpv dropped 408-476 of about 600 frames, with either of its renderers (`gpu`, `gpu-next`).
+Retagged as SDR, and played without the grain, it dropped as many. The decoder keeps up: it dropped nothing and
+decodes about 60 frames a second. The same-size HEVC and VP9 clips drop a handful (VID-6), so the cost comes after the
+decoder; one suspect is the driver's conversion of 10-bit AV1 output. Browsers and 4K30 AV1 were not measured. It is
+still open; meanwhile a 4K30 or 1080p version of the video plays without this, and so does the VP9 version of a
+YouTube video (below).
+
+**On 8.0 (2026-12-09)**, with a YouTube video a user reported (4K60 HDR10, its AV1 and its VP9 version, 20 s per run
+in a window on the 4K@120 output, the image's settings): AV1 dropped 739-936 frames with mpv's default renderer
+`gpu-next` and 296 with `--vo=dmabuf-wayland`, where the desktop draws the video; the VP9 version dropped 551 with
+`gpu-next` and 5-8 with `--vo=dmabuf-wayland`. Decoding alone, with no picture shown, ran at 67-72 frames a second for
+the AV1 version and about 150 for the VP9 version, so on this video the AV1 decoder only just keeps up. An 8-bit AV1
+4K60 video (3840x1600) dropped 29 with `gpu-next`. Less HDR work in `gpu-next` (no peak detection, clipped tone
+mapping, no dithering) did not help, and neither did the older `gpu` renderer. The video has no film grain.
+
+For a 10-bit 4K60 YouTube video, ask mpv for the VP9 version and let the desktop draw it. mpv opens YouTube links
+through yt-dlp, which is not on the image; install it first. Put the video's link in place of `URL`; on the video
+above this picks the 4K60 HDR10 VP9 stream:
+
+```bash
+mpv --vo=dmabuf-wayland --ytdl-format="bv*[vcodec~='^vp0?9'][height<=2160][protocol=https]+ba/b" URL
+```
 
 ---
 
