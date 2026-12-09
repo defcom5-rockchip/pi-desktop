@@ -209,7 +209,9 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 Verify the checksum, write
 the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`), boot. The first boot grows the
 filesystem to the card, then asks (in a text console) for a root password, then a user, a password and a computer name. Type both
-passwords: an empty answer is accepted ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Step by step on the
+passwords: an empty answer is accepted ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)).
+If the setup stops before the desktop appears (a power cut, say), log in at the text prompt as `root` (password 1234,
+or the root password you typed) and it starts again. Step by step on the
 [download page](https://defcom5-rockchip.github.io/pi-desktop/download.html).
 
 **Installing to eMMC? Read [EMMC-INSTALL.md](EMMC-INSTALL.md) first** (written for the 5B's onboard eMMC; untested on the 5 Plus). Copying a root filesystem onto eMMC does
