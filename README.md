@@ -139,11 +139,12 @@ items marked 8.0 were checked on that board, and each says how.
   and Plaid Pi 4.0 decoded VP9 on one core. Our fix wraps the label where the hardware does; Rockchip's reviewer
   accepted it ([rockchip-linux/mpp#976](https://github.com/rockchip-linux/mpp/pull/976)). In Rockchip's test decoder,
   4K60 VP9 runs 44 % faster for 10-bit and 29 % for 8-bit than on one core.
-- **Full-screen video capable.** 4K video decoded on the video engine — H.264, HEVC, VP9 and AV1, 8- and 10-bit —
-  and drawn zero-copy by mpv, full screen on a 4K monitor at 120 Hz; on the GNOME image the screensaver already loops a
-  film full screen.
-  10-bit 4K at 60 fps uses most of the GPU ([KNOWN-ISSUES VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)),
-  and 4K60 10-bit AV1 drops most frames in mpv for now ([VID-9](KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv)).
+- **Full-screen video capable.** 4K video decoded on the video engine — H.264, HEVC, VP9 and AV1, 8- and 10-bit — and
+  drawn zero-copy by mpv, full screen on a 4K monitor at 120 Hz; on the GNOME image the screensaver already loops a
+  film full screen. 10-bit 4K at 60 fps uses most of the GPU on the 5B; on the 5 Plus, mpv's default renderer drops
+  close to half the frames of a 10-bit 4K60 VP9 video, which `--vo=dmabuf-wayland` plays smoothly ([KNOWN-ISSUES
+  VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)); and 4K60 10-bit AV1 drops most frames
+  in mpv for now ([VID-9](KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv)).
 - **Netflix and Prime Video in the browsers (new in 6.0).** Install Google Chrome with one click; Chromium and Firefox
   then use Chrome's Widevine module too, so keep Chrome installed (nothing is copied; it stays Google's install).
   Checked on the 6.0 test builds: Netflix plays in Chrome, Chromium and Firefox, Prime Video in Firefox and Chrome, and
