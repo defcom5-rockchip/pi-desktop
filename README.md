@@ -110,15 +110,17 @@ items marked 8.0 were checked on that board, and each says how.
   AV1, 8- and 10-bit, in hardware (KNOWN-ISSUES lists the exceptions). 4.0.0 rebuilds the H.264 and HEVC headers per
   picture, so most of the streams earlier releases decoded wrong now decode bit-exact (VID-8: H.264 conformance 74 →
   111 of 135, HEVC 17 → 141 of 147). For AV1 it rebuilds the headers MPP needs from the VA-API parameters, and with
-  our MPP build each picture is decoded once. 4.5.0 (7.5) puts each picture into the buffers a browser hands it, so
-  the picture no longer freezes in Chrome and Chromium when YouTube switches a video from VP9 to AV1 (checked on the
-  5 Plus with Chromium 156 and Chrome 158, and in Chrome by eye on the 7.5 release image). On 7.5, in the most
-  demanding 4K60 AV1 scenes, Chrome and Chromium could flicker instead, in the lower part of the picture
+  our MPP build each picture is decoded once; in 8.0 that build (`+pd36`) keeps the AV1 decoder busier in heavy 4K60
+  scenes (decoding flat out, about 67 pictures a second instead of about 59). 4.5.0 (7.5) puts each picture into the
+  buffers a browser hands it, so the picture no longer freezes in Chrome and Chromium when YouTube switches a video
+  from VP9 to AV1 (checked on the 5 Plus with Chromium 156 and Chrome 158, and in Chrome by eye on the 7.5 release
+  image). On 7.5, in the most demanding 4K60 AV1 scenes, Chrome and Chromium could flicker instead, in the lower part
+  of the picture
   ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75)).
   5.0.0 (8.0) holds each AV1 picture back from the screen until the driver has finished copying it into the browser's
   buffer, with a fence from the kernel's `vgem` module, which 8.0 loads at boot: on our test video 0, 2 and 0 flashes
-  of an older picture in three runs, against 134 without the fence, with 0.9–1.0 % of the frames dropped (Chrome 158). A
-  fork of Eduardo García-Mádico Portabella's driver:
+  of an older picture in three runs, against 134 without the fence, with 0.9–1.0 % of the frames dropped (Chrome 158).
+  A fork of Eduardo García-Mádico Portabella's driver:
   [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi). *Number Nine* is a tribute to
   the 1980s graphics-card maker, whose Pepper co-processor boards and Imagine 128 card name the releases; not
   affiliated with or endorsed by Number Nine or the successors to its assets.
