@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.0 — ⟦RELDATE⟧
+## 8.0 — 2026-12-09
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 8.0**: 7.5 with video driver 5.0.0 and the `vgem` module for its AV1
 write fence, MPP `+pd36`, the first-boot root fix, playlists in Pure Audio, a correct GL line in the terminal banner
