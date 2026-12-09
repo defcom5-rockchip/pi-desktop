@@ -95,9 +95,9 @@ builds installed on first click). If Plaid Pi's configuration is what exposes an
   finished, and one ended with Ctrl-C at the user name leaves it until you run `passwd`. While root has it, 1234 works
   at the console and with `su` (in an SSH session too); root cannot log in over SSH with it. `sudo passwd root` sets a
   new one ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)).
-- **Your own account's password.** The setup accepts an empty one (from 8.0 with a warning). Such an account logs in
-  at the board without a password and its `sudo` asks for none, so anything on the board can become root; there is no
-  login over the network with it. Type a password, or run `passwd` afterwards
+- **Your own account's password.** The setup accepts an empty one (from 8.0 with a warning). Such an account's `su`
+  and `sudo` need no password (the console and the login screen use the same check; not tested there), so anything on
+  the board can become root; there is no login over the network with it. Type a password, or run `passwd` afterwards
   ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)).
 - **No firewall is switched on.** The Orange Pi 5 Plus images (6.5 on) include `ufw`, switched off, and Plasma's
   settings page for it; the 5B image has no `ufw`. rpcbind (port 111) is off by default; it starts on demand when you mount
