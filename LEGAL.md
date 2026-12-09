@@ -45,9 +45,11 @@ packages and the first-boot filesystem resize. Plaid Pi changes the kernel there
 fixes into Armbian's branch and applies its own and other people's patches (each names its author) through Armbian's
 `userpatches` mechanism, all published with the source. Everything else is a userspace layer
 applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in the recipe repository.
-There is no default user: the first boot creates yours. Root has Armbian's default password, 1234, unless you set a new
-one when the first boot asks ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). From 7.0 each board makes its own SSH keys and
-self-signed certificate.
+There is no default user: the first boot creates yours. The image is built with Armbian's default root password, 1234.
+On 4.0 to 7.5 it stays unless you set a new one when the first boot asks; from 8.0 the first boot replaces it with
+yours or, after two empty answers, locks root when the setup is finished
+([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password) has the exceptions). From 7.0 each board
+makes its own SSH keys and self-signed certificate.
 
 ## Licence of Plaid Pi's own work
 

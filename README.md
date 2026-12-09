@@ -164,9 +164,11 @@ were checked on that board, and each says how.
   desktop" (a Hyprland desktop with an AI-agent panel) and the claude-code, codex and grok-cli packages it publishes for it
   from apt.armbian.com; anyone who wants one of those tools can get it from its maker.
 - **Set both passwords at the first boot.** The image is built with Armbian's default root password, 1234; the first
-  boot asks you to replace it and to choose your own, and an empty answer leaves root on 1234 or your account without a
-  password ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Root cannot log in over SSH with a password, only with a key; system
-  changes ask for your password, and Network Drive logins are stored readable by root only.
+  boot asks you to replace it and to choose your own. An empty answer for your account leaves it without a password
+  (8.0 warns you). An empty answer for root leaves 1234 on 4.0 to 7.5; from 8.0 it locks root when the setup is
+  finished ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Root cannot log in over SSH with
+  a password, only with a key; system changes ask for your password, and Network Drive logins are stored readable by
+  root only.
 - **Updates that cannot undo the work.** Ubuntu's security updates and the browsers' own repositories update daily
   by themselves; Pro Updates 1.5.0 shows and applies the rest when you open it. The kernel, device
   tree, bootloader, BSP and firmware packages are held and change only with Plaid Pi releases — otherwise
@@ -224,9 +226,11 @@ packages and the first-boot filesystem resize. Plaid Pi changes the kernel there
 upstream fixes) applied
 through Armbian's own `userpatches` mechanism, all published with the source. Everything else is a userspace layer
 applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in the recipe repository.
-There is no default user: the first boot creates yours. Root has Armbian's default password, 1234, unless you set a new
-one when the first boot asks ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). From 7.0 each board makes its own SSH keys and
-self-signed certificate.
+There is no default user: the first boot creates yours. The image is built with Armbian's default root password, 1234.
+On 4.0 to 7.5 it stays unless you set a new one when the first boot asks; from 8.0 the first boot replaces it with
+yours or, after two empty answers, locks root when the setup is finished
+([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password) has the exceptions). From 7.0 each board
+makes its own SSH keys and self-signed certificate.
 
 Don't trust the image; audit the recipe.
 
