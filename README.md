@@ -8,8 +8,8 @@
 > 5.0 (2026-10-19) continued it under the new name, then 5.5 and 6.0 (the Orange Pi 5B image); 6.5 (2026-11-17) added the
 > Orange Pi 5 Plus with its own KDE Plasma image, 7.0 (2026-11-29) added Pure Audio to it, 7.5 (2026-12-03) fixed the
 > picture that froze in Chrome and Chromium when YouTube switched a video's codec, and three GPU problems, and 8.0
-> (⟦RELDATE⟧) ends the flicker of demanding 4K60 AV1 scenes in Chrome and Chromium, locks root after two empty answers
-> at the first boot and gives Pure Audio playlists — see the [CHANGELOG](CHANGELOG.md).
+> (⟦RELDATE⟧) all but ends the flicker of demanding 4K60 AV1 scenes in Chrome, locks root when both root-password
+> prompts are left empty at the first boot and gives Pure Audio playlists — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor kernel
 merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 8.0, backported upstream fixes): **Plaid Pi Plus 8.0** for the Orange Pi 5 Plus (RK3588; KDE
@@ -117,7 +117,7 @@ items marked 8.0 were checked on that board, and each says how.
   ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75)).
   5.0.0 (8.0) holds each AV1 picture back from the screen until the driver has finished copying it into the browser's
   buffer, with a fence from the kernel's `vgem` module, which 8.0 loads at boot: on our test video 0, 2 and 0 flashes
-  of an older picture in three runs where 134 without the fence, with 0.9–1.0 % of the frames dropped (Chrome 158). A
+  of an older picture in three runs, against 134 without the fence, with 0.9–1.0 % of the frames dropped (Chrome 158). A
   fork of Eduardo García-Mádico Portabella's driver:
   [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi). *Number Nine* is a tribute to
   the 1980s graphics-card maker, whose Pepper co-processor boards and Imagine 128 card name the releases; not
