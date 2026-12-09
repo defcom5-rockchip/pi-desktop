@@ -178,10 +178,10 @@ items marked 8.0 were checked on that board, and each says how.
   from apt.armbian.com; anyone who wants one of those tools can get it from its maker.
 - **Set both passwords at the first boot.** The image is built with Armbian's default root password, 1234; the first
   boot asks you to replace it and to choose your own. An empty answer for your account leaves it without a password
-  (8.0 warns you). An empty answer for root leaves 1234 on 4.0 to 7.5; from 8.0 it locks root when the setup is
-  finished ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Root cannot log in over SSH with
-  a password, only with a key; system changes ask for your password, and Network Drive logins are stored readable by
-  root only.
+  (8.0 warns you). Leaving the root password and its repeat empty leaves 1234 on 4.0 to 7.5; from 8.0 it locks root
+  when the setup is finished ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Root cannot
+  log in over SSH with a password, only with a key; system changes ask for your password, and Network Drive logins are
+  stored readable by root only.
 - **Updates that cannot undo the work.** Ubuntu's security updates and the browsers' own repositories update daily
   by themselves; Pro Updates 1.5.0 shows and applies the rest when you open it. The kernel, device
   tree, bootloader, BSP and firmware packages are held and change only with Plaid Pi releases — otherwise
@@ -225,7 +225,8 @@ the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`), boo
 filesystem to the card, then asks (in a text console) for a root password, then a user, a password and a computer name. Type both
 passwords: an empty answer is accepted ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)).
 If the setup stops before the desktop appears (a power cut, say), log in at the text prompt as `root` (password 1234,
-or the root password you typed) and it starts again. Step by step on the
+or the root password you typed; at a root prompt, type `exit` first) and it starts again; not after Ctrl-C at the
+user-name question ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Step by step on the
 [download page](https://defcom5-rockchip.github.io/pi-desktop/download.html).
 
 **Installing to eMMC? Read [EMMC-INSTALL.md](EMMC-INSTALL.md) first** (written for the 5B's onboard eMMC; untested on the 5 Plus). Copying a root filesystem onto eMMC does
