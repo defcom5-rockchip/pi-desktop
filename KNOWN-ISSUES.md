@@ -613,20 +613,21 @@ sudo passwd -l root    # optional, afterwards: lock it; no password works for ro
 passwd                 # set your own
 ```
 
-**From 8.0.** The image is still built with `1234`, and the first boot still asks. A typed root password replaces
-it. Two empty answers lock root when the setup is finished: no password logs in as root, and `sudo` does the work.
-Until the setup is finished root keeps `1234`. If it is cut short (a power cut, or a user name the system cannot
-create) it starts again at the next login as root at the text prompt. If you press Ctrl-C at the user-name question
-after two empty answers, it ends without an account and does not come back: it tells you that root still has `1234`,
-and `passwd` sets a new one.
-If root cannot be locked at the end, the setup says so in red and root keeps `1234`. An empty answer for your own
-account's password is still accepted, and the setup now says what that means; with root locked, `sudo` from such an
-account still needs no password. The name of a system account or group (`root`, `daemon`, `nobody`, `users`, `sudo`
-and the like) is refused as a user name and asked again. `sudo passwd -S root` shows `L` when root is locked.
-Checked on an Orange Pi 5 Plus with the 8.0 image (2026-12-09): two empty answers, the setup ended with "Root is now
-locked", `passwd -S root` showed `L`, and it still did after updates and a restart. The other paths (a typed
-password, refused names and passwords, Ctrl-C, a power cut) were replayed in a virtual machine with the image's
-first-login script.
+**From 8.0.** The image is still built with `1234`, and the first boot still asks. A typed root password replaces it
+(one that `passwd` refuses goes the two-empty-answers way, with a warning). Two empty answers lock root when the setup
+is finished: no password logs in as root, and `sudo` does the work. Until the setup is finished root keeps `1234`. If
+it is cut short (a power cut, or a user name with anything but letters and digits, or none) it starts again at the
+next login as root at the text prompt; if root is already locked by then, log in as your own account and run `sudo
+-i`. If you press Ctrl-C at the user-name question after two empty answers, it ends without an account and does not
+come back: it tells you that root still has `1234`, and `passwd` sets a new one. If root cannot be locked at the end,
+the setup says so with a red "Warning:" and root keeps `1234`. An empty answer for your own account's password is
+still accepted, and the setup now says what that means; with root locked, `sudo` from such an account still needs no
+password. The name of a system account or group (`root`, `daemon`, `nobody`, `users`, `sudo` and the like) is refused
+as a user name and asked again. `sudo passwd -S root` shows `L` when root is locked. Checked on an Orange Pi 5 Plus
+with the 8.0 image (2026-12-09): two empty answers, the setup ended with "Root is now locked", `passwd -S root` showed
+`L`, and it still did after updates and a restart. The other paths (a typed password, refused names and passwords,
+Ctrl-C, a power cut) were replayed in a virtual machine with the 7.5 image's files and the same edits (Ctrl-C and the
+power cut with an earlier version of them, which differed in its messages).
 
 What we got wrong: until 2026-12-07 the README, the home page and the features page said "No default passwords. The
 first boot has you set your own", and the README, the home page, the legal page and the 4.0 release notes said "no
