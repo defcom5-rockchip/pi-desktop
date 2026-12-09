@@ -178,10 +178,11 @@ The notice inside the 7.0 and 7.5 images, `/usr/share/doc/pi-desktop/copyright`,
 Pi's, still counts the film-grain fix among nine Plaid Pi patches, still says "vendor licences" for the firmware, and
 has no paragraph for the Plymouth files. The notice inside the 4.0 image says "vendor licences" too, and has no
 paragraph for the Plymouth files either. In all three images the notice also gives GPL-2.0 for the kernel patches.
-The corrected notice is in the recipe and goes into images built from it.
+The corrected notice is in the recipe and goes into images built from it. The 8.0 image has it. Its MPP line counts
+`+pd36`'s patches as "ten patches" and then names three more, upstream's; there are thirteen, nine of them Plaid Pi's.
 The recipe's release tags (`inputs-7.5` and earlier) keep the old statements too; the corrected ones are on the
-recipe's `main` branch. At the `inputs-7.0` and `inputs-7.5` tags the recipe also keeps the older Rockchip text, as
-`userpatches/rkbin/LICENSE.TXT`.
+recipe's `main` branch and at `inputs-8.0`. At the `inputs-7.0` and `inputs-7.5` tags the recipe also keeps the
+older Rockchip text, as `userpatches/rkbin/LICENSE.TXT`.
 
 ## No warranty
 
