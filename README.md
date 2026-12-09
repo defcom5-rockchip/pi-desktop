@@ -225,15 +225,15 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 
 **Plaid Pi Plus 8.0 for the Orange Pi 5 Plus** — [Releases](../../releases):
 `Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst` (1.35 GiB; 6.57 GiB written; a 16 GB card or more) and its `.sha256`.
-**Plaid Pi 6.0 for the Orange Pi 5B and 5** — the image was withdrawn and is being rebuilt; the rebuilt image will be linked here.
-Verify the checksum, write
-the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`), boot. The first boot grows the
-filesystem to the card, then asks (in a text console) for a root password, then a user, a password and a computer name. Type both
-passwords: an empty answer is accepted ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)).
-If the setup stops before the desktop appears (a power cut, say), log in at the text prompt as `root` (password 1234,
-or the root password you typed; at a root prompt, type `exit` first) and it starts again; not after Ctrl-C at the
-user-name question ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Step by step on the
-[download page](https://defcom5-rockchip.github.io/pi-desktop/download.html).
+**Plaid Pi 6.0 for the Orange Pi 5B and 5** — the image was withdrawn and is being rebuilt; the rebuilt image will be
+linked here. Verify the checksum, write the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`),
+boot. The first boot grows the filesystem to the card, then asks (in a text console) for a root password, then a user,
+a password and a computer name. Type both passwords: an empty answer is accepted
+([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). If the setup stops before the desktop
+appears (a power cut, say), log in at the text prompt as `root` (password 1234, or the root password you typed; if the
+screen already shows a `root@` prompt, type `exit` first) and it starts again; not after Ctrl-C at the user-name
+question ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Step by step on the [download
+page](https://defcom5-rockchip.github.io/pi-desktop/download.html).
 
 **Installing to eMMC? Read [EMMC-INSTALL.md](EMMC-INSTALL.md) first** (written for the 5B's onboard eMMC; untested on the 5 Plus). Copying a root filesystem onto eMMC does
 *not* install a bootloader — the guide covers the correct install, wiping a factory-Android eMMC, and maskrom

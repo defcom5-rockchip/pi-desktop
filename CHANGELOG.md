@@ -25,19 +25,19 @@ image is being rebuilt. Checked: 148 of 148 checks of the image file (2026-12-08
   release image Chrome 159 played a YouTube video at 4K60 in AV1, and its dropped-frame count stopped at 64, all at
   the start (not measured for flicker). Not checked: Chromium (it takes the same path). Details: the driver's
   KNOWN-ISSUES, KI-16.
-- **The first boot left root on Armbian's `1234` after two empty answers (SYS-6).** The image is still built with
-  `1234` and keeps it until the setup is finished. A typed root password replaces it, as before; two empty answers now
-  lock root when the setup is finished, so no password logs in as root and `sudo` does the work. A setup that is cut
-  short (a power cut, or a user name with anything but letters and digits, which ends it) starts again at the next
-  login as root, which still takes `1234` (or the root password you typed). Ctrl-C at the user-name question after two
-  empty answers ends the setup without an account and leaves `1234`, with a warning. A system account's name (`root`,
-  `nobody`, `users` and the like) is refused as a user name, an account password that `passwd` refuses is asked again,
-  and an account made without a password gets a warning. The image's copy of Armbian's first-login script (GPL-2.0)
-  now says in its header that it was changed, and the image notice lists the edits. Checked on an Orange Pi 5 Plus
-  with the release image: two empty answers, "Root is now locked", `passwd -S root` shows `L`, still locked after Pro
-  Updates and a restart. The other paths (a typed password, refused names and passwords, Ctrl-C, a power cut) were
-  replayed in a virtual machine with the 7.5 image's files and the same edits (Ctrl-C and the power cut with an
-  earlier version of them).
+- **The first boot left root on Armbian's `1234` when both root-password prompts were left empty (SYS-6).** The image
+  is still built with `1234` and keeps it until the setup is finished. A typed root password replaces it, as before;
+  two empty answers now lock root when the setup is finished, so no password logs in as root and `sudo` does the work.
+  A setup that is cut short (a power cut, or a user name that is empty, starts with a digit or holds anything but
+  letters and digits, which ends it) starts again at the next login as root, which still takes `1234` (or the root
+  password you typed). Ctrl-C at the user-name question after two empty answers ends the setup without an account and
+  leaves `1234`, with a warning. The name of a system account or group (`root`, `nobody`, `users` and the like) is
+  refused as a user name, an account password that `passwd` refuses is asked again, and an account made without a
+  password gets a warning. The image's copy of Armbian's first-login script (GPL-2.0) now says in its header that it
+  was changed, and the image notice lists the edits. Checked on an Orange Pi 5 Plus with the release image: two empty
+  answers, "Root is now locked", `passwd -S root` shows `L`, still locked after Pro Updates and a restart. The other
+  paths (a typed password, refused names and passwords, Ctrl-C, a power cut) were replayed in a virtual machine with
+  the 7.5 image's files and the same edits (Ctrl-C and the power cut with an earlier version of them).
 - **Heavy 4K AV1 scenes decode faster** (MPP `+pd36`, our patch 0010). MPP's AV1 parser stepped over each tile's data
   one byte at a time and the decoder waited for it: about 9 ms before a 400 kB frame, 14.8 ms on average before frames
   of 400 kB or more. In the heaviest 13 seconds of a YouTube 4K60 stream the decoder went from 84 % to 96 % busy, and

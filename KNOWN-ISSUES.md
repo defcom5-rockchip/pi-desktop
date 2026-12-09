@@ -622,18 +622,19 @@ passwd                 # set your own
 **From 8.0.** The image is still built with `1234`, and the first boot still asks. A typed root password replaces it
 (one that `passwd` refuses goes the two-empty-answers way, with a warning). Two empty answers lock root when the setup
 is finished: no password logs in as root, and `sudo` does the work. Until the setup is finished root keeps `1234`. If
-it is cut short (a power cut, or a user name with anything but letters and digits, or none) it starts again at the
-next login as root at the text prompt; if root is already locked by then, log in as your own account and run `sudo
--i`. If you press Ctrl-C at the user-name question after two empty answers, it ends without an account and does not
-come back: it tells you that root still has `1234`, and `passwd` sets a new one. If root cannot be locked at the end,
-the setup says so with a red "Warning:" and root keeps `1234`. An empty answer for your own account's password is
-still accepted, and the setup now says what that means; with root locked, `sudo` from such an account still needs no
-password. The name of a system account or group (`root`, `daemon`, `nobody`, `users`, `sudo` and the like) is refused
-as a user name and asked again. `sudo passwd -S root` shows `L` when root is locked. Checked on an Orange Pi 5 Plus
-with the 8.0 image (2026-12-09): two empty answers, the setup ended with "Root is now locked", `passwd -S root` showed
-`L`, and it still did after updates and a restart. The other paths (a typed password, refused names and passwords,
-Ctrl-C, a power cut) were replayed in a virtual machine with the 7.5 image's files and the same edits (Ctrl-C and the
-power cut with an earlier version of them, which differed in its messages).
+it is cut short (a power cut, or a user name that is empty, starts with a digit or holds anything but letters and
+digits) it starts again at the next login as root at the text prompt; if root is already locked by then, log in as
+your own account and run `sudo -i` (read from the script, not replayed). If you press Ctrl-C at the user-name question
+after two empty answers, it ends without an account and does not come back: it tells you that root still has `1234`,
+and `passwd` sets a new one. If root cannot be locked at the end, the setup says so with a red "Warning:" and root
+keeps `1234`. An empty answer for your own account's password is still accepted, and the setup now says what that
+means; with root locked, `sudo` from such an account still needs no password. The name of a system account or group
+(`root`, `daemon`, `nobody`, `users`, `sudo` and the like) is refused as a user name and asked again. `sudo passwd -S
+root` shows `L` when root is locked. Checked on an Orange Pi 5 Plus with the 8.0 image (2026-12-09): two empty
+answers, the setup ended with "Root is now locked", `passwd -S root` showed `L`, and it still did after updates and a
+restart. The other paths (a typed password, refused names and passwords, Ctrl-C, a power cut) were replayed in a
+virtual machine with the 7.5 image's files and the same edits (Ctrl-C and the power cut with an earlier version of
+them, which differed in its messages and lacked three checks that the later runs replayed).
 
 What we got wrong: until 2026-12-07 the README, the home page and the features page said "No default passwords. The
 first boot has you set your own", and the README, the home page, the legal page and the 4.0 release notes said "no
@@ -890,10 +891,10 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   [v5.0.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.0.0) and follow
   [issue #2](https://github.com/defcom5-rockchip/rockchip-vaapi/issues/2#issuecomment-7494384568); without the module
   the 5.0.0 driver works as 4.5.0 did.
-- **Two empty answers to the root question at the first boot left Armbian's root password, 1234**
+- **Leaving both root-password prompts empty at the first boot left Armbian's root password, 1234**
   ([SYS-6](#sys-6-the-first-boot-accepts-an-empty-password), root's half): from 8.0 they lock root when the setup is
-  finished. An empty answer for your own account is still accepted, now with a warning. **On 4.0 to 7.5:**
-  `sudo passwd root` sets a new root password; `sudo passwd -l root` afterwards locks it, if you want none at all.
+  finished. An empty answer for your own account is still accepted, now with a warning. **On 4.0 to 7.5:** `sudo
+  passwd root` sets a new root password; `sudo passwd -l root` afterwards locks it, if you want none at all.
 
 ## Fixed in 7.5
 
