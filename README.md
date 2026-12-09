@@ -37,15 +37,17 @@ items marked 8.0 were checked on that board, and each says how.
   PipeWire, no volume control on the board, no resampling when the DAC takes the file's rate, gapless, from copies of the
   coming tracks in memory. You browse, queue and control it at `http://<board>:8930/` on a phone or tablet; the page shows
   BIT-PERFECT when nothing on the board changes the samples, or says what changed (it cannot see the USB link, the cable or
-  the DAC itself). The music comes from NFS shares, read-only (`pure-audio share NAS:/volume1/Music`). While
+  the DAC itself). From 8.0 the queue is a playlist: save and load it, shuffle by track or by album, repeat.
+  The music comes from NFS shares, read-only (`pure-audio share NAS:/volume1/Music`). While
   it plays, Bluetooth is off, Wi-Fi is off when Ethernet carries the connection, the player is pinned to one big core
   at real-time priority, and the fan stays off until the chip reaches 70 °C. Tested on one 5 Plus before the release builds: the
   output captured through a loopback device on the board was bit-identical to the files at 16/44.1, 16/48, 24/88.2, 24/96,
   24/176.4 and 24/192 (FLAC, WAV, AIFF, ALAC), across gapless track changes (nothing was measured after the USB port); with
   7.0's kernel and a pre-release player, a USB-to-optical adapter fed an Emotiva XMC-1 for about 2½ hours at 24/192 and
   16/44.1, the page showing BIT-PERFECT and the XMC-1 the file's rate, gapless. The release build itself (2026-11-29) played 24/96 and 16/44.1 into a WiiM Ultra's optical input with the badge green, and the build before it, with the same player, 24/192 and 16/44.1 with a gapless track change and an album switched mid-song (by ear; nothing measured at the cable). That adapter takes no 88.2 or 176.4 kHz: such files are resampled, and the
-  page says so. The page has no password: anyone on your network can use it while Pure Audio is on
-  ([SECURITY.md](SECURITY.md)). After its Shut down, switch the board's power off and on to start it again. "Pure Audio
+  page says so. The page has no password: anyone on your network can use it while Pure Audio is on,
+  saved playlists included ([SECURITY.md](SECURITY.md)).
+  After its Shut down, switch the board's power off and on to start it again. "Pure Audio
   Guide.pdf" in the first account's Documents folder has every step;
   [KNOWN-ISSUES AUD-3](KNOWN-ISSUES.md#aud-3-pure-audio--what-to-know-70) has what to know.
 - **The USB driver's recovery after a missed packet brought up to mainline (new in 7.0).** After a Missed Service Error

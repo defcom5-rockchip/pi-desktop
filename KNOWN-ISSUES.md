@@ -500,7 +500,12 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
   clean. 7.0's kernel patches 0030–0037 bring the driver's recovery after such a miss in line with mainline (by reading
   the code); the bursts look the same before and after, and no difference has been measured.
 - **No password on the phone page.** Anyone on your network can play, stop, download the music, restart or shut the
-  board down while Pure Audio is on. Use it on a network you trust (SECURITY.md).
+  board down while Pure Audio is on, and from 8.0 save, rename and delete playlists. Use it on a network you trust
+  (SECURITY.md).
+- **Select all picks the tracks in the open folder only.** At a share's top level, which holds album folders, it
+  selects nothing, and Play folder (and, from 8.0, Add folder) add nothing either: open an album, Select all or Add
+  folder there, go back and open the next. Playlists are saved with the tracks' places in the music folder, so a playlist made in
+  Pure Audio finds its tracks on the desktop only if the music sits at the same paths there.
 - **192 kHz over an optical cable.** Not every optical cable carries 192 kHz cleanly: a WiiM Ultra's optical input was
   silent or dropped out at 24/192 with the cable at hand, and played when the plug was held in place. The page still
   shows BIT-PERFECT then; the loss is in the cable.
