@@ -274,26 +274,26 @@ the 4K@120 output, with the image's settings. The AV1 version dropped 912 frames
 `gpu-next` and 215 with `--vo=dmabuf-wayland`, where the desktop draws the video. The VP9 version dropped 529-534 with
 `gpu-next` (VID-6) and 3-5, all at the start, with `--vo=dmabuf-wayland`. Decoding alone, with no picture shown, ran
 at 67-72 frames a second for the AV1 version and about 150 for the VP9 version: at 60 frames a second the AV1 decoder
-has little to spare, the VP9 decoder plenty. In earlier runs without the image's KDE profile, less HDR work in
-`gpu-next` (no peak detection, clipped tone mapping, no dithering) and the older `gpu` renderer dropped as many frames
-of the AV1 version as the default renderer did (771-993 against 739-936). This video has no film grain, so grain is
-not the cause here. An 8-bit AV1 4K60 video (3840x1600) played smoothly with `gpu-next` after the start (21 dropped,
-16 of them in the first 5 s). Browsers were not measured with 10-bit AV1 at 4K60.
+has little to spare, the VP9 decoder plenty. In earlier runs without the image's mpv settings for KDE (they load only
+in the desktop session), less HDR work in `gpu-next` (no peak detection, clipped tone mapping, no dithering) and the
+older `gpu` renderer dropped as many frames of the AV1 version as the default renderer did. This video has no film
+grain, so grain is not the cause here. An 8-bit AV1 4K60 video (3840x1600) played smoothly with `gpu-next` after the
+start (21 dropped, 16 of them in the first 5 s). Browsers were not measured with 10-bit AV1 at 4K60.
 
 A 10-bit AV1 file on disk has no way round this yet: `--vo=dmabuf-wayland` drops fewer frames than the default
 renderer, but still about one in six. For a 10-bit 4K60 YouTube video, ask mpv for the VP9 version and let the desktop
-draw it. mpv opens YouTube links through yt-dlp, which is not on the image; install it first (`sudo apt update && sudo
-apt install yt-dlp`). Put the video's link inside the single quotes, in place of `URL`. On the video above this picks
-the 4K60 HDR10 VP9 stream (format 337); a video with no VP9 stream up to 2160 lines gets its best stream up to 2160
-lines instead, usually AV1.
+draw it. mpv opens YouTube links through yt-dlp, which is not on the image; install it first
+(`sudo apt update && sudo apt install yt-dlp`). Put the video's link inside the single quotes, in place of `URL`. On
+the video above this picks the 4K60 HDR10 VP9 stream (format 337); a video with no VP9 stream up to 2160 lines gets
+its best stream up to 2160 lines instead, usually AV1.
 
 ```bash
 mpv --vo=dmabuf-wayland --ytdl-format="bv*[vcodec~='^vp0?9'][height<=2160][protocol=https]+ba/bv*[height<=2160]+ba/b" 'URL'
 ```
 
 The stream choice was checked with yt-dlp, and with the image's mpv, on a PC; a downloaded copy of the VP9 stream
-played this way on the board. Streaming it on the board and a desktop with HDR turned on were not tried, and we
-counted frames without checking the picture by eye.
+played this way on the Orange Pi 5 Plus with 8.0. Streaming it on the board, a desktop with HDR turned on and the
+Orange Pi 5B images (GNOME, Mali driver) were not tried, and we counted frames without checking the picture by eye.
 
 ---
 
