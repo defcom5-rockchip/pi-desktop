@@ -4,12 +4,12 @@
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 8.0**: 7.5 with video driver 5.0.0 and the `vgem` module for its AV1
 write fence, MPP `+pd36`, the first-boot root fix, playlists in Pure Audio, a correct GL line in the terminal banner
-and Ubuntu's updates up to 2026-12-08, Mesa 26.2.4 among them. KDE Plasma 6.6 on Mesa's open Panthor GPU driver,
-Ubuntu 26.04 packages, kernel `6.1.191-vendor-rk35xx` (tag `pi-desktop-8.0`, the same commit as 7.5's, rebuilt with
-`CONFIG_DRM_VGEM=m`; the recipe applies the same 40 patches). One image, `Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst`
-(1,446,108,735 bytes, 1.35 GiB). The Orange Pi 5B and 5 stay on 6.0, whose image is being rebuilt. Checked: 148 of 148
-checks of the image file (2026-12-08), and on an Orange Pi 5 Plus (2026-12-09) 171 of 171 first-boot checks, and 172
-of 172 again after Pro Updates, the first-click apps and a restart.
+and Ubuntu's updates up to 2026-12-08, Mesa 26.2.4 among them. KDE Plasma 6.6 on Mesa's open Panfrost driver on the
+kernel's Panthor driver, Ubuntu 26.04 packages, kernel `6.1.191-vendor-rk35xx` (tag `pi-desktop-8.0`, the same commit
+as 7.5's, rebuilt with `CONFIG_DRM_VGEM=m`; the recipe applies the same 40 patches). One image,
+`Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst` (1,446,108,735 bytes, 1.35 GiB). The Orange Pi 5B and 5 stay on 6.0, whose
+image is being rebuilt. Checked: 148 of 148 checks of the image file (2026-12-08), and on an Orange Pi 5 Plus
+(2026-12-09) 171 of 171 first-boot checks, and 172 of 172 again after Pro Updates, the first-click apps and a restart.
 
 ### Fixed
 - **Chrome and Chromium flickered in the lower picture in demanding 4K60 AV1 scenes (VID-10).** The browser composites

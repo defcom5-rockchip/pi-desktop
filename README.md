@@ -11,10 +11,12 @@
 > (⟦RELDATE⟧) all but ends the flicker of demanding 4K60 AV1 scenes in Chrome, locks root when both root-password
 > prompts are left empty at the first boot and gives Pure Audio playlists — see the [CHANGELOG](CHANGELOG.md).
 
-Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor kernel
-merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 8.0, backported upstream fixes): **Plaid Pi Plus 8.0** for the Orange Pi 5 Plus (RK3588; KDE
-Plasma 6.6 on Mesa's open Panthor GPU driver, kernel 6.1.191) and **Plaid Pi 6.0** for the Orange Pi 5B and Orange Pi 5
-(RK3588S; GNOME 50 on Arm's Mali driver, kernel 6.1.189; its image is being rebuilt). Not affiliated with or endorsed by Canonical or Armbian. Not a Raspberry Pi product.
+Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor
+kernel merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 8.0, backported
+upstream fixes): **Plaid Pi Plus 8.0** for the Orange Pi 5 Plus (RK3588; KDE Plasma 6.6 on Mesa's open Panfrost driver
+on the kernel's Panthor driver, kernel 6.1.191) and **Plaid Pi 6.0** for the Orange Pi 5B and Orange Pi 5 (RK3588S;
+GNOME 50 on Arm's Mali driver, kernel 6.1.189; its image is being rebuilt). Not affiliated with or endorsed by
+Canonical or Armbian. Not a Raspberry Pi product.
 
 ![The 6.0 GNOME image. Plaid Pi on a 32-inch 4K monitor at 120 Hz: tartan-canopied penguins parachuting over a dusk horizon under the Plaid top bar; the dock auto-hides until the pointer reaches the bottom edge.](docs/img/desktop.png)
 
@@ -88,9 +90,9 @@ items marked 8.0 were checked on that board, and each says how.
   that stops at 4K at 60 Hz, so there 120 Hz is offered only up to 2560×1440 (both outputs' limits checked on our board,
   2026-12-03).
 - **A flicker-free desktop and browser.** On the 6.0 image the GPU's proprietary user-space driver instead of Mesa
-  panfork, on the 6.5, 7.0, 7.5 and 8.0 images Mesa's open Panthor driver, and AFBC scanout rejected in the kernel
-  (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is gone. Video in Chrome and
-  Chromium on 7.5 was a separate matter, fixed in 8.0:
+  panfork, on the 6.5, 7.0, 7.5 and 8.0 images Mesa's open Panfrost driver on the kernel's Panthor driver, and AFBC
+  scanout rejected in the kernel (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is
+  gone. Video in Chrome and Chromium on 7.5 was a separate matter, fixed in 8.0:
   [VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75).
 - **Hardware video, including 10-bit and AV1, in Chromium** (shipped on the 6.0 image, a first-click install on the 6.5,
   7.0, 7.5 and 8.0 KDE images). Our
