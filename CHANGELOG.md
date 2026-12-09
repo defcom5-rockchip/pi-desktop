@@ -1,5 +1,94 @@
 # Changelog
 
+## 8.0 — ⟦RELDATE⟧
+
+The Orange Pi 5 Plus edition, **Plaid Pi Plus 8.0**: 7.5 with video driver 5.0.0 and the `vgem` module for its AV1
+write fence, MPP `+pd36`, the first-boot root fix, playlists in Pure Audio, a correct GL line in the terminal banner
+and Ubuntu's updates up to 2026-12-08, Mesa 26.2.4 among them. KDE Plasma 6.6 on Mesa's open Panthor GPU driver,
+Ubuntu 26.04 packages, kernel `6.1.191-vendor-rk35xx` (tag `pi-desktop-8.0`, the same commit as 7.5's, rebuilt with
+`CONFIG_DRM_VGEM=m`; the recipe applies the same 40 patches). One image, `Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst`
+(1,446,108,735 bytes, 1.35 GiB). The Orange Pi 5B and 5 stay on 6.0. Checked: 148 of 148 checks of the image file
+(2026-12-08), and on an Orange Pi 5 Plus (2026-12-09) 171 of 171 first-boot checks, and 172 of 172 again after Pro
+Updates, the first-click apps and a restart.
+
+### Fixed
+- **Chrome and Chromium flickered in the lower picture in demanding 4K60 AV1 scenes (VID-10).** The browser composites
+  each picture from its own buffer without waiting, and the driver copies the decoded picture into that buffer after
+  it has handed the picture back; in heavy scenes the copy could still be running when the browser showed the buffer,
+  so for one screen update the lower part showed an earlier picture. Video driver **rockchip-vaapi 5.0.0 Number Nine
+  "Imagine 128"** puts a write fence on the buffer before the picture goes to the decoder and signals it once the copy
+  has landed, so the GPU, the compositor and the screen wait for it. The fence comes from the kernel's `vgem` module:
+  8.0's kernel builds it (`CONFIG_DRM_VGEM=m`) and the image loads it at every boot (`/etc/modules-load.d/vgem.conf`),
+  before any browser starts. Checked on the 8.0 test image (Chrome 158, YouTube's 4K60 AV1 stream at 120 Hz, a
+  six-minute stretch of hard scenes, a recorder that reads every screen update): 134 flashes of an older picture with
+  the fence switched off, 0, 2 and 0 with it on in three runs, 0.9–1.0 % of frames dropped. By eye on the release
+  image: Chrome 159 played the same video on YouTube at 4K60 in AV1, 64 frames dropped, all at the start. Not checked:
+  Chromium (it takes the same path). Details: the driver's KNOWN-ISSUES, KI-16.
+- **The first boot left root on Armbian's `1234` after two empty answers (SYS-6).** The image is still built with
+  `1234` and keeps it until the setup is finished. A typed root password replaces it, as before; two empty answers now
+  lock root when the setup is finished, so no password logs in as root and `sudo` does the work. A setup that is cut
+  short (a power cut, a user name it refuses) starts again at the next login as root, which still takes `1234` (or the
+  root password you typed). Ctrl-C at the user-name question ends the setup without an account and leaves `1234`, with
+  a warning. A system account's name (`root`, `nobody`, `users` and the like) is refused as a user name, an account
+  password that `passwd` refuses is asked again, and an account made without a password gets a warning. The image's
+  copy of Armbian's first-login script (GPL-2.0) now says in its header that it was changed, and the image notice
+  lists the edits. Checked in a VM replay of the image's first login (empty answers, refused names and passwords,
+  Ctrl-C, a power cut) and on an Orange Pi 5 Plus with the release image: two empty answers, "Root is now locked",
+  `passwd -S root` shows `L`, still locked after Pro Updates and a restart.
+- **Heavy 4K AV1 scenes decode faster** (MPP `+pd36`, our patch 0010). MPP's AV1 parser stepped over each tile's data
+  one byte at a time and the decoder waited for it: about 9 ms before a 400 kB frame, 14.8 ms on average before frames
+  of 400 kB or more. In the heaviest 13 seconds of a YouTube 4K60 stream the decoder went from 84 % to 96 % busy, and
+  decoding flat out from 58.6 to 67.2 pictures a second. Pictures are bit-identical (276 conformance vectors, eight 4K
+  clips, 284 raw files, both builds compared). Chrome still drops a few frames there (0.9–1.0 % over the six-minute
+  stretch, almost all in those 13 seconds).
+- **A heap overflow on AV1 streams with Dolby Vision metadata** (MPP `+pd36`, upstream commit c1ce7e1a by Yanjun Liao,
+  rockchip-linux/mpp issue #971). When a Dolby Vision metadata block followed a smaller HDR10+ one, MPP wrote past a
+  heap buffer; the sample file in the report crashed the decoder. The same build has upstream's 122235c7 (HDR
+  metadata copied into a picture only when the player asked for it) and pull request #1011 (an out-of-bounds read on
+  layered AV1 streams; not yet merged upstream).
+- **The terminal banner's GL line named libmali on the Panthor image.** It printed a fixed "libmali … · OpenGL ES 3.2"
+  line, which on Mesa read "libmali · OpenGL ES 3.2", wrong on both counts. It now asks the GL stack in use: "Panfrost
+  · Mesa 26.2.4 · OpenGL ES 3.1" on this image.
+
+### New
+- **Playlists in Pure Audio.** The queue on the phone page is a playlist: add to it, play next, move and remove
+  tracks, undo, save, load, rename and delete playlists, sort, randomize, remove duplicates or missing files, shuffle
+  by track or by album and repeat one or all, all while the music plays. The shuffled order is worked out in advance,
+  so the next tracks are still copied to memory and play gaplessly. Saved playlists are `.m3u8` files in
+  `~/.local/share/wiim-hires/playlists`, with tracks named by their place in the music folder; `.m3u` and `.m3u8`
+  files already in the music folder can be loaded too. Checked: the app's own tests (79 API and 61 page checks, 18 of
+  18 gapless track changes, a restart) and three review rounds; on the release image, a 12-track playlist made from
+  the phone page and saved.
+
+### Changed
+- Video driver rockchip-vaapi 5.0.0 (was 4.5.0); MPP `1.5.0+git20260805.a8b19653+ds-0ubuntu1~rk1+pd36` (was `+pd35`);
+  the kernel rebuilt with `CONFIG_DRM_VGEM=m` and `vgem` loaded at boot on this (Panthor) image.
+- **Ubuntu's updates up to 2026-12-08**, 88 packages from 24 sources: Mesa 26.2.4 (was 26.0.8; it links LLVM 22, so
+  `libllvm22` and `libz3-4` come in and `libllvm21` goes), libdrm 2.4.134, BlueZ, Xwayland, and security updates to
+  glibc, D-Bus, OpenSSL, Samba, util-linux, Perl, ALSA, shadow (`passwd`), expat, GPGME, ICU, JPEG XL, nghttp2,
+  OpenJPEG, parted, libsndfile, libtiff, zstd, rsyslog and the kernel headers package. Apart from these, the video
+  driver, MPP and the rebuilt kernel, every package has the version 7.5 shipped.
+- The image notice (`/usr/share/doc/pi-desktop/copyright`): the kernel patches carry the licence of the files they
+  change (it said GPL-2.0 for all of them); the boot splash paragraph lists Plymouth's own copyright lines; a new
+  paragraph lists the edits to Armbian's first-login script.
+
+### Known
+- **New: Chrome 160 and Chromium 160 will decode video in software with this driver (VID-12).** From version 160
+  (Chrome's is due 2027-01-05) the browser clears each new picture buffer with a video-processing call that driver
+  5.0.0 does not offer, and falls back to software decoding when the call fails. A driver update that adds the call is
+  planned before Chrome 160 reaches the stable channel.
+- **New: Firefox drops frames in the heaviest 4K60 AV1 scenes (VID-11).** Measured on the release image with Firefox
+  162 and the same six-minute stretch as Chrome (a local copy of the stream), five minutes of it: no frames dropped
+  through the lighter minutes, bursts in the three heaviest stretches, 20.6 % over the five minutes. There the decoder
+  manages 70–77 pictures a second flat out, against 85–87 elsewhere; Chrome keeps up, Firefox does not. VP9 4K60 in
+  Firefox: 1.2 % dropped over three minutes, nearly all in the first two; HEVC Main 10 4K30: 1.1 %. All on the video
+  engine.
+- In Pure Audio, Select all ticks only the tracks of the folder you are in: at the top of a share, which holds only
+  album folders, it ticks nothing. To queue a whole share, open its albums and use + Add folder.
+- As in 7.5: to start the 5 Plus after Shut down, switch its power off and on (its power button turns the board off
+  but does not wake it); Wi-Fi and Ethernet on the same network can leave the wired port without routes (NET-3), seen
+  once, under investigation.
+
 ## 7.5 — 2026-12-03
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 7.5**: 7.0 with video driver 4.5.0, three GPU fixes in the kernel, one
