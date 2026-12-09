@@ -106,6 +106,10 @@ builds installed on first click). If Plaid Pi's configuration is what exposes an
   the music folder (no symbolic link is followed out of it), and limits request sizes and idle connections. Its polkit rule lets the account it is
   set up for start exactly four units without a password: into and out of Pure Audio, restart and shut down. The NFS
   shares it adds are mounted read-only, with nosuid, nodev and noexec.
+  From 8.0 the page also saves, renames and deletes playlists, so anyone who can reach it can change them: they are
+  `.m3u8` files in the account's `~/.local/share/wiim-hires/playlists` and nowhere else (a name with a path separator,
+  a leading dot or a control character is refused; at most 1,000 of them, 80 characters to a name; links are not
+  followed).
 - **Real-time audio limits:** every login session may use real-time priority up to 95 and lock unlimited memory,
   so PipeWire can run its audio thread without dropouts. A local program could use this to hog a CPU core or to
   lock a lot of memory; it does not grant any other privilege.
