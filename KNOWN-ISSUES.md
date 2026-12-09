@@ -530,9 +530,10 @@ Open vSwitch users do the same for `openvswitch`.
 
 ### SYS-6: The first boot accepts an empty password
 
-**Status:** open · **Severity:** high if either question got an empty answer (local privilege escalation: anyone or
-anything already on the board can become root); none if you typed both. No login over the network · **Affects:** 4.0
-to 7.5
+**Status:** root's half fixed in 8.0; open on 4.0 to 7.5, and on 8.0 for your own account · **Severity:** high if
+either question got an empty answer on 4.0 to 7.5, or your account's question on 8.0 (local privilege escalation:
+anyone or anything already on the board can become root); none if you typed both. No login over the network ·
+**Affects:** 4.0 to 7.5; 8.0 for your own account only, with a warning
 
 The image is built with Armbian's default root password, `1234`. The first boot asks for a new root password and then
 for your own account's, and it takes an empty answer to either:
@@ -556,6 +557,21 @@ sudo passwd root       # set a new root password (this removes 1234)
 sudo passwd -l root    # optional, afterwards: lock it; no password works for root then, and sudo does the work
 passwd                 # set your own
 ```
+
+**From 8.0.** The image is still built with `1234`, and the first boot still asks. A typed root password replaces
+it. Two empty answers lock root when the setup is finished: no password logs in as root, and `sudo` does the work.
+Until the setup is finished root keeps `1234`. If it is cut short (a power cut, or a user name the system cannot
+create) it starts again at the next login as root at the text prompt. If you press Ctrl-C at the user-name question
+after two empty answers, it ends without an account and does not come back: it tells you that root still has `1234`,
+and `passwd` sets a new one.
+If root cannot be locked at the end, the setup says so in red and root keeps `1234`. An empty answer for your own
+account's password is still accepted, and the setup now says what that means; with root locked, `sudo` from such an
+account still needs no password. The name of a system account or group (`root`, `daemon`, `nobody`, `users`, `sudo`
+and the like) is refused as a user name and asked again. `sudo passwd -S root` shows `L` when root is locked.
+Checked on an Orange Pi 5 Plus with the 8.0 image (2026-12-09): two empty answers, the setup ended with "Root is now
+locked", `passwd -S root` showed `L`, and it still did after updates and a restart. The other paths (a typed
+password, refused names and passwords, Ctrl-C, a power cut) were replayed in a virtual machine with the image's
+first-login script.
 
 What we got wrong: until 2026-12-07 the README, the home page and the features page said "No default passwords. The
 first boot has you set your own", and the README, the home page, the legal page and the 4.0 release notes said "no
