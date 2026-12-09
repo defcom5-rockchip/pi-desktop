@@ -113,9 +113,9 @@ Chromium and Chrome both played a 10-bit HDR VP9 4K60 file on the video engine w
 
 ### VID-6: 10-bit 4K60 in mpv leaves little GPU headroom
 
-**Status:** measured on the Orange Pi 5B images 2026-10-09 (5.0, mpv `0.41.0-2ubuntu4+pd1`) and 2026-10-24
-(6.0), and on the 5 Plus image 2026-12-09 (8.0, below) · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv. On 4.0, mpv plays 10-bit
-through copy-back, which runs 10-bit 4K60 at about half speed.
+**Status:** measured on the Orange Pi 5B images 2026-10-09 (5.0, mpv `0.41.0-2ubuntu4+pd1`) and 2026-10-24 (6.0), and
+on the 5 Plus image 2026-12-09 (8.0, below) · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in
+mpv. On 4.0, mpv plays 10-bit through copy-back, which runs 10-bit 4K60 at about half speed.
 
 5.0's mpv draws 8-bit and 10-bit video zero-copy (VID-7). Measured on the development board, full screen on a 4K@120 output,
 with the image's settings, 20 s after a 5 s settle (frames dropped out of about 1,200; GPU load median):
@@ -282,10 +282,10 @@ not the cause here. An 8-bit AV1 4K60 video (3840x1600) played smoothly with `gp
 
 A 10-bit AV1 file on disk has no way round this yet: `--vo=dmabuf-wayland` drops fewer frames than the default
 renderer, but still about one in six. For a 10-bit 4K60 YouTube video, ask mpv for the VP9 version and let the desktop
-draw it. mpv opens YouTube links through yt-dlp, which is not on the image; install it first (`sudo apt install
-yt-dlp`). Put the video's link inside the single quotes, in place of `URL`. On the video above this picks the 4K60
-HDR10 VP9 stream (format 337); a video with no VP9 stream up to 2160 lines gets its best stream up to 2160 lines
-instead, usually AV1.
+draw it. mpv opens YouTube links through yt-dlp, which is not on the image; install it first (`sudo apt update && sudo
+apt install yt-dlp`). Put the video's link inside the single quotes, in place of `URL`. On the video above this picks
+the 4K60 HDR10 VP9 stream (format 337); a video with no VP9 stream up to 2160 lines gets its best stream up to 2160
+lines instead, usually AV1.
 
 ```bash
 mpv --vo=dmabuf-wayland --ytdl-format="bv*[vcodec~='^vp0?9'][height<=2160][protocol=https]+ba/bv*[height<=2160]+ba/b" 'URL'

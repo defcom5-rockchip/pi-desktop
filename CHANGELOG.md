@@ -93,7 +93,7 @@ image is being rebuilt. Checked: 148 of 148 checks of the image file (2026-12-08
   video engine.
 - **Measured again: 10-bit 4K60 in mpv (VID-9, VID-6).** A downloaded 4K60 HDR10 YouTube video, 20 s per run (about
   1,200 frames): its AV1 version dropped 912 frames with mpv's default renderer `gpu-next` and 215 with
-  `--vo=dmabuf-wayland`; its VP9 version 529-534 and 3-5. VID-9 has a command that plays a YouTube video's VP9 version
+  `--vo=dmabuf-wayland`; its VP9 version 529–534 and 3–5. VID-9 has a command that plays a YouTube video's VP9 version
   with `--vo=dmabuf-wayland` (mpv opens YouTube links through yt-dlp, which is not on the image).
 - In Pure Audio, Select all ticks only the tracks listed in the folder you are in (an album's Disc or Side folders are
   listed with it): at the top of a share, which holds only album folders, it ticks nothing. To queue a whole share,
