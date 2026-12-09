@@ -541,7 +541,8 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
   add nothing either: open an album, Select all or Add folder there, go back and open the next. Playlists are saved
   with the tracks' places in the music folder, so a playlist made in Pure Audio finds its tracks in the desktop's
   player only if its music folder holds the music at the same paths. Tapping a track, ▶ Play folder and ▶ Play now
-  replace the queue (Undo brings it back for ten seconds); save it first if you want to keep it.
+  replace the queue (if it was saved or changed, Undo brings it back for ten seconds); save it first if you want to
+  keep it.
 - **The guide in the 8.0 image was written for 7.0.** "Pure Audio Guide.pdf" in the Documents folder has no playlists
   section and calls ▶ Play now "Play selected"; the page's ☰ and ⋮ menus hold the playlist actions.
 - **192 kHz over an optical cable.** Not every optical cable carries 192 kHz cleanly: a WiiM Ultra's optical input was
