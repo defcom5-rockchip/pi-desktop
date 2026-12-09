@@ -89,11 +89,15 @@ builds installed on first click). If Plaid Pi's configuration is what exposes an
   with its password. Choose a strong password at the setup wizard, or set `PasswordAuthentication no` in
   `/etc/ssh/sshd_config.d/` if you don't need it.
 - **Root's password.** The image is built with Armbian's default, 1234. On 4.0 to 7.5 it stays until the setup
-  wizard's first question is answered with a new one; an empty answer keeps it. From 8.0 a typed answer replaces it,
-  and two empty answers lock root when the setup is finished (the setup says so, or warns if it could not); a setup
-  that is cut short leaves 1234 until it is finished, and one ended with Ctrl-C at the user name leaves it until you
-  run `passwd`. While root has it, 1234 works at the console and with `su` (in an SSH session too); root cannot log in
-  over SSH with it. `sudo passwd root` sets a new one
+  wizard's first question is answered with a new one; an empty answer keeps it. From 8.0 a typed answer replaces it
+  (one that `passwd` refuses goes the two-empty-answers way, with a warning), and two empty answers lock root when the
+  setup is finished (the setup says so, or warns if it could not); a setup that is cut short leaves 1234 until it is
+  finished, and one ended with Ctrl-C at the user name leaves it until you run `passwd`. While root has it, 1234 works
+  at the console and with `su` (in an SSH session too); root cannot log in over SSH with it. `sudo passwd root` sets a
+  new one ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)).
+- **Your own account's password.** The setup accepts an empty one (from 8.0 with a warning). Such an account logs in
+  at the board without a password and its `sudo` asks for none, so anything on the board can become root; there is no
+  login over the network with it. Type a password, or run `passwd` afterwards
   ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)).
 - **No firewall is switched on.** The Orange Pi 5 Plus images (6.5 on) include `ufw`, switched off, and Plasma's
   settings page for it; the 5B image has no `ufw`. rpcbind (port 111) is off by default; it starts on demand when you mount
