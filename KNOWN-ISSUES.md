@@ -307,17 +307,19 @@ start). Chromium takes the same path in the driver but was not measured. Details
 
 **Status:** open · measured 2026-12-09 on the 8.0 release image (Firefox 162, Mesa 26.2.4, rockchip-vaapi 5.0.0, MPP
 `+pd36`) · **Severity:** performance · **Affects:** Firefox playing 4K60 AV1; earlier releases were not measured on
-the same video. Chrome and Chromium are not affected.
+the same video. Chrome is not affected (Chromium was not measured).
 
 The test: five minutes of the six-minute stretch of hard scenes that VID-10 was measured on (a local copy of YouTube's
-4K60 AV1 stream), in a fresh Firefox profile, full screen on the 4K@120 output. Firefox dropped no frames through the
-lighter minutes (none from 80 to 160 s) and dropped them in bursts in the three heaviest stretches: 20.6 % over the
-five minutes, and in the heaviest 50 seconds playback fell behind. The video engine did the decoding (one decoder
-interrupt per frame). Decoding the same stretches flat out, the decoder manages 85–87 pictures a second in the lighter
-parts and 70–77 in the heavy ones; Chrome keeps up there (0.9–1.0 % dropped over the whole stretch), Firefox does not.
-Firefox 161 on 7.0, on YouTube, dropped about 2 % all the way through; on this test the lighter minutes dropped
-nothing. VP9 4K60 in Firefox dropped 1.2 % over three minutes, nearly all in the first two; HEVC Main 10 4K30 dropped
-1.1 %. Meanwhile, for the heaviest 4K60 AV1 videos, Chrome or Chromium plays them better.
+4K60 AV1 stream), in a fresh Firefox profile, full screen on the 4K@120 output. Firefox dropped 103 frames in the
+first 50 seconds (51 in the first 10), 4 from 80 to 100 s and none from 100 to 160 s or from 210 to 240 s, and dropped
+them in bursts in the three heaviest stretches: 20.6 % over the five minutes, and in the heaviest 50 seconds playback
+fell behind. The video engine did the decoding (one decoder interrupt per frame). Decoding the same stretches flat
+out, the decoder manages 85–87 pictures a second in the lighter parts and 70–77 in the heavy ones; Chrome drops far
+fewer there (0.9–1.0 % over the whole stretch, most of them in its heaviest 13 seconds), Firefox falls behind. Firefox
+161 on 7.0, on YouTube, dropped about 2 % all the way through; on this test the lighter minutes after the first 100
+seconds dropped nothing. VP9 4K60 in Firefox dropped 1.2 % over three minutes, nearly all in the first two minutes;
+HEVC Main 10 4K30 dropped 1.1 %. Meanwhile Chrome plays the heaviest 4K60 AV1 videos better (until Chrome 160:
+VID-12).
 
 ---
 
@@ -330,8 +332,8 @@ image until its driver is updated (Chrome updates itself from Google's repositor
 From version 160 Chrome and Chromium clear each new picture buffer with a VA-API video-processing call (Chromium
 commit d9e60b9bd889, "Clear newly allocated decode VASurfaces via VPP"). Our driver offers no video-processing entry
 point, so the call fails and the browser decodes in software, on the CPU. Firefox and mpv are not affected. A driver
-build that adds the entry point played Chrome Beta 160's video in hardware on an Orange Pi 5 Plus (2026-12-07); a
-driver release with it is planned before Chrome 160 reaches the stable channel, as a package to install by hand.
+build that adds the entry point played Chrome Beta 160's video in hardware on an Orange Pi 5 Plus (2026-12-07); when
+it is released it will be a package to install by hand.
 
 ---
 
