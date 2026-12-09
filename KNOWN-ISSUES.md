@@ -258,9 +258,10 @@ investigated for the next video release; meanwhile a 4K30 or 1080p version of th
 
 ### VID-10: Chrome and Chromium flicker in the lower picture in demanding 4K60 AV1 scenes (7.5)
 
-**Status:** open · found and measured 2026-12-02 on the 7.5 release image (Chrome 158, rockchip-vaapi 4.5.0) · fix
-planned for version 8 · **Severity:** visible flicker · **Affects:** Chrome and Chromium (Chromium seen by eye only)
-playing 4K60 AV1 (YouTube) in its most demanding scenes. In every case we saw, YouTube had started the video in VP9 or
+**Status:** fixed in 8.0 (rockchip-vaapi 5.0.0, with the kernel's `vgem` module loaded at boot); open on 7.5 · found
+and measured 2026-12-02 on the 7.5 release image (Chrome 158, rockchip-vaapi 4.5.0) · **Severity:** visible flicker ·
+**Affects:** 7.5: Chrome and Chromium (Chromium seen by eye only) playing 4K60 AV1 (YouTube) in its most demanding
+scenes. In every case we saw, YouTube had started the video in VP9 or
 H.264 and then switched to AV1; at such a switch the browser hands the driver its own picture buffers. Whether it also
 happens without a switch was not checked. With 7.0's driver the picture froze at that switch instead (fixed in 7.5).
 Firefox is not affected.
@@ -280,8 +281,23 @@ A driver setting that makes the browser wait for every picture (`RKVA_PACE_START
 removed the flicker by eye in our test, but costs frames in exactly those scenes: on the test video 12–25 % of the
 frames dropped where the default dropped 0–1 %; in its hardest scene, which drops 21 % even by default, 39 %; and in one
 of our two runs YouTube stalled to buffer. That is why it is not the default. Firefox plays these videos without the
-flicker; a lower YouTube quality is lighter for the decoder but was not measured. The fix, in which the browser waits
-for the copy without holding up the decoder, is planned for version 8.
+flicker; a lower YouTube quality is lighter for the decoder but was not measured.
+
+**Fixed in 8.0.** Video driver rockchip-vaapi 5.0.0 Number Nine "Imagine 128" puts a write fence on the browser's
+buffer before the picture goes to the decoder and signals it once the copy has landed, so the GPU, the compositor and
+the display controller wait for the finished picture while the decoder goes on. The fence comes from the kernel's
+`vgem` module: the 8.0 kernel builds it and the image loads it at every boot (`/etc/modules-load.d/vgem.conf`); 7.5's
+kernel has none. AV1 only; the other codecs keep 4.5.0's path. Measured on an Orange Pi 5 Plus with an 8.0 build that
+has the release image's video stack (Chrome 158, Mesa 26.2.4, MPP `+pd36`, a six-minute stretch of the test video's
+hardest scenes at 3840×2160 and 120 Hz, a recorder reading every composited screen update): 134 flashes of an older
+picture with the fence switched off, 0, 2 and 0 with it on in three runs, 0.9–1.0 % of the frames dropped. On the 8.0
+release image Chrome 159 played YouTube's 4K60 AV1 (2026-12-09; its dropped-frame count stopped at 64, from the
+start). Chromium takes the same path in the driver but was not measured. Details: the driver's
+[KI-16](https://github.com/defcom5-rockchip/rockchip-vaapi/blob/v5.0.0/KNOWN-ISSUES.md#ki-16-av1-in-chromechromium--a-band-of-an-old-frame-in-demanding-scenes-composited-before-the-picture-had-landed--fixed-in-v500).
+**On a 7.5 board:** the driver's
+[v5.0.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.0.0) has the 5.0.0 package and a
+`vgem` module for 7.5's kernel;
+[issue #2](https://github.com/defcom5-rockchip/rockchip-vaapi/issues/2#issuecomment-7494384568) has the steps.
 
 ---
 
@@ -815,6 +831,16 @@ Supported means: nothing here is tested on a 5; reports from owners in [issues](
 We do not own a 5; if something is wrong there, report it and it will be looked at.
 
 ---
+
+## Fixed in 8.0
+
+- **Chrome and Chromium flickered in the lower picture in demanding 4K60 AV1 scenes**
+  ([VID-10](#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75); video driver
+  5.0.0 and the kernel's `vgem` module). **On a 7.5 board:** download `rockchip-vaapi_5.0.0-1_arm64.deb` and
+  `vgem-plaid-pi-plus-7.5.zip` from the driver's
+  [v5.0.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.0.0) and follow
+  [issue #2](https://github.com/defcom5-rockchip/rockchip-vaapi/issues/2#issuecomment-7494384568); without the module
+  the 5.0.0 driver works as 4.5.0 did.
 
 ## Fixed in 7.5
 

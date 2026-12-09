@@ -79,12 +79,15 @@ were checked on that board, and each says how.
   120 Hz is not offered, move the cable to the other HDMI output. The second output (HDMI-A-2) runs on a display channel
   that stops at 4K at 60 Hz, so there 120 Hz is offered only up to 2560×1440 (both outputs' limits checked on our board,
   2026-12-03).
-- **A flicker-free desktop and browser.** On the 6.0 image the GPU's proprietary user-space driver instead of Mesa panfork, on
-  the 6.5, 7.0 and 7.5 images Mesa's open Panthor driver, and AFBC scanout rejected in the kernel (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is gone. Video in Chrome and Chromium is a separate matter:
+- **A flicker-free desktop and browser.** On the 6.0 image the GPU's proprietary user-space driver instead of Mesa
+  panfork, on the 6.5, 7.0, 7.5 and 8.0 images Mesa's open Panthor driver, and AFBC scanout rejected in the kernel
+  (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is gone. Video in Chrome and
+  Chromium on 7.5 was a separate matter, fixed in 8.0:
   [VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75).
 - **Hardware video, including 10-bit and AV1, in Chromium** (shipped on the 6.0 image, a first-click install on the 6.5,
   7.0 and 7.5 KDE images). Our
-  [rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi) driver (4.5.0 on 7.5, 4.0.0 on 6.0), on our build of Rockchip's
+  [rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi) driver (5.0.0 on 8.0, 4.0.0 on 6.0), on our
+  build of Rockchip's
   MPP library. Measured on 4.0 (2026-10-03): Chromium decodes a 4K HEVC **Main 10** file on the video engine — 595
   frames, none dropped, about a fifth of the CPU (21 % across its processes) — so Jellyfin direct-plays 10-bit
   without transcoding, out of the box; Chromium is 155 in 5.0. H.264, 8-bit HEVC and VP9 likewise, and VP9 now
@@ -94,19 +97,23 @@ were checked on that board, and each says how.
   YouTube 4K60 AV1 on the video engine with 1.2–1.5 % of frames dropped after start-up, where driver 3.0.0 dropped
   91–95 %; Chromium and Chrome start AV1 playback clean in 10 of 10 measured first plays (VID-5). mpv (0.41 in 6.0, 0.42 from 6.5) goes
   through VA-API, with profiles that keep DVDs and Blu-rays from stuttering at 120 Hz.
-- **The Number Nine Pepper video driver.** Our VA-API driver, rockchip-vaapi "Pepper Pro" (4.5.0 on 7.5, 4.0.0 on 6.0), hands video to the
-  RK3588's video engine, so Chromium, Chrome, Firefox and mpv decode H.264, HEVC, VP9 and AV1, 8- and 10-bit, in
-  hardware (KNOWN-ISSUES lists the exceptions). 4.0.0 rebuilds the H.264 and HEVC headers per picture, so most of the
-  streams earlier releases decoded wrong now decode bit-exact (VID-8: H.264 conformance 74 → 111 of 135, HEVC 17 → 141 of 147). For AV1 it rebuilds the headers MPP needs from the VA-API parameters,
-  and with our MPP build each picture is decoded once. 4.5.0 (7.5) puts each picture into the buffers a browser hands
-  it, so the picture no longer freezes in Chrome and Chromium when YouTube switches a video from VP9 to AV1 (checked on
-  the 5 Plus with Chromium 156 and Chrome 158, and in Chrome by eye on the 7.5 release image). In the most demanding
-  4K60 AV1 scenes Chrome and Chromium can flicker instead, in the lower part of the picture; Firefox does not
-  ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75),
-  fix planned for version 8). A fork of Eduardo García-Mádico Portabella's driver:
+- **The Number Nine video driver.** Our VA-API driver, rockchip-vaapi (5.0.0 "Imagine 128" on 8.0, 4.0.0 "Pepper Pro"
+  on 6.0), hands video to the RK3588's video engine, so Chromium, Chrome, Firefox and mpv decode H.264, HEVC, VP9 and
+  AV1, 8- and 10-bit, in hardware (KNOWN-ISSUES lists the exceptions). 4.0.0 rebuilds the H.264 and HEVC headers per
+  picture, so most of the streams earlier releases decoded wrong now decode bit-exact (VID-8: H.264 conformance 74 →
+  111 of 135, HEVC 17 → 141 of 147). For AV1 it rebuilds the headers MPP needs from the VA-API parameters, and with
+  our MPP build each picture is decoded once. 4.5.0 (7.5) puts each picture into the buffers a browser hands it, so
+  the picture no longer freezes in Chrome and Chromium when YouTube switches a video from VP9 to AV1 (checked on the
+  5 Plus with Chromium 156 and Chrome 158, and in Chrome by eye on the 7.5 release image). On 7.5, in the most
+  demanding 4K60 AV1 scenes, Chrome and Chromium could flicker instead, in the lower part of the picture
+  ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75)).
+  5.0.0 (8.0) holds each AV1 picture back from the screen until the driver has finished copying it into the browser's
+  buffer, with a fence from the kernel's `vgem` module, which 8.0 loads at boot: on our test video 0, 2 and 0 flashes
+  of an older picture in three runs where 134 without the fence, with 0.9–1.0 % of the frames dropped (Chrome 158). A
+  fork of Eduardo García-Mádico Portabella's driver:
   [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi). *Number Nine* is a tribute to
-  the 1980s graphics-card maker, whose Pepper co-processor boards name the releases; not affiliated with or endorsed
-  by Number Nine or the successors to its assets.
+  the 1980s graphics-card maker, whose Pepper co-processor boards and Imagine 128 card name the releases; not
+  affiliated with or endorsed by Number Nine or the successors to its assets.
 - **GPU fixes (7.5, kernel 0041–0043).** The GPU now slows down for heat at 85 °C with the CPUs; with the Panthor
   driver it kept its full clock up to the 115 °C shutdown. A speed change that arrives while the GPU is going to sleep or
   waking up now waits until the GPU is awake; before, it could freeze the board (our fix; a stress test that froze the
@@ -189,8 +196,8 @@ reported that the earlier 2.0.x image boots on it, and nobody has reported 4.0 o
 One maintainer, a vendor 6.1 kernel, best effort. It ships a [KNOWN-ISSUES](KNOWN-ISSUES.md) file on purpose —
 we'd rather tell you what's rough than let you find out. Suspend is disabled. 10-bit video is hardware-decoded in
 Chromium, Chrome and mpv, and in Firefox (on the GNOME image through our launcher library; VID-5, VID-7); AV1 in Chromium
-can show a rare stale frame mid-stream, and on 7.5, in the most demanding 4K60 AV1 scenes, Chrome and Chromium can flicker
-in the lower part of the picture ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75); Firefox is not affected).
+can show a rare stale frame mid-stream; on 7.5, in the most demanding 4K60 AV1 scenes, Chrome and Chromium can flicker
+in the lower part of the picture ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75), fixed in 8.0; Firefox is not affected).
 HDR on the maintainer's monitor stays pale, and that is the monitor. The Orange Pi 5B and 5 have two display outputs,
 HDMI 2.1 and DisplayPort over USB-C, nothing else (the 5 Plus adds a second HDMI output, which stops at 4K at 60 Hz, and an HDMI input, untested here:
 HW-2); a passive HDMI-to-DisplayPort adapter cannot work on any computer
