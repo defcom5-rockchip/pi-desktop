@@ -59,11 +59,12 @@ image is being rebuilt. Checked: 148 of 148 checks of the image file (2026-12-08
   by track or by album and repeat one or all, without stopping the track that is playing (loading a playlist stops it;
   removing the track that is playing starts the next). The shuffled order is worked out in advance, so the next tracks
   are still copied to memory and play gaplessly; Repeat one restarts a track after about a second of silence. The
-  guide in the image's Documents folder was written for 7.0 and has no playlists section (AUD-3). Saved playlists are
-  `.m3u8` files in `~/.local/share/wiim-hires/playlists`, with tracks named by their place in the music folder; `.m3u`
-  and `.m3u8` files already in the music folder can be loaded too. Checked: the app's own tests (79 API and 61 page
-  checks, 18 of 18 gapless track changes, a restart) and three review rounds; on the release image, a 12-track
-  playlist made from the phone page and saved.
+  guide in the image's Documents folder was written for 7.0 and has no playlists section (AUD-3); the 8.0 guide, with
+  playlists, is attached to the release as `Pure-Audio-Guide-8.0.pdf`. Saved playlists are `.m3u8` files in
+  `~/.local/share/wiim-hires/playlists`, with tracks named by their place in the music folder; `.m3u` and `.m3u8`
+  files already in the music folder can be loaded too. Checked: the app's own tests (79 API and 61 page checks, 18 of
+  18 gapless track changes, a restart) and three review rounds; on the release image, a 12-track playlist made from
+  the phone page and saved.
 
 ### Changed
 - Video driver rockchip-vaapi 5.0.0 (was 4.5.0); MPP `1.5.0+git20260805.a8b19653+ds-0ubuntu1~rk1+pd36` (was `+pd35`);

@@ -53,7 +53,9 @@ items marked 8.0 were checked on that board, and each says how.
   and the page says so. The page has no password: anyone on your network can use it while Pure Audio is on, saved
   playlists included ([SECURITY.md](SECURITY.md)). After its Shut down, switch the board's power off and on to start
   it again. "Pure Audio Guide.pdf" in the first account's Documents folder has every step but playlists (it was
-  written for 7.0); [KNOWN-ISSUES AUD-3](KNOWN-ISSUES.md#aud-3-pure-audio--what-to-know-70) has what to know.
+  written for 7.0); the 8.0 guide, with playlists, is [attached to the 8.0
+  release](https://github.com/defcom5-rockchip/pi-desktop/releases/download/v8.0.0/Pure-Audio-Guide-8.0.pdf), and
+  [KNOWN-ISSUES AUD-3](KNOWN-ISSUES.md#aud-3-pure-audio--what-to-know-70) has what to know.
 - **The USB driver's recovery after a missed packet brought up to mainline (new in 7.0).** After a Missed Service Error
   followed by a ring underrun, the 6.1 xHCI driver skipped every queued isochronous transfer, so USB audio could lose packets
   with no ALSA xrun to show for it. Kernel patches 0030–0037 backport seven mainline fixes (6.11 to 6.15) and add one
