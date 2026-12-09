@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plaid Pi — download and install</title>
-<meta name="description" content="Download Plaid Pi Plus 7.5 for the Orange Pi 5 Plus, verify the checksum, write it to a microSD card or eMMC, and what the first boot does. The image for the Orange Pi 5B and 5 is being rebuilt.">
+<meta name="description" content="Download Plaid Pi Plus 8.0 for the Orange Pi 5 Plus, verify the checksum, write it to a microSD card or eMMC, and what the first boot does. The image for the Orange Pi 5B and 5 is being rebuilt.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="img/pi-desktop.svg" type="image/svg+xml">
 </head>
@@ -27,25 +27,25 @@
 <main>
   <div class="wrap">
     <h1>Download and install</h1>
-    <p class="lede">Plaid Pi is the new name of Pi-Desktop. <strong>Plaid Pi Plus 7.5</strong> for the <strong>Orange Pi 5 Plus</strong>: <code>Plaid-Pi-Plus-7.5-orangepi5-plus.img.zst</code>, KDE Plasma, with one checksum file next to it.</p>
+    <p class="lede">Plaid Pi is the new name of Pi-Desktop. <strong>Plaid Pi Plus 8.0</strong> for the <strong>Orange Pi 5 Plus</strong>: <code>Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst</code>, KDE Plasma, with one checksum file next to it.</p>
 
-    <p><a class="btn" href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v7.5.0">Plaid Pi Plus 7.5 (Orange Pi 5 Plus) on GitHub</a></p>
+    <p><a class="btn" href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v8.0.0">Plaid Pi Plus 8.0 (Orange Pi 5 Plus) on GitHub</a></p>
 
     <p class="note"><strong>Orange Pi 5B and 5:</strong> their image, Plaid Pi 6.0 (GNOME), was withdrawn and is being rebuilt. The rebuilt image will be linked here; the steps below should apply to it too.</p>
 
     <h2>What you need</h2>
     <ul>
-      <li>An Orange Pi 5 Plus (the 7.5 image), an Orange Pi 5B or the original Orange Pi 5 (both use the 6.0 image, being rebuilt). The 5 Plus and the 5B are the boards the images are built for and tested on; the 5 is supported through <a href="https://github.com/defcom5-rockchip/pi-desktop/issues">issues</a> and the recipe (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us">HW-1</a>); what was not tested on the 5 Plus is in <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested">HW-2</a>.</li>
-      <li>A microSD card of 16 GB or more (the 7.5 image is about 6.50 GiB uncompressed, the 6.0 image 6.50 GiB; both grow to fill the card on first boot), or the 5B's eMMC.</li>
+      <li>An Orange Pi 5 Plus (the 8.0 image), an Orange Pi 5B or the original Orange Pi 5 (both use the 6.0 image, being rebuilt). The 5 Plus and the 5B are the boards the images are built for and tested on; the 5 is supported through <a href="https://github.com/defcom5-rockchip/pi-desktop/issues">issues</a> and the recipe (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us">HW-1</a>); what was not tested on the 5 Plus is in <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested">HW-2</a>.</li>
+      <li>A microSD card of 16 GB or more (the 8.0 image is about 6.57 GiB uncompressed, the 6.0 image 6.50 GiB; both grow to fill the card on first boot), or the 5B's eMMC.</li>
       <li>An HDMI monitor, keyboard and mouse for the first boot. 120 Hz needs an HDMI 2.1 monitor and cable; 4K at 60 Hz works on any 4K HDMI monitor. On the 5 Plus, 4K at 120 Hz works only on the first HDMI output (<code>kscreen-doctor -o</code> names it HDMI-A-1): if 4K at 120 Hz is not offered, move the cable to the other HDMI output.</li>
       <li>A power supply rated for the board. A marginal phone charger browns out under load and looks exactly like a software crash.</li>
     </ul>
 
     <h2>1. Verify the checksum</h2>
     <p>Each release ships the image and a <code>.sha256</code> file next to it. On Linux or macOS, in the folder you downloaded to:</p>
-<pre><code>sha256sum -c Plaid-Pi-Plus-7.5-orangepi5-plus.img.zst.sha256
-# expected output: Plaid-Pi-Plus-7.5-orangepi5-plus.img.zst: OK</code></pre>
-    <p>On Windows: <code>certutil -hashfile Plaid-Pi-Plus-7.5-orangepi5-plus.img.zst SHA256</code> and compare with the contents of the <code>.sha256</code> file. The 7.5 image's checksum is <code>23f24fb3773ee7d26fad31ce1a01ebe5a36bafd808f0d79bb3a688bed143e581</code>.</p>
+<pre><code>sha256sum -c Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst.sha256
+# expected output: Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst: OK</code></pre>
+    <p>On Windows: <code>certutil -hashfile Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst SHA256</code> and compare with the contents of the <code>.sha256</code> file. The 8.0 image's checksum is <code>6a624dab546ae53a5a04ab4131bbb9e46cf4c7da9a1ae20b4899e9c686e36819</code>.</p>
 
     <h2>2. Write the image</h2>
     <p>Writing the image erases the card or eMMC completely. Pick one method.</p>
@@ -63,19 +63,19 @@
     </ol>
     <h3>dd (Linux, macOS)</h3>
     <p>Find the device first (<code>lsblk</code> on Linux, <code>diskutil list</code> on macOS) and make sure it is the card, not your system disk. Replace <code>/dev/sdX</code>:</p>
-<pre><code>zstd -dc Plaid-Pi-Plus-7.5-orangepi5-plus.img.zst | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
+<pre><code>zstd -dc Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
 sync</code></pre>
 
     <h2>3. First boot</h2>
     <ol>
       <li>Insert the card, connect the monitor, keyboard and mouse, power on. The first boot takes longer: it grows the filesystem to the whole card.</li>
-      <li>Armbian's setup runs in a text console: it first asks for a <strong>root password</strong>, then a user name, a password, your real name and a shell. Type a password at both. An empty answer is accepted: for your account it means no password (8.0 warns you); for root it leaves Armbian's default, 1234, on 4.0 to 7.5, and from 8.0 it locks root when the setup is finished (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password">SYS-6</a>). Plaid Pi then asks for a <strong>computer name</strong> (it suggests <code>&lt;user&gt;-plaidpi</code>). On 6.0 the time zone and locale are suggested from your public IP address (see the <a href="privacy.html">privacy page</a>) and can be changed. On 7.5 Plaid Pi asks for the time zone in a short menu and keeps English (US); it looks nothing up. If the setup stops before the desktop appears (a power cut, say), log in at the text prompt as <code>root</code> (password 1234, or the root password you typed) and it starts again.</li>
-      <li>After the setup you get the login screen, at this and every later boot (on 4.0 the setup session logged you in once without asking). On the 7.0 and 7.5 images the account you created has two guides in its Documents folder: <em>Pure Audio Guide.pdf</em> and <em>Playing DVDs and Blu-rays.pdf</em>.</li>
-      <li>On an HDMI 2.1 monitor, 120 Hz is in <strong>Settings ▸ Displays ▸ Refresh Rate</strong> (7.5, KDE: <strong>System Settings ▸ Display &amp; Monitor</strong>). <em>Plaid Pi How-To.txt</em> on the desktop explains screen scaling at 120 Hz, how to get Google Chrome, and the apps that install on first click.</li>
-      <li>Firefox, LibreOffice, GIMP, Inkscape, Thunderbird, VSCodium and Google Chrome are in the app grid (6.0) or the Application Launcher (7.5, where Chromium is one more) as placeholders; the first click downloads the real app from its own repository (you will be asked for your password).</li>
+      <li>Armbian's setup runs in a text console: it first asks for a <strong>root password</strong>, then a user name, a password, your real name and a shell. Type a password at both. An empty answer is accepted: for your account it means no password (8.0 warns you); for root it leaves Armbian's default, 1234, on 4.0 to 7.5, and from 8.0 it locks root when the setup is finished (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password">SYS-6</a>). Plaid Pi then asks for a <strong>computer name</strong> (it suggests <code>&lt;user&gt;-plaidpi</code>). On 6.0 the time zone and locale are suggested from your public IP address (see the <a href="privacy.html">privacy page</a>) and can be changed. From 7.0 Plaid Pi asks for the time zone in a short menu and keeps English (US); it looks nothing up. If the setup stops before the desktop appears (a power cut, say), log in at the text prompt as <code>root</code> (password 1234, or the root password you typed) and it starts again.</li>
+      <li>After the setup you get the login screen, at this and every later boot (on 4.0 the setup session logged you in once without asking). On the 7.0, 7.5 and 8.0 images the account you created has two guides in its Documents folder: <em>Pure Audio Guide.pdf</em> and <em>Playing DVDs and Blu-rays.pdf</em>.</li>
+      <li>On an HDMI 2.1 monitor, 120 Hz is in <strong>Settings ▸ Displays ▸ Refresh Rate</strong> (8.0, KDE: <strong>System Settings ▸ Display &amp; Monitor</strong>). <em>Plaid Pi How-To.txt</em> on the desktop explains screen scaling at 120 Hz, how to get Google Chrome, and the apps that install on first click.</li>
+      <li>Firefox, LibreOffice, GIMP, Inkscape, Thunderbird, VSCodium and Google Chrome are in the app grid (6.0) or the Application Launcher (8.0, where Chromium is one more) as placeholders; the first click downloads the real app from its own repository (you will be asked for your password).</li>
     </ol>
     <div class="note">
-      <strong>Wi-Fi during setup:</strong> on 6.0 the wizard can join a Wi-Fi network for the time-zone lookup (7.5 does no lookup). WPA3 and WPA2/WPA3 networks work on both images (the 5B's AP6275P needed kernel patch 0006, which Armbian merged on 2026-10-21; the 5 Plus test board uses an Intel AX210).
+      <strong>Wi-Fi during setup:</strong> on 6.0 the wizard can join a Wi-Fi network for the time-zone lookup (8.0 does no lookup). WPA3 and WPA2/WPA3 networks work on both images (the 5B's AP6275P needed kernel patch 0006, which Armbian merged on 2026-10-21; the 5 Plus test board uses an Intel AX210).
     </div>
 
     <h2>4. Installing to eMMC</h2>

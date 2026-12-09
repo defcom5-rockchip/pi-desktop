@@ -1,16 +1,18 @@
 # Plaid Pi (formerly Pi-Desktop)
 ### The Orange Pi 5, 5B and 5 Plus, as a desktop computer.
 
-**Plaid Pi Plus 7.5** (Orange Pi 5 Plus) · **Plaid Pi 6.0** (Orange Pi 5B and 5; image being rebuilt) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
+**Plaid Pi Plus 8.0** (Orange Pi 5 Plus) · **Plaid Pi 6.0** (Orange Pi 5B and 5; image being rebuilt) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
 [Privacy](PRIVACY.md) · [Legal](LEGAL.md) · [Security](SECURITY.md) · [Website](https://defcom5-rockchip.github.io/pi-desktop/)
 
 > The 2.0.x line on `ubuntu-rockchip` was retired at v2.0.2 (2026-09-23); 4.0 was its successor on a new base;
 > 5.0 (2026-10-19) continued it under the new name, then 5.5 and 6.0 (the Orange Pi 5B image); 6.5 (2026-11-17) added the
-> Orange Pi 5 Plus with its own KDE Plasma image, 7.0 (2026-11-29) added Pure Audio to it, and 7.5 (2026-12-03) fixes the
-> picture that froze in Chrome and Chromium when YouTube switched a video's codec, and three GPU problems — see the [CHANGELOG](CHANGELOG.md).
+> Orange Pi 5 Plus with its own KDE Plasma image, 7.0 (2026-11-29) added Pure Audio to it, 7.5 (2026-12-03) fixed the
+> picture that froze in Chrome and Chromium when YouTube switched a video's codec, and three GPU problems, and 8.0
+> (⟦RELDATE⟧) ends the flicker of demanding 4K60 AV1 scenes in Chrome and Chromium, locks root after two empty answers
+> at the first boot and gives Pure Audio playlists — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor kernel
-merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 7.5, backported upstream fixes): **Plaid Pi Plus 7.5** for the Orange Pi 5 Plus (RK3588; KDE
+merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 8.0, backported upstream fixes): **Plaid Pi Plus 8.0** for the Orange Pi 5 Plus (RK3588; KDE
 Plasma 6.6 on Mesa's open Panthor GPU driver, kernel 6.1.191) and **Plaid Pi 6.0** for the Orange Pi 5B and Orange Pi 5
 (RK3588S; GNOME 50 on Arm's Mali driver, kernel 6.1.189; its image is being rebuilt). Not affiliated with or endorsed by Canonical or Armbian. Not a Raspberry Pi product.
 
@@ -26,7 +28,9 @@ and all seven first-click apps); items marked 6.5 were measured there. The 7.0 i
 (2026-11-29: 164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop)); items marked 7.0 were measured on that board, and each says on which build. The 7.5
 image was checked on an Orange Pi 5 Plus (2026-12-02: 167 of 167 first-boot checks after one restart; 166 of 167 on the
 very first boot, when resizing the card brought the login screen up 1 s past the check's 30 s limit); items marked 7.5
-were checked on that board, and each says how.
+were checked on that board, and each says how. The 8.0 image was checked on an Orange Pi 5 Plus (2026-12-09: 171 of
+171 first-boot checks on the very first boot, and 172 of 172 after Pro Updates, the first-click apps and a restart);
+items marked 8.0 were checked on that board, and each says how.
 
 - **Pure Audio (new in 7.0): the 5 Plus as a quiet music player for a USB DAC that you run from a phone.** The Pure Audio
   menu entry (or `pure-audio on`) closes the desktop, with no restart, and mpv plays your music straight to a USB DAC: no
@@ -85,7 +89,7 @@ were checked on that board, and each says how.
   Chromium on 7.5 was a separate matter, fixed in 8.0:
   [VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75).
 - **Hardware video, including 10-bit and AV1, in Chromium** (shipped on the 6.0 image, a first-click install on the 6.5,
-  7.0 and 7.5 KDE images). Our
+  7.0, 7.5 and 8.0 KDE images). Our
   [rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi) driver (5.0.0 on 8.0, 4.0.0 on 6.0), on our
   build of Rockchip's
   MPP library. Measured on 4.0 (2026-10-03): Chromium decodes a 4K HEVC **Main 10** file on the video engine — 595
@@ -159,7 +163,7 @@ were checked on that board, and each says how.
   systemd-oomd — fixed. The first boot asks for a computer name instead of every board having the same name.
 - **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes);
   7.0: 1.34 GiB (1,437,802,726 bytes), with the firmware for chips its kernel has no driver for left out; 7.5: 1.34 GiB
-  (1,435,668,868 bytes). Firefox, LibreOffice, GIMP,
+  (1,435,668,868 bytes); 8.0: 1.35 GiB (1,446,108,735 bytes). Firefox, LibreOffice, GIMP,
   Inkscape, Thunderbird, VSCodium and Google Chrome sit in the app grid or the Application Launcher (Chrome and Firefox in
   the GNOME dock; Chrome, Chromium and Firefox in the KDE panel) as placeholders that download the real app from its own
   repository on the first click, then step aside; on the KDE image Chromium is one more such install. All seven
@@ -185,7 +189,8 @@ were checked on that board, and each says how.
 
 ## Honest scope
 
-**Supported boards:** the **Orange Pi 5 Plus** (the 7.5 image, like 6.5 and 7.0, is built for it and tested on it), the **Orange Pi 5B**,
+**Supported boards:** the **Orange Pi 5 Plus** (the 8.0 image, like 6.5, 7.0 and 7.5, is built for it and tested on
+it), the **Orange Pi 5B**,
 which the 6.0 image is built for and tested on, and the original **Orange Pi 5**, which uses the 5B image: same chip, and the 5B's device tree is the 5's plus the eMMC and the
 Wi-Fi/Bluetooth module, minus the SPI flash. We have no Orange Pi 5 to test on, so the 5 is supported through
 [issues](../../issues), pull requests to the [recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe) and [Discussions](../../discussions); readers
@@ -210,8 +215,8 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 
 ## Download
 
-**Plaid Pi Plus 7.5 for the Orange Pi 5 Plus** — [Releases](../../releases): `Plaid-Pi-Plus-7.5-orangepi5-plus.img.zst` (1.34 GiB;
-6.50 GiB written; a 16 GB card or more) and its `.sha256`.
+**Plaid Pi Plus 8.0 for the Orange Pi 5 Plus** — [Releases](../../releases):
+`Plaid-Pi-Plus-8.0-orangepi5-plus.img.zst` (1.35 GiB; 6.57 GiB written; a 16 GB card or more) and its `.sha256`.
 **Plaid Pi 6.0 for the Orange Pi 5B and 5** — the image was withdrawn and is being rebuilt; the rebuilt image will be linked here.
 Verify the checksum, write
 the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`), boot. The first boot grows the
@@ -229,12 +234,12 @@ recovery.
 
 **Built on Armbian, by hook.** Plaid Pi images are built from pinned Armbian build-framework inputs. Armbian owns
 the RK3588 boot chain: U-Boot, partition layout, kernel branch, device trees, modules, firmware, board-support
-packages and the first-boot filesystem resize. Plaid Pi changes the kernel there: upstream stable 6.1.191 (6.5, 7.0 and 7.5) or 6.1.189
-(6.0) merged into Armbian's branch, and the recipe's patches (40 in 7.5, numbered 0001–0043 with gaps; 37 in 7.0,
-0001–0040; 25 in 6.5, 0001–0028; 16 in 6.0, 0001–0017; of 7.5's 40 patches, 25 are Plaid Pi's, 3 Armbian's and 12
-upstream fixes) applied
-through Armbian's own `userpatches` mechanism, all published with the source. Everything else is a userspace layer
-applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in the recipe repository.
+packages and the first-boot filesystem resize. Plaid Pi changes the kernel there: upstream stable 6.1.191 (6.5 to 8.0)
+or 6.1.189 (6.0) merged into Armbian's branch, and the recipe's patches (40 in 7.5 and 8.0, numbered 0001–0043 with
+gaps; 37 in 7.0, 0001–0040; 25 in 6.5, 0001–0028; 16 in 6.0, 0001–0017; of the 40, 25 are Plaid Pi's, 3 Armbian's and
+12 upstream fixes) applied through Armbian's own `userpatches` mechanism, all published with the source. Everything
+else is a userspace layer applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in
+the recipe repository.
 There is no default user: the first boot creates yours. The image is built with Armbian's default root password, 1234.
 On 4.0 to 7.5 it stays unless you set a new one when the first boot asks; from 8.0 the first boot replaces it with
 yours or, after two empty answers, locks root when the setup is finished
@@ -246,13 +251,15 @@ Don't trust the image; audit the recipe.
 - **Recipe** — the Armbian `userpatches/` layer: build config, customize script, overlay (every service, rule
   and script), kernel patches, package build scripts:
   [defcom5-rockchip/pi-desktop-recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe).
-- **Kernel** — Armbian's `rk-6.1-rkr7.2` at commit `44bbd021` merged with upstream stable v6.1.191 (7.5: tag
-  `pi-desktop-7.5`, the same commit as 7.0's `pi-desktop-7.0` and 6.5's `pi-desktop-6.5`; the recipe's patches applied at build
-  time) or v6.1.189 (5.0–6.0: tag `pi-desktop-5.0`,
-  all but 0016 also as commits on the tag; 0016 patches drivers Armbian adds at build time; 4.0: tag `pi-desktop-4.0`):
+- **Kernel** — Armbian's `rk-6.1-rkr7.2` at commit `44bbd021` merged with upstream stable v6.1.191 (8.0: tag
+  `pi-desktop-8.0`, the same commit as 7.5's `pi-desktop-7.5`, 7.0's `pi-desktop-7.0` and 6.5's `pi-desktop-6.5`; the
+  recipe's patches applied at build time; 8.0's kernel is built with `vgem`, `CONFIG_DRM_VGEM=m`) or v6.1.189
+  (5.0–6.0: tag `pi-desktop-5.0`, all but 0016 also as commits on the tag; 0016 patches drivers Armbian adds at build
+  time; 4.0: tag `pi-desktop-4.0`):
   [defcom5-rockchip/linux-rockchip](https://github.com/defcom5-rockchip/linux-rockchip).
 - **Video driver** — [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi),
-  release [v4.5.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.5.0) (7.5;
+  release [v5.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.0.0) (8.0;
+  [v4.5.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.5.0) for 7.5,
   [v4.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.0.0) for 6.0).
 
 [LEGAL.md](LEGAL.md) has the complete corresponding-source table, the licences and the trademark notes.

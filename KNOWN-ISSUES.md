@@ -3,20 +3,22 @@
 Plaid Pi (formerly Pi-Desktop) is a niche distro with a single maintainer, running on the Rockchip vendor 6.1 kernel.
 This file exists on purpose. We'd rather tell you what's rough than let you find out.
 
-Current as of **Plaid Pi Plus 7.5** (the Orange Pi 5 Plus KDE image, 2026-12-02: 167 of 167 first-boot checks after one restart; 166 of 167 on the very first boot, when resizing the card brought the login screen up 1 s past the check's 30 s limit) and
-**Plaid Pi 6.0** (the Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept where
-they still apply. The 2.0.x
+Current as of **Plaid Pi Plus 8.0** (the Orange Pi 5 Plus KDE image, 2026-12-09: 171 of 171 first-boot checks on the
+very first boot, and 172 of 172 after Pro Updates, the first-click apps and a restart) and **Plaid Pi 6.0** (the
+Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept where they
+still apply. The 2.0.x
 sections further down are the retired line's history and stay as they were.
 
 ---
 
-## 4.0, 5.0, 5.5, 6.0, 6.5, 7.0 and 7.5
+## 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5 and 8.0
 
-Each entry applies to 4.0, 5.0, 5.5, 6.0, 6.5, 7.0 and 7.5 unless its status line says otherwise; GNOME-only entries (the dock, GDM,
-Settings, the screensaver service) do not apply to the 6.5, 7.0 and 7.5 KDE images. Problems that 7.5 fixes are listed under [Fixed in 7.5](#fixed-in-75), those that 7.0 fixes under [Fixed in 7.0](#fixed-in-70), those that
-6.5 fixes under [Fixed in 6.5](#fixed-in-65), those
-that 6.0 fixes under [Fixed in 6.0](#fixed-in-60), those that 5.0 fixes under [Fixed in 5.0](#fixed-in-50), each with the
-one-time fix for the earlier release where there is one.
+Each entry applies to 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5 and 8.0 unless its status line says otherwise; GNOME-only
+entries (the dock, GDM, Settings, the screensaver service) do not apply to the 6.5, 7.0, 7.5 and 8.0 KDE images.
+Problems that 8.0 fixes are listed under [Fixed in 8.0](#fixed-in-80), those that 7.5 fixes under
+[Fixed in 7.5](#fixed-in-75), those that 7.0 fixes under [Fixed in 7.0](#fixed-in-70), those that 6.5 fixes under
+[Fixed in 6.5](#fixed-in-65), those that 6.0 fixes under [Fixed in 6.0](#fixed-in-60), those that 5.0 fixes under
+[Fixed in 5.0](#fixed-in-50), each with the one-time fix for the earlier release where there is one.
 
 ### BOOT-4: The first login sets the time zone to "null" and hangs at "Generating locales" (6.0, 6.5; fixed in 7.0)
 
@@ -704,11 +706,14 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 
 **Status:** supported from 6.5 (its own image, tested on one board) · **Severity:** informational
 
-The 6.5, 7.0 and 7.5 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, two HDMI outputs, HDMI in, two M.2 slots) and were
-tested on one: on 6.5, 150 of 150 first-boot checks, 4K at 120 Hz on a 32-inch HDMI 2.1 monitor, hardware video in mpv
-(measured) and the browsers (by eye), Wi-Fi and Bluetooth audio on an Intel AX210 card in the M.2 E-key slot; on 7.0,
-164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which also resizes the card and took 50 s to reach the desktop);
-on 7.5, 167 of 167 after one restart (166 of 167 on the first boot, 31 s to the login screen while the card was resized).
+The 6.5, 7.0, 7.5 and 8.0 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, two HDMI outputs, HDMI
+in, two M.2 slots) and were tested on one: on 6.5, 150 of 150 first-boot checks, 4K at 120 Hz on a 32-inch HDMI 2.1
+monitor, hardware video in mpv (measured) and the browsers (by eye), Wi-Fi and Bluetooth audio on an Intel AX210 card
+in the M.2 E-key slot; on 7.0, 164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which
+also resizes the card and took 50 s to reach the desktop); on 7.5, 167 of 167 after one restart (166 of 167 on the
+first boot, 31 s to the login screen while the card was resized); on 8.0, 171 of 171 on the very first boot and 172 of
+172 after Pro Updates, the first-click apps and a restart, with 4K at 120 Hz and Bluetooth audio to a WiiM on the same
+AX210 card (by ear).
 
 **The fan** (7.0). The fan table was tuned by ear and thermometer on one board with one small 2-pin 5 V fan, which may
 have a cable rubbing on it: that fan does not turn below about 60 of 255 and needs a push to start at 75, so the driver
