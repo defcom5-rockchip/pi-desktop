@@ -9,7 +9,7 @@
 > Orange Pi 5 Plus with its own KDE Plasma image, 7.0 (2026-11-29) added Pure Audio to it, 7.5 (2026-12-03) fixed the
 > picture that froze in Chrome and Chromium when YouTube switched a video's codec, and three GPU problems, 8.0
 > (2026-12-09) all but ended the flicker of demanding 4K60 AV1 scenes in Chrome, made the first boot lock root when
-> both root-password prompts are left empty and gave Pure Audio playlists, and 8.5 (⟦RELDATE⟧) keeps Chrome 160 on
+> both root-password prompts are left empty and gave Pure Audio playlists, and 8.5 (2026-12-16) keeps Chrome 160 on
 > the video engine and stops the 5 Plus's wired network from stalling — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor

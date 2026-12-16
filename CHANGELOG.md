@@ -1,6 +1,6 @@
 # Changelog
 
-## 8.5 — ⟦RELDATE⟧
+## 8.5 — 2026-12-16
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 8.5**: 8.0 with video driver 5.5.0, mpv `0.42.0-1~pd6`, kernel patch
 0044 for the wired network, Cinemosk's *Open a film* full screen, the 8.0 Pure Audio guide (with one more
