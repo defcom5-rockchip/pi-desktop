@@ -8,10 +8,9 @@
 > (2026-10-19) continued it under the new name, then 5.5 and 6.0 (the Orange Pi 5B image); 6.5 (2026-11-17) added the
 > Orange Pi 5 Plus with its own KDE Plasma image, 7.0 (2026-11-29) added Pure Audio to it, 7.5 (2026-12-03) fixed the
 > picture that froze in Chrome and Chromium when YouTube switched a video's codec, and three GPU problems, 8.0
-> (2026-12-09) all but ended the flicker of demanding 4K60 AV1 scenes in Chrome, locked root when both root-password
-> prompts are left empty at the first boot and gave Pure Audio playlists, and 8.5 (⟦RELDATE⟧) keeps Chrome and
-> Chromium 160 on the video engine and stops the 5 Plus's wired network from stalling — see the
-> [CHANGELOG](CHANGELOG.md).
+> (2026-12-09) all but ended the flicker of demanding 4K60 AV1 scenes in Chrome, made the first boot lock root when
+> both root-password prompts are left empty and gave Pure Audio playlists, and 8.5 (⟦RELDATE⟧) keeps Chrome 160 on
+> the video engine and stops the 5 Plus's wired network from stalling — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor
 kernel merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 8.5, backported
@@ -37,7 +36,7 @@ were checked on that board, and each says how. The 8.0 image was checked on an O
 items marked 8.0 were checked on that board, and each says how. The 8.5 image was checked on the same board
 (2026-12-16: 170 of 171 first-boot checks on the very first boot, when resizing the card brought the desktop up 2.3 s
 past the check's 30 s limit; the check after a restart was not run); items marked 8.5 were checked on that board, on
-the 8.5 image or on a test image with 8.5's kernel and video stack, and each says which.
+the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says which.
 
 - **Pure Audio (new in 7.0): the 5 Plus as a quiet music player for a USB DAC that you run from a phone.** The Pure
   Audio menu entry (or `pure-audio on`) closes the desktop, with no restart, and mpv plays your music straight to a
@@ -62,18 +61,20 @@ the 8.5 image or on a test image with 8.5's kernel and video stack, and each say
   is attached to the 8.5 release as
   [Pure-Audio-Guide-8.5.pdf](https://github.com/defcom5-rockchip/pi-desktop/releases/download/v8.5.0/Pure-Audio-Guide-8.5.pdf),
   and [KNOWN-ISSUES AUD-3](KNOWN-ISSUES.md#aud-3-pure-audio--what-to-know-70) has what to know (and
-  [AUD-4](KNOWN-ISSUES.md#aud-4-pure-audio-stopped-once-with-the-usb-adapter-on-the-usb-c-port-85) the one stop of 8.5's
-  testing).
+  [AUD-4](KNOWN-ISSUES.md#aud-4-pure-audio-stopped-once-with-the-usb-adapter-on-the-usb-c-port-85) the one time the
+  music stopped in 8.5's testing).
 - **The USB driver's recovery after a missed packet brought up to mainline (new in 7.0).** After a Missed Service Error
   followed by a ring underrun, the 6.1 xHCI driver skipped every queued isochronous transfer, so USB audio could lose packets
   with no ALSA xrun to show for it. Kernel patches 0030–0037 backport seven mainline fixes (6.11 to 6.15) and add one
   6.1-only fix. This was found by reading the driver; the short bursts of missed intervals the board reports look the
   same before and after, and no difference has been measured.
-- **The 5 Plus's wired network no longer stalls (new in 8.5).** Its two Ethernet ports could stop sending for 5 to 110
-  seconds until the driver's watchdog reset the chip; in Pure Audio the music stopped when the next tracks were read
-  from an NFS share. The cause is a missing read barrier in the `r8169` driver's transmit clean-up; kernel patch 0044
-  adds it. On the test board the stock driver stalled in 11 of 98 large NFS reads, the patched one in none of 200,
-  and none in an 8-hour run ([KNOWN-ISSUES](KNOWN-ISSUES.md#fixed-in-85)).
+- **The 5 Plus's wired network no longer stalls (new in 8.5).** Its Ethernet ports (one was measured) could stop
+  sending for 5 to 110 seconds until the driver's watchdog reset the chip; in Pure Audio the phone page stopped
+  answering while the next tracks were copied from an NFS share (the music already in memory played on). The driver
+  could take a packet it had just handed to the chip for one already sent and clear it, because a read barrier (it
+  makes the processor read two values in the right order) was missing; kernel patch 0044 adds it. On the test board,
+  in one boot of the 8.0 kernel with 0044 (2026-12-11), the patched driver stalled in none of 200 large NFS reads and
+  the unmodified one in 3 of 40 ([KNOWN-ISSUES](KNOWN-ISSUES.md#fixed-in-85)).
 - **An Orange Pi 5 Plus image (new in 6.5): KDE Plasma 6.6 on the open Panthor GPU driver.** The same video stack, the
   Plaid look on Plasma, Dolphin with the Network Drive and disc menus, 4K at 120 Hz on its first HDMI output; tested on one
   5 Plus here (what was not: [KNOWN-ISSUES HW-2](KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested)).
@@ -142,9 +143,10 @@ the 8.5 image or on a test image with 8.5's kernel and video stack, and each say
   5.5.0 (8.5) answers the video-processing call with which Chrome and Chromium 160 clear each new picture buffer; with
   5.0.0 that call fails and they decode on the CPU
   ([VID-12](KNOWN-ISSUES.md#vid-12-chrome-and-chromium-160-will-decode-video-in-software-with-driver-500-80); Chrome
-  Beta 160 dropped 3 to 5 of about 7,500 4K60 frames on the video engine, measured on an 8.0-based test image with
-  the 5.5.0 code). It also copies each 8-bit picture for a player until the player shows that it fetches and waits for
-  every picture itself; mpv's `--vo=dmabuf-wayland` had shown some 8-bit pictures out of order (KNOWN-ISSUES,
+  Beta 160 dropped 3 to 11 of about 7,500 4K60 frames on the video engine, measured on a test image (8.0 with 8.5's
+  kernel and mpv) with the 5.5.0 code; Chromium 160 takes the same path but was not tried). It also gives a player a
+  copy of each 8-bit picture unless the player asks for every picture it shows and waits for it; mpv's
+  `--vo=dmabuf-wayland` had shown some 8-bit pictures out of order (KNOWN-ISSUES,
   [Fixed in 8.5](KNOWN-ISSUES.md#fixed-in-85)).
   A fork of Eduardo García-Mádico Portabella's driver:
   [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi). *Number Nine* is a tribute to
@@ -166,7 +168,8 @@ the 8.5 image or on a test image with 8.5's kernel and video stack, and each say
   film full screen. 10-bit 4K at 60 fps uses most of the GPU on the 5B; on the 5 Plus, mpv's default renderer drops
   close to half the frames of a 10-bit 4K60 VP9 video, which `--vo=dmabuf-wayland` plays smoothly ([KNOWN-ISSUES
   VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)); and 4K60 10-bit AV1 drops most frames
-  in mpv for now ([VID-9](KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv)).
+  in mpv on the 5B, and close to half on the 5 Plus with 8.5's mpv
+  ([VID-9](KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv)).
 - **Netflix and Prime Video in the browsers (new in 6.0).** Install Google Chrome with one click; Chromium and Firefox
   then use Chrome's Widevine module too, so keep Chrome installed (nothing is copied; it stays Google's install).
   Checked on the 6.0 test builds: Netflix plays in Chrome, Chromium and Firefox, Prime Video in Firefox and Chrome, and

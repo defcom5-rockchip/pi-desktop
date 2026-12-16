@@ -8,43 +8,49 @@ troubleshooting row) in the image, and Ubuntu's updates up to 2026-12-16. KDE Pl
 driver on the kernel's Panthor driver, Ubuntu 26.04 packages, kernel `6.1.191-vendor-rk35xx` (tag `pi-desktop-8.5`,
 the same commit as 8.0's; the recipe applies 41 patches, 0044 new). One image,
 `Plaid-Pi-Plus-8.5-orangepi5-plus.img.zst` (1,453,505,142 bytes, 1.35 GiB). The Orange Pi 5B and 5 stay on 6.0, whose
-image is being rebuilt. Checked: 155 of 155 checks of the image file (2026-12-16); the image file compared with the
-test image the board tests below ran on (8.0 with 8.5's mpv and kernel): the same kernel, device trees, modules and
-boot loader, and apart from the video driver only Ubuntu's updates of 2026-12-14 to 2026-12-16 differ; on an Orange
-Pi 5 Plus (2026-12-16) 170 of 171 first-boot checks on the very first boot (resizing the card brought the desktop up
-2.3 s past the check's 30 s limit; the check after a restart was not run).
+image is being rebuilt.
+
+Checked: 155 of 155 checks of the image file (2026-12-16). The board tests below ran on a test image, 8.0 with 8.5's
+mpv and kernel ("the test image"). Compared with it, the release image has the same kernel, device trees, modules
+and boot loader; apart from the video driver, Cinemosk's *Open a film* change, the Pure Audio guide and the 8.5
+names and notice, only Ubuntu's updates of 2026-12-14 to 2026-12-16 differ. The release image on an Orange Pi 5 Plus
+(2026-12-16): 170 of 171 first-boot checks on the very first boot; the miss is the desktop coming up 2.3 s past the
+check's 30 s limit while the card was resized. The check after a restart was not run.
 
 ### Fixed
-- **Chrome and Chromium 160 would decode video in software (VID-12).** From version 160 (Chrome's stable release is
-  due 2027-01-05) the browser clears each new picture buffer with a VA-API video-processing call; driver 5.0.0 had no
-  video-processing entry point, so the browser fell back to the CPU. Video driver **rockchip-vaapi 5.5.0** answers
-  that call, for Chrome and Chromium only. Measured on an Orange Pi 5 Plus with the test image and the 5.5.0 code:
-  Chrome Beta 160 decoded 4K60 VP9 and AV1 on the video engine and dropped 3 to 5 of about 7,500 frames in two
-  minutes; Chrome 159 dropped none, as with 5.0.0. Not tried: Chromium 160 itself. Details: the driver's
+- **Chrome 160 would decode video in software (VID-12).** From version 160 (due on Chrome's stable channel
+  2027-01-05) Chrome and Chromium clear each new picture buffer with a VA-API video-processing call; driver 5.0.0
+  does not support that call, so the browser fell back to the CPU. Video driver **rockchip-vaapi 5.5.0** answers it,
+  for Chrome and Chromium only. On an Orange Pi 5 Plus with the test image and the 5.5.0 code, Chrome Beta 160
+  decoded 4K60 VP9 and AV1 on the video engine and dropped 3 to 11 of about 7,500 frames in two minutes (11 in one
+  AV1 run with the image's own driver binary); Chrome 159 dropped none, as with 5.0.0. Chromium 160 takes the same
+  path but was not tried. Details: the driver's
   [5.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0).
-- **mpv's `--vo=dmabuf-wayland` showed 8-bit video out of order** (found after 8.0's release). VID-6 and VID-9
-  suggest that output for 4K60. With 8-bit video the driver's zero-copy handed mpv the decoder's own buffer for one
-  picture; mpv kept showing that picture through it while the decoder had moved on, so a picture or two from before
-  came back many times a second. Driver 5.5.0 copies each picture into the surface's own buffer unless the player
-  shows that it fetches and waits for every picture; mpv `~pd6` does both for every picture it shows and keeps
-  zero-copy. With a 4K60 HEVC clip that carries its picture number as a barcode, read back from the buffer on
-  screen: 74 steps backward in 6 s with driver 5.0.0 (2026-12-13); none with 5.5.0 on the test image, with 8.5's mpv
-  and with 8.0's.
-  mpv's default output (`gpu-next`) and 10-bit video were not affected.
-- **The Orange Pi 5 Plus's wired network could stop sending for up to two minutes** (found after 8.0's release;
-  kernel patch 0044). The two Ethernet ports (Realtek RTL8125, `r8169` driver) could stop transmitting for 5 to 110
-  seconds until the driver's watchdog reset the chip; in Pure Audio the music stopped when the next tracks were read
-  from an NFS share. The driver's transmit clean-up could read a packet's descriptor before it saw that the packet
-  had been handed to the chip, take it for a sent one and clear it: a missing read barrier, which 0044 adds. On the
-  test board the stock driver stalled in 11 of 98 large NFS reads; with 0044 none in 200, and none in an 8-hour run.
+- **mpv's `--vo=dmabuf-wayland` showed 8-bit video out of order** (found after 8.0's release). mpv's default output
+  and 10-bit video were not affected; VID-6 and VID-9 suggest that output for 4K60. With 8-bit video the driver gave
+  mpv the decoder's own buffer for a picture instead of a copy ("zero-copy"); mpv kept that buffer and showed later
+  pictures through it, so a picture or two from before came back many times a second. Driver 5.5.0 gives the player
+  a copy unless it asks for every picture it shows and waits for each; mpv `~pd6` does, so it keeps zero-copy. With
+  a 4K60 HEVC clip (8-bit) that carries its picture number as a barcode, read back from the buffer on screen: 74
+  steps backward in 6 s with driver 5.0.0 (2026-12-13); none with 5.5.0 on the test image, with either 8.5's mpv or
+  8.0's.
+- **The Orange Pi 5 Plus's wired network could stop sending for up to two minutes** (found 2026-12-10, after 8.0's
+  release; kernel patch 0044). Its Ethernet ports (Realtek RTL8125, `r8169` driver; one was measured) could stop
+  transmitting for 5 to 110 seconds until the driver's watchdog reset the chip; in Pure Audio the phone page stopped
+  answering while the next tracks were copied from an NFS share (the music already in memory played on). The
+  driver's transmit clean-up could take a packet it had just handed to the chip for one already sent and clear it: a
+  read barrier, which makes the processor read the two values in the right order, was missing; 0044 adds it. On the
+  test board, in one boot (2026-12-11), the patched driver stalled in none of 200 large NFS reads and the unmodified
+  one in 3 of 40. Every 5 Plus image from 6.5 to 8.0 has the bug.
 
 ### Changed
-- **Cinemosk's *Open a film* plays full screen** (it opened mpv in a window). Watched on the 8.5 image.
-- **mpv `0.42.0-1~pd6`** (was `~pd4`, still held): upstream pull request 18767 (mpv holds back four hardware-decoded
-  frames before the video output), which on the 5 Plus cut the frames the default renderer dropped in 30 s of a
-  10-bit AV1 4K60 clip from about 1,390 to about 800 and let it play at full speed instead of 0.87 (measured
-  2026-12-10 with the test build `~pd5`, which has the same change; it costs about 100 MiB more memory while 4K video
-  plays), and the `--vo=dmabuf-wayland` change above.
+- **Cinemosk's *Open a film* plays full screen** (it opened mpv in a window). Watched on the 8.5 image. It also
+  hands a file picked inside a `VIDEO_TS` folder to the disc player; that path has not been tested.
+- **mpv `0.42.0-1~pd6`** (was `~pd4`; still held). It adds upstream pull request 18767: mpv holds back four
+  hardware-decoded frames before the video output. On the 5 Plus the default renderer then dropped about 800 instead
+  of about 1,390 frames in 30 s of a 10-bit AV1 4K60 clip, and played at full speed instead of 0.87 times full speed
+  (measured 2026-12-10 with the test build `~pd5`, which has the same change). It costs about 100 MiB more memory
+  while 4K video plays. It also has the `--vo=dmabuf-wayland` fix above.
 - Video driver rockchip-vaapi 5.5.0 (was 5.0.0); the kernel rebuilt with patch 0044 (41 patches, the same source
   commit).
 - **The Pure Audio guide in the image** is the 8.0 guide, with playlists, plus one troubleshooting row: "The music
@@ -53,17 +59,18 @@ Pi 5 Plus (2026-12-16) 170 of 171 first-boot checks on the very first boot (resi
 - **Ubuntu's updates up to 2026-12-16**, 95 packages built from 29 source packages: libva (the VA-API library), the
   GCC 16 runtime, CUPS, GnuPG, binutils, Avahi, Pango, libheif, Perl, libgphoto2, dpkg, APT, setuptools, OpenLDAP, jq,
   DjVuLibre, xdg-desktop-portal, xdg-dbus-proxy, wget, tar, sudo, rust-coreutils, rsyslog, popt, patch, libXi, libgd,
-  libarchive and JPEG XL. Apart from these and the three packages above, every package has the version 8.0 shipped.
+  libarchive and JPEG XL. Apart from these and the video driver, mpv and libmpv2, every package has the version 8.0
+  shipped.
 
 ### Known
 - **New: Pure Audio stopped once with the USB adapter on the USB-C port (AUD-4).** During a listening session the
-  sound stopped and Pause then Play did not start it again; the adapter's USB controller had stopped, and the kernel
-  logged nothing. Unplugging it for five seconds and plugging it back in started the music again. Seen once, cause
-  unknown; a USB-A port has not been tried with the same adapter yet.
-- **New: Cinemosk's *Open a film* plays a copied DVD folder without its menu (APP-3).** Use *Play a DVD or Blu-ray
-  folder* for copied discs; it plays them with their menus.
-- Firefox in the heaviest 4K60 AV1 scenes (VID-11) was not measured again on 8.5; with driver 5.5.0 a shorter run
-  dropped about as many frames as with 5.0.0.
+  sound stopped and Pause then Play did not start it again; the USB-C port's USB controller had stopped, and the
+  kernel logged nothing. If it happens: unplug the adapter, wait five seconds and plug it back in; that started the
+  music again. Seen once, cause unknown; a USB-A port has not been tried with the same adapter yet.
+- **Newly listed: Cinemosk's *Open a film* plays a copied DVD folder without its menu (APP-3).** Use Cinemosk's
+  *Play a DVD or Blu-ray folder* for copied discs; it finds the disc in the folder and plays it as a disc.
+- Firefox still drops frames in the heaviest 4K60 AV1 scenes (VID-11); not measured again on 8.5. With driver 5.5.0
+  a shorter run dropped about as many frames as with 5.0.0.
 - As in 8.0: to start the 5 Plus after Shut down, switch its power off and on; Wi-Fi and Ethernet on the same network
   can leave the wired port without routes (NET-3), seen once, under investigation.
 

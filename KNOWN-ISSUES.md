@@ -4,8 +4,8 @@ Plaid Pi (formerly Pi-Desktop) is a niche distro with a single maintainer, runni
 This file exists on purpose. We'd rather tell you what's rough than let you find out.
 
 Current as of **Plaid Pi Plus 8.5** (the Orange Pi 5 Plus KDE image, 2026-12-16: 170 of 171 first-boot checks on the
-very first boot, which also resizes the card and brought the desktop up 2.3 s past the check's 30 s limit; the check
-after a restart was not run) and **Plaid Pi 6.0** (the
+very first boot (resizing the card brought the desktop up 2.3 s past the check's 30 s limit; the check after a
+restart was not run) and **Plaid Pi 6.0** (the
 Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 8.0, 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept where they
 still apply. The 2.0.x
 sections further down are the retired line's history and stay as they were.
@@ -284,7 +284,7 @@ start (21 dropped, 16 of them in the first 5 s). Browsers were not measured with
 
 **On 8.5** mpv (`~pd6`) has upstream pull request 18767: it holds back four hardware-decoded frames before the video
 output. On the 5 Plus, 30 s of a 10-bit AV1 4K60 test clip (about 1,800 frames) with the default renderer dropped
-793 and 807 frames, against 1,388 and 1,391 with 8.0's mpv, and played at full speed instead of 0.87 (2026-12-10,
+793 and 807 frames, against 1,388 and 1,391 with 8.0's mpv, and played at full speed instead of 0.87 times full speed (2026-12-10,
 with the test build `~pd5`, which has the same change; the user's video above was not measured again). That is still
 close to half the frames, so the advice below stands.
 
@@ -380,13 +380,14 @@ browsers · **Affects:** Chrome and Chromium 160 and later with rockchip-vaapi 5
 image before 8.5 until its driver is updated (Chrome updates itself from Google's repository, Chromium from the xtradeb PPA).
 
 From version 160 Chrome and Chromium clear each new picture buffer with a VA-API video-processing call (Chromium
-commit d9e60b9bd889, "Clear newly allocated decode VASurfaces via VPP"). Our driver offers no video-processing entry
-point, so the call fails and the browser decodes in software, on the CPU. Firefox and mpv are not affected.
-Driver 5.5.0 (released 2026-12-16, in the 8.5 image) adds the entry point and offers it to Chrome and Chromium only.
-On an Orange Pi 5 Plus with a Plaid Pi Plus 8.0 test image and the 5.5.0 code, Chrome Beta 160 decoded 4K60 VP9 and
-AV1 in hardware and dropped 3 to 5 of about 7,500 frames in two minutes (2026-12-16; the driver's
+commit d9e60b9bd889, "Clear newly allocated decode VASurfaces via VPP"). Driver 5.0.0 and earlier do not support
+that call, so it fails and the browser decodes in software, on the CPU. Firefox and mpv are not affected.
+Driver 5.5.0 (released 2026-12-16, in the 8.5 image) answers the call, for Chrome and Chromium only. On an Orange Pi 5
+Plus with a test image (8.0 with 8.5's kernel and mpv) and the 5.5.0 code, Chrome Beta 160 decoded 4K60 VP9 and AV1
+in hardware and dropped 3 to 11 of about 7,500 frames in two minutes (2026-12-16; 11 in one AV1 run with the 8.5
+image's own driver binary; the driver's
 [5.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0) list what was and was not
-tested). Chromium 160 itself has not been tried.
+tested). Chromium 160 takes the same path but has not been tried.
 
 ---
 
@@ -508,13 +509,14 @@ mpv a local gvfs path.
 
 ### APP-3: Cinemosk's "Open a film" plays a copied DVD folder without its menu (8.5)
 
-**Status:** open, to be fixed in the next release · **Severity:** minor · **Affects:** Cinemosk on the KDE images,
-choosing a copied DVD folder (the folder that holds `VIDEO_TS`) with **Open a film**
+**Status:** open, to be fixed in the next release; first listed in 8.5 · **Severity:** minor · **Affects:** Cinemosk
+on the KDE images, choosing a copied DVD folder (the folder that holds `VIDEO_TS`) with **Open a film**
 
 The file dialog of the KDE desktop hands Cinemosk the folder itself, and mpv plays a folder as a list of its files: the
-film starts, without the disc's menu (seen 2026-12-16 on the 8.5 image). Use **Play a DVD or Blu-ray folder** for a
-copied disc: it finds the disc in the folder and plays it with its menu (checked by eye on 2026-12-16, on an 8.0-based
-test image with the same disc player).
+film starts, without the disc's menu (seen 2026-12-16 on the 8.5 image). Use Cinemosk's other button, **Play a DVD or
+Blu-ray folder**, for a copied disc: it finds the disc in the folder and plays it as a disc. On 2026-12-16, on a test
+image (8.0 with 8.5's kernel and mpv) with the same disc player, a copied folder played full screen that way and a disc
+in a USB drive played with its menu (by eye); the menu of a copied folder was not checked that day.
 
 ---
 
@@ -613,7 +615,8 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
   written for 8.0 and with a playlists section, is attached to the 8.0 release as `Pure-Audio-Guide-8.0.pdf`
   ([download](https://github.com/defcom5-rockchip/pi-desktop/releases/download/v8.0.0/Pure-Audio-Guide-8.0.pdf)).
   The 8.5 image has that guide with one more troubleshooting row (AUD-4); it is attached to the 8.5 release as
-  `Pure-Audio-Guide-8.5.pdf`.
+  `Pure-Audio-Guide-8.5.pdf`
+  ([download](https://github.com/defcom5-rockchip/pi-desktop/releases/download/v8.5.0/Pure-Audio-Guide-8.5.pdf)).
 - **192 kHz over an optical cable.** Not every optical cable carries 192 kHz cleanly: a WiiM Ultra's optical input was
   silent or dropped out at 24/192 with the cable at hand, and played when the plug was held in place. The page still
   shows BIT-PERFECT then; the loss is in the cable.
@@ -636,11 +639,13 @@ music stops until the adapter is plugged in again) · **Affects:** Pure Audio wi
 Pi 5 Plus's USB-C port; a USB-A port has not been tried with the same adapter yet
 
 During a listening session the sound stopped, and Pause then Play did not start it again. The adapter (the Realtek
-USB-to-optical one under AUD-3) had stopped getting work done on that port: the audio position stood still, its USB
+USB-to-optical one under AUD-3) had stopped on that port: the audio position stood still, the USB-C port's USB
 controller raised no more interrupts, and the kernel logged nothing. Unplugging the adapter for five seconds and
-plugging it back in started the music again. The kernel carries 7.0's isochronous recovery patches (0030–0037, AUD-3),
-so their missed-interval handling did not prevent it. 8.5's Pure Audio guide has the unplug step in its
-troubleshooting table.
+plugging it back in started the music again. The kernel has 7.0's USB-audio recovery patches (0030–0037, AUD-3); they
+did not prevent it.
+
+**If it happens:** unplug the adapter, wait five seconds and plug it back in. 8.5's Pure Audio guide has this step in
+its troubleshooting table.
 
 ---
 
@@ -972,25 +977,29 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
 
 - **Chrome and Chromium 160 decode video in software**
   ([VID-12](#vid-12-chrome-and-chromium-160-will-decode-video-in-software-with-driver-500-80); video driver 5.5.0).
-  **On an 8.0 board:** download `rockchip-vaapi_5.5.0-1_arm64.deb` from the driver's
-  [v5.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0) and install it as its notes
-  say (8.0 holds the package, so add `--allow-change-held-packages`), then restart the browser. 8.0's `vgem` module
-  stays as it is.
+  **On an 8.0 board**, before Chrome 160 reaches you: download `rockchip-vaapi_5.5.0-1_arm64.deb` from the driver's
+  [v5.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0), install it with
+  `sudo apt install ./rockchip-vaapi_5.5.0-1_arm64.deb --allow-change-held-packages` (8.0 holds the package), then
+  restart the browser. Leave 8.0's `vgem` module as it is. 5.5.0 was tested on a test image (8.0 with 8.5's kernel and
+  mpv); the upgrade itself has not been run on an 8.0 board.
 - **mpv's `--vo=dmabuf-wayland` showed 8-bit video out of order** (found 2026-12-13, after 8.0's release; video driver
-  5.5.0, and mpv `~pd6`, which hands the driver every picture it shows). VID-6 and VID-9 suggest that output for 4K60:
-  with 8-bit video (YouTube's VP9 is often 8-bit) mpv showed a picture or two from before, then caught up again, many
-  times a second. mpv's default output and 10-bit video were not affected. With a 4K60 HEVC clip that carries its
-  picture number as a barcode: 74 steps backward in 6 s with driver 5.0.0 (2026-12-13), none with 5.5.0 on a test
-  image with 8.5's kernel and mpv. **On an 8.0 board:** driver 5.5.0 (above) puts the pictures in order with 8.0's
-  mpv as well (checked 2026-12-16); until then, `RKVA_ZERO_COPY=0` in front of the mpv command.
-- **The Orange Pi 5 Plus's wired network could stop sending for up to two minutes** (found 2026-12-11, after 8.0's
-  release; kernel patch 0044). The two Ethernet ports (Realtek RTL8125, `r8169` driver) could stop transmitting for 5
-  to 110 seconds until the driver's watchdog reset the chip; in Pure Audio, reading the next tracks from an NFS share
-  stalled and the music stopped. The driver's transmit clean-up read a packet's descriptor before it could see that
-  the packet had been handed to the chip (a missing read barrier; mainline Linux had the same code at 7.1), took it for a
-  sent one and cleared it. On the test board the stock driver stalled in 11 of 98 large NFS reads; with 0044 none in
-  200, and none in an 8-hour run. The Orange Pi 5B's wired port uses another driver. **On an 8.0 board:** there is no
-  one-time fix; the 8.5 image has the patched kernel.
+  5.5.0, and mpv `~pd6`, which asks for every picture it shows and waits for it). mpv's default output and 10-bit
+  video were not affected. VID-6 and VID-9 suggest that output for 4K60: with 8-bit video (YouTube's VP9 is often
+  8-bit) mpv showed a picture or two from before, then caught up again, many times a second. With a 4K60 HEVC clip
+  (8-bit) that carries its picture number as a barcode: 74 steps backward in 6 s with driver 5.0.0 (2026-12-13), none
+  with 5.5.0 on the test image. **On an 8.0 board:** driver 5.5.0 (above) puts the pictures in order with 8.0's mpv as
+  well (checked 2026-12-16 with 8.0's mpv on the test image). If you stay on 5.0.0, put `RKVA_ZERO_COPY=0` in front
+  of the mpv command.
+- **The Orange Pi 5 Plus's wired network could stop sending for up to two minutes** (found 2026-12-10, cause found
+  2026-12-11, after 8.0's release; kernel patch 0044). Its Ethernet ports (Realtek RTL8125, `r8169` driver; one was
+  measured) could stop transmitting for 5 to 110 seconds until the driver's watchdog reset the chip; in Pure Audio the
+  phone page stopped answering while the next tracks were copied from an NFS share (the music already in memory
+  played on). The driver's transmit clean-up could take a packet it had just handed to the chip for one already sent
+  and clear it: a read barrier, which makes the processor read the two values in the right order, was missing
+  (mainline Linux 7.1 has the same code). On the test board, in one boot (2026-12-11), the patched driver stalled in
+  none of 200 large NFS reads and the unmodified one in 3 of 40. Every 5 Plus image from 6.5 to 8.0 has the bug; the
+  Orange Pi 5B's wired port uses another driver. **On an 8.0 board:** there is no one-time fix; the 8.5 image has the
+  patched kernel.
 
 ## Fixed in 8.0
 
