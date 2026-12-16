@@ -3,19 +3,21 @@
 Plaid Pi (formerly Pi-Desktop) is a niche distro with a single maintainer, running on the Rockchip vendor 6.1 kernel.
 This file exists on purpose. We'd rather tell you what's rough than let you find out.
 
-Current as of **Plaid Pi Plus 8.0** (the Orange Pi 5 Plus KDE image, 2026-12-09: 171 of 171 first-boot checks on the
-very first boot, and 172 of 172 after Pro Updates, the first-click apps and a restart) and **Plaid Pi 6.0** (the
-Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept where they
+Current as of **Plaid Pi Plus 8.5** (the Orange Pi 5 Plus KDE image, 2026-12-16: 170 of 171 first-boot checks on the
+very first boot, which also resizes the card and brought the desktop up 2.3 s past the check's 30 s limit, and
+⟦RESTART_RESULT⟧ after a restart) and **Plaid Pi 6.0** (the
+Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 8.0, 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept where they
 still apply. The 2.0.x
 sections further down are the retired line's history and stay as they were.
 
 ---
 
-## 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5 and 8.0
+## 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0 and 8.5
 
-Each entry applies to 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5 and 8.0 unless its status line says otherwise; GNOME-only
-entries (the dock, GDM, Settings, the screensaver service) do not apply to the 6.5, 7.0, 7.5 and 8.0 KDE images.
-Problems that 8.0 fixes are listed under [Fixed in 8.0](#fixed-in-80), those that 7.5 fixes under
+Each entry applies to 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0 and 8.5 unless its status line says otherwise; GNOME-only
+entries (the dock, GDM, Settings, the screensaver service) do not apply to the 6.5, 7.0, 7.5, 8.0 and 8.5 KDE images.
+Problems that 8.5 fixes are listed under [Fixed in 8.5](#fixed-in-85), those that 8.0 fixes under
+[Fixed in 8.0](#fixed-in-80), those that 7.5 fixes under
 [Fixed in 7.5](#fixed-in-75), those that 7.0 fixes under [Fixed in 7.0](#fixed-in-70), those that 6.5 fixes under
 [Fixed in 6.5](#fixed-in-65), those that 6.0 fixes under [Fixed in 6.0](#fixed-in-60), those that 5.0 fixes under
 [Fixed in 5.0](#fixed-in-50), each with the one-time fix for the earlier release where there is one.
@@ -345,7 +347,9 @@ start). Chromium takes the same path in the driver but was not measured. Details
 ### VID-11: Firefox drops frames in the heaviest 4K60 AV1 scenes (8.0)
 
 **Status:** open · measured 2026-12-09 on the 8.0 release image (Firefox 162, Mesa 26.2.4, rockchip-vaapi 5.0.0, MPP
-`+pd36`) · **Severity:** performance · **Affects:** Firefox playing 4K60 AV1; earlier releases were not measured on
+`+pd36`); not measured again on the 8.5 image (with driver 5.5.0 a shorter 4K60 AV1 run dropped about as many frames
+as with 5.0.0: the driver's [5.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0)) ·
+**Severity:** performance · **Affects:** Firefox playing 4K60 AV1; earlier releases were not measured on
 the same video. Chrome is not affected (Chromium was not measured).
 
 The test: five minutes of the six-minute stretch of hard scenes that VID-10 was measured on (a local copy of YouTube's
@@ -357,22 +361,26 @@ out, the decoder manages 85–87 pictures a second in the lighter parts and 70�
 fewer there (0.9–1.0 % over the whole stretch, most of them in its heaviest 13 seconds), Firefox falls behind. Firefox
 161 on 7.0, on YouTube, dropped about 2 % all the way through; on this test the lighter minutes after the first 100
 seconds dropped nothing. VP9 4K60 in Firefox dropped 1.2 % over three minutes, nearly all in the first two minutes;
-HEVC Main 10 4K30 dropped 1.1 %. Meanwhile Chrome plays the heaviest 4K60 AV1 videos better (until Chrome 160:
-VID-12).
+HEVC Main 10 4K30 dropped 1.1 %. Meanwhile Chrome plays the heaviest 4K60 AV1 videos better (on 8.0 only until
+Chrome 160: VID-12, fixed in 8.5).
 
 ---
 
 ### VID-12: Chrome and Chromium 160 will decode video in software with driver 5.0.0 (8.0)
 
-**Status:** open; from Chrome 160, due on the stable channel 2027-01-05 · **Severity:** hardware video lost in those
+**Status:** fixed in 8.5 (video driver 5.5.0); open on 8.0 and earlier from Chrome 160, due on the stable channel
+2027-01-05 (one-time fix under [Fixed in 8.5](#fixed-in-85)) · **Severity:** hardware video lost in those
 browsers · **Affects:** Chrome and Chromium 160 and later with rockchip-vaapi 5.0.0 or earlier, so every Plaid Pi
-image until its driver is updated (Chrome updates itself from Google's repository, Chromium from the xtradeb PPA).
+image before 8.5 until its driver is updated (Chrome updates itself from Google's repository, Chromium from the xtradeb PPA).
 
 From version 160 Chrome and Chromium clear each new picture buffer with a VA-API video-processing call (Chromium
 commit d9e60b9bd889, "Clear newly allocated decode VASurfaces via VPP"). Our driver offers no video-processing entry
-point, so the call fails and the browser decodes in software, on the CPU. Firefox and mpv are not affected. A driver
-build that adds the entry point played Chrome Beta 160's video in hardware on an Orange Pi 5 Plus (2026-12-07); when
-it is released it will be a package to install by hand.
+point, so the call fails and the browser decodes in software, on the CPU. Firefox and mpv are not affected.
+Driver 5.5.0 (released 2026-12-16, in the 8.5 image) adds the entry point and offers it to Chrome and Chromium only.
+On an Orange Pi 5 Plus with a Plaid Pi Plus 8.0 test image and the 5.5.0 code, Chrome Beta 160 decoded 4K60 VP9 and
+AV1 in hardware and dropped 3 to 5 of about 7,500 frames in two minutes (2026-12-16; the driver's
+[5.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0) list what was and was not
+tested). Chromium 160 itself has not been tried.
 
 ---
 
@@ -492,6 +500,18 @@ mpv a local gvfs path.
 
 ---
 
+### APP-3: Cinemosk's "Open a film" plays a copied DVD folder without its menu (8.5)
+
+**Status:** open, to be fixed in the next release · **Severity:** minor · **Affects:** Cinemosk on the KDE images,
+choosing a copied DVD folder (the folder that holds `VIDEO_TS`) with **Open a film**
+
+The file dialog of the KDE desktop hands Cinemosk the folder itself, and mpv plays a folder as a list of its files: the
+film starts, without the disc's menu (seen 2026-12-16 on the 8.5 image). Use **Play a DVD or Blu-ray folder** for a
+copied disc: it finds the disc in the folder and plays it with its menu (checked by eye on 2026-12-16, on an 8.0-based
+test image with the same disc player).
+
+---
+
 ### DSP-3: GNOME picks 125% scale on a 32-inch 4K monitor; at 120 Hz that costs video frames
 
 **Status:** GNOME default kept · **Severity:** performance at 4K@120 only
@@ -586,6 +606,8 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
   section and calls ▶ Play now "Play selected"; the page's ☰ and ⋮ menus hold the playlist actions. The newer guide,
   written for 8.0 and with a playlists section, is attached to the 8.0 release as `Pure-Audio-Guide-8.0.pdf`
   ([download](https://github.com/defcom5-rockchip/pi-desktop/releases/download/v8.0.0/Pure-Audio-Guide-8.0.pdf)).
+  The 8.5 image has that guide with one more troubleshooting row (AUD-4); it is attached to the 8.5 release as
+  `Pure-Audio-Guide-8.5.pdf`.
 - **192 kHz over an optical cable.** Not every optical cable carries 192 kHz cleanly: a WiiM Ultra's optical input was
   silent or dropped out at 24/192 with the cable at hand, and played when the plug was held in place. The page still
   shows BIT-PERFECT then; the loss is in the cable.
@@ -598,6 +620,21 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
 - **An Emotiva XMC-1's own USB input** came up at USB full speed (16-bit, 44.1/48 kHz only) on every USB port of the 5 Plus
   with the cable at hand, also after a power cycle; the XMC-1's USB input needs a high-speed (UAC2) link for 24/192. That
   points at the cable or the XMC-1, not the board. The optical route (above) plays 24/192.
+
+---
+
+### AUD-4: Pure Audio stopped once with the USB adapter on the USB-C port (8.5)
+
+**Status:** seen once (2026-12-16, on a test image with 8.5's kernel), cause unknown · **Severity:** minor (the
+music stops until the adapter is plugged in again) · **Affects:** Pure Audio with a USB DAC or adapter on the Orange
+Pi 5 Plus's USB-C port; a USB-A port has not been tried with the same adapter yet
+
+During a listening session the sound stopped, and Pause then Play did not start it again. The adapter (the Realtek
+USB-to-optical one under AUD-3) had stopped getting work done on that port: the audio position stood still, its USB
+controller raised no more interrupts, and the kernel logged nothing. Unplugging the adapter for five seconds and
+plugging it back in started the music again. The kernel carries 7.0's isochronous recovery patches (0030–0037, AUD-3),
+so their missed-interval handling did not prevent it. 8.5's Pure Audio guide has the unplug step in its
+troubleshooting table.
 
 ---
 
@@ -633,10 +670,10 @@ Open vSwitch users do the same for `openvswitch`.
 
 ### SYS-6: The first boot accepts an empty password
 
-**Status:** root's half fixed in 8.0; open on 4.0 to 7.5, and on 8.0 for your own account · **Severity:** high if
-either question got an empty answer on 4.0 to 7.5, or your account's question on 8.0 (local privilege escalation:
+**Status:** root's half fixed in 8.0; open on 4.0 to 7.5, and on 8.0 and 8.5 for your own account · **Severity:** high if
+either question got an empty answer on 4.0 to 7.5, or your account's question on 8.0 and 8.5 (local privilege escalation:
 anyone or anything already on the board can become root); none if you typed both. No login over the network ·
-**Affects:** 4.0 to 7.5; 8.0 for your own account only, with a warning
+**Affects:** 4.0 to 7.5; 8.0 and 8.5 for your own account only, with a warning
 
 The image is built with Armbian's default root password, `1234`. The first boot asks for a new root password and then
 for your own account's, and it takes an empty answer to either:
@@ -793,14 +830,15 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 
 **Status:** supported from 6.5 (its own image, tested on one board) · **Severity:** informational
 
-The 6.5, 7.0, 7.5 and 8.0 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, two HDMI outputs, HDMI
+The 6.5, 7.0, 7.5, 8.0 and 8.5 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, two HDMI outputs, HDMI
 in, two M.2 slots) and were tested on one: on 6.5, 150 of 150 first-boot checks, 4K at 120 Hz on a 32-inch HDMI 2.1
 monitor, hardware video in mpv (measured) and the browsers (by eye), Wi-Fi and Bluetooth audio on an Intel AX210 card
 in the M.2 E-key slot; on 7.0, 164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which
 also resizes the card and took 50 s to reach the desktop); on 7.5, 167 of 167 after one restart (166 of 167 on the
 first boot, 31 s to the login screen while the card was resized); on 8.0, 171 of 171 on the very first boot and 172 of
 172 after Pro Updates, the first-click apps and a restart, with 4K at 120 Hz and Bluetooth audio to a WiiM on the same
-AX210 card (by ear).
+AX210 card (by ear); on 8.5, 170 of 171 on the very first boot (the card resize brought the desktop up 2.3 s past the
+check's 30 s limit) and ⟦RESTART_RESULT⟧ after a restart.
 
 **The fan** (7.0). The fan table was tuned by ear and thermometer on one board with one small 2-pin 5 V fan, which may
 have a cable rubbing on it: that fan does not turn below about 60 of 255 and needs a push to start at 75, so the driver
@@ -923,6 +961,29 @@ Supported means: nothing here is tested on a 5; reports from owners in [issues](
 We do not own a 5; if something is wrong there, report it and it will be looked at.
 
 ---
+
+## Fixed in 8.5
+
+- **Chrome and Chromium 160 decode video in software**
+  ([VID-12](#vid-12-chrome-and-chromium-160-will-decode-video-in-software-with-driver-500-80); video driver 5.5.0).
+  **On an 8.0 board:** download `rockchip-vaapi_5.5.0-1_arm64.deb` from the driver's
+  [v5.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0) and install it as its notes
+  say (8.0 holds the package, so add `--allow-change-held-packages`), then restart the browser. 8.0's `vgem` module
+  stays as it is.
+- **mpv's `--vo=dmabuf-wayland` showed 8-bit video out of order** (found 2026-12-13, after 8.0's release; video driver
+  5.5.0, and mpv `~pd6`, which hands the driver every picture it shows). VID-6 and VID-9 suggest that output for 4K60:
+  with 8-bit video (YouTube's VP9 is often 8-bit) mpv showed a picture or two from before, then caught up again, many
+  times a second. mpv's default output and 10-bit video were not affected. On the driver's picture-order test, 5.5.0
+  steps back 0 times, 5.0.0 158 times. **On an 8.0 board:** driver 5.5.0 (above) puts the pictures in order with 8.0's
+  mpv as well (checked 2026-12-16); until then, `RKVA_ZERO_COPY=0` in front of the mpv command.
+- **The Orange Pi 5 Plus's wired network could stop sending for up to two minutes** (found 2026-12-11, after 8.0's
+  release; kernel patch 0044). The two Ethernet ports (Realtek RTL8125, `r8169` driver) could stop transmitting for 5
+  to 110 seconds until the driver's watchdog reset the chip; in Pure Audio, reading the next tracks from an NFS share
+  stalled and the music stopped. The driver's transmit clean-up read a packet's descriptor before it could see that
+  the packet had been handed to the chip (a missing read barrier; mainline Linux had the same code at 7.1), took it for a
+  sent one and cleared it. On the test board the stock driver stalled in 11 of 98 large NFS reads; with 0044 none in
+  200, and none in an 8-hour run. The Orange Pi 5B's wired port uses another driver. **On an 8.0 board:** there is no
+  one-time fix; the 8.5 image has the patched kernel.
 
 ## Fixed in 8.0
 
