@@ -4,8 +4,8 @@ Plaid Pi (formerly Pi-Desktop) is a niche distro with a single maintainer, runni
 This file exists on purpose. We'd rather tell you what's rough than let you find out.
 
 Current as of **Plaid Pi Plus 8.5** (the Orange Pi 5 Plus KDE image, 2026-12-16: 170 of 171 first-boot checks on the
-very first boot (resizing the card brought the desktop up 2.3 s past the check's 30 s limit; the check after a
-restart was not run) and **Plaid Pi 6.0** (the
+very first boot, the desktop 2.3 s past the check's 30 s limit while the card was resized; the check after a restart
+was not run) and **Plaid Pi 6.0** (the
 Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 8.0, 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept where they
 still apply. The 2.0.x
 sections further down are the retired line's history and stay as they were.
@@ -282,7 +282,7 @@ older `gpu` renderer dropped as many frames of the AV1 version as the default re
 grain, so grain is not the cause here. An 8-bit AV1 4K60 video (3840x1600) played smoothly with `gpu-next` after the
 start (21 dropped, 16 of them in the first 5 s). Browsers were not measured with 10-bit AV1 at 4K60.
 
-**On 8.5** mpv (`~pd6`) has upstream pull request 18767: it holds back four hardware-decoded frames before the video
+**On 8.5,** mpv (`~pd6`) has upstream pull request 18767: it holds back four hardware-decoded frames before the video
 output. On the 5 Plus, 30 s of a 10-bit AV1 4K60 test clip (about 1,800 frames) with the default renderer dropped
 793 and 807 frames, against 1,388 and 1,391 with 8.0's mpv, and played at full speed instead of 0.87 times full speed (2026-12-10,
 with the test build `~pd5`, which has the same change; the user's video above was not measured again). That is still
@@ -634,7 +634,7 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
 
 ### AUD-4: Pure Audio stopped once with the USB adapter on the USB-C port (8.5)
 
-**Status:** seen once (2026-12-16, on a test image with 8.5's kernel), cause unknown · **Severity:** minor (the
+**Status:** seen once (2026-12-16, on the test image: 8.0 with 8.5's kernel and mpv), cause unknown · **Severity:** minor (the
 music stops until the adapter is plugged in again) · **Affects:** Pure Audio with a USB DAC or adapter on the Orange
 Pi 5 Plus's USB-C port; a USB-A port has not been tried with the same adapter yet
 
@@ -975,16 +975,16 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
 
 ## Fixed in 8.5
 
-- **Chrome and Chromium 160 decode video in software**
+- **Chrome and Chromium 160 would decode video in software**
   ([VID-12](#vid-12-chrome-and-chromium-160-will-decode-video-in-software-with-driver-500-80); video driver 5.5.0).
   **On an 8.0 board**, before Chrome 160 reaches you: download `rockchip-vaapi_5.5.0-1_arm64.deb` from the driver's
   [v5.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0), install it with
   `sudo apt install ./rockchip-vaapi_5.5.0-1_arm64.deb --allow-change-held-packages` (8.0 holds the package), then
-  restart the browser. Leave 8.0's `vgem` module as it is. 5.5.0 was tested on a test image (8.0 with 8.5's kernel and
+  restart the browser. Leave 8.0's `vgem` module as it is. 5.5.0 was tested on the test image (8.0 with 8.5's kernel and
   mpv); the upgrade itself has not been run on an 8.0 board.
 - **mpv's `--vo=dmabuf-wayland` showed 8-bit video out of order** (found 2026-12-13, after 8.0's release; video driver
   5.5.0, and mpv `~pd6`, which asks for every picture it shows and waits for it). mpv's default output and 10-bit
-  video were not affected. VID-6 and VID-9 suggest that output for 4K60: with 8-bit video (YouTube's VP9 is often
+  video were not affected, but VID-6 and VID-9 suggest `--vo=dmabuf-wayland` for 4K60: with 8-bit video (YouTube's VP9 is often
   8-bit) mpv showed a picture or two from before, then caught up again, many times a second. With a 4K60 HEVC clip
   (8-bit) that carries its picture number as a barcode: 74 steps backward in 6 s with driver 5.0.0 (2026-12-13), none
   with 5.5.0 on the test image. **On an 8.0 board:** driver 5.5.0 (above) puts the pictures in order with 8.0's mpv as
@@ -995,8 +995,8 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   measured) could stop transmitting for 5 to 110 seconds until the driver's watchdog reset the chip; in Pure Audio the
   phone page stopped answering while the next tracks were copied from an NFS share (the music already in memory
   played on). The driver's transmit clean-up could take a packet it had just handed to the chip for one already sent
-  and clear it: a read barrier, which makes the processor read the two values in the right order, was missing
-  (mainline Linux 7.1 has the same code). On the test board, in one boot (2026-12-11), the patched driver stalled in
+  and clear it: a read barrier, which makes the processor read two values in the right order, was missing
+  (mainline Linux 7.1 has the same code, without the barrier). On the test board, in one boot (2026-12-11), the patched driver stalled in
   none of 200 large NFS reads and the unmodified one in 3 of 40. Every 5 Plus image from 6.5 to 8.0 has the bug; the
   Orange Pi 5B's wired port uses another driver. **On an 8.0 board:** there is no one-time fix; the 8.5 image has the
   patched kernel.

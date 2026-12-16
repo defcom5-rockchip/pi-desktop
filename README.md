@@ -73,7 +73,7 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
   answering while the next tracks were copied from an NFS share (the music already in memory played on). The driver
   could take a packet it had just handed to the chip for one already sent and clear it, because a read barrier (it
   makes the processor read two values in the right order) was missing; kernel patch 0044 adds it. On the test board,
-  in one boot of the 8.0 kernel with 0044 (2026-12-11), the patched driver stalled in none of 200 large NFS reads and
+  in one boot (2026-12-11), the patched driver stalled in none of 200 large NFS reads and
   the unmodified one in 3 of 40 ([KNOWN-ISSUES](KNOWN-ISSUES.md#fixed-in-85)).
 - **An Orange Pi 5 Plus image (new in 6.5): KDE Plasma 6.6 on the open Panthor GPU driver.** The same video stack, the
   Plaid look on Plasma, Dolphin with the Network Drive and disc menus, 4K at 120 Hz on its first HDMI output; tested on one

@@ -10,8 +10,8 @@ the same commit as 8.0's; the recipe applies 41 patches, 0044 new). One image,
 `Plaid-Pi-Plus-8.5-orangepi5-plus.img.zst` (1,453,505,142 bytes, 1.35 GiB). The Orange Pi 5B and 5 stay on 6.0, whose
 image is being rebuilt.
 
-Checked: 155 of 155 checks of the image file (2026-12-16). The board tests below ran on a test image, 8.0 with 8.5's
-mpv and kernel ("the test image"). Compared with it, the release image has the same kernel, device trees, modules
+Checked: 155 of 155 checks of the image file (2026-12-16). Unless an item says otherwise, the board tests below ran
+on a test image, 8.0 with 8.5's kernel and mpv ("the test image"). Compared with it, the release image has the same kernel, device trees, modules
 and boot loader; apart from the video driver, Cinemosk's *Open a film* change, the Pure Audio guide and the 8.5
 names and notice, only Ubuntu's updates of 2026-12-14 to 2026-12-16 differ. The release image on an Orange Pi 5 Plus
 (2026-12-16): 170 of 171 first-boot checks on the very first boot; the miss is the desktop coming up 2.3 s past the
@@ -27,7 +27,7 @@ check's 30 s limit while the card was resized. The check after a restart was not
   path but was not tried. Details: the driver's
   [5.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0).
 - **mpv's `--vo=dmabuf-wayland` showed 8-bit video out of order** (found after 8.0's release). mpv's default output
-  and 10-bit video were not affected; VID-6 and VID-9 suggest that output for 4K60. With 8-bit video the driver gave
+  and 10-bit video were not affected, but VID-6 and VID-9 suggest `--vo=dmabuf-wayland` for 4K60. With 8-bit video the driver gave
   mpv the decoder's own buffer for a picture instead of a copy ("zero-copy"); mpv kept that buffer and showed later
   pictures through it, so a picture or two from before came back many times a second. Driver 5.5.0 gives the player
   a copy unless it asks for every picture it shows and waits for each; mpv `~pd6` does, so it keeps zero-copy. With
@@ -39,7 +39,7 @@ check's 30 s limit while the card was resized. The check after a restart was not
   transmitting for 5 to 110 seconds until the driver's watchdog reset the chip; in Pure Audio the phone page stopped
   answering while the next tracks were copied from an NFS share (the music already in memory played on). The
   driver's transmit clean-up could take a packet it had just handed to the chip for one already sent and clear it: a
-  read barrier, which makes the processor read the two values in the right order, was missing; 0044 adds it. On the
+  read barrier, which makes the processor read two values in the right order, was missing; 0044 adds it. On the
   test board, in one boot (2026-12-11), the patched driver stalled in none of 200 large NFS reads and the unmodified
   one in 3 of 40. Every 5 Plus image from 6.5 to 8.0 has the bug.
 
@@ -59,8 +59,8 @@ check's 30 s limit while the card was resized. The check after a restart was not
 - **Ubuntu's updates up to 2026-12-16**, 95 packages built from 29 source packages: libva (the VA-API library), the
   GCC 16 runtime, CUPS, GnuPG, binutils, Avahi, Pango, libheif, Perl, libgphoto2, dpkg, APT, setuptools, OpenLDAP, jq,
   DjVuLibre, xdg-desktop-portal, xdg-dbus-proxy, wget, tar, sudo, rust-coreutils, rsyslog, popt, patch, libXi, libgd,
-  libarchive and JPEG XL. Apart from these and the video driver, mpv and libmpv2, every package has the version 8.0
-  shipped.
+  libarchive and JPEG XL. Apart from these, the video driver, mpv, libmpv2 and the rebuilt kernel (8.0's version
+  number, now with 0044), every package has the version 8.0 shipped.
 
 ### Known
 - **New: Pure Audio stopped once with the USB adapter on the USB-C port (AUD-4).** During a listening session the
