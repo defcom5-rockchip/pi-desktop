@@ -15,7 +15,7 @@ on a test image, 8.0 with 8.5's kernel and mpv ("the test image"). Compared with
 and boot loader; apart from the video driver, Cinemosk's *Open a film* change, the Pure Audio guide and the 8.5
 names and notice, only Ubuntu's updates of 2026-12-14 to 2026-12-16 differ. The release image on an Orange Pi 5 Plus
 (2026-12-16): 170 of 171 first-boot checks on the very first boot; the miss is the desktop coming up 2.3 s past the
-check's 30 s limit while the card was resized. The check after a restart was not run.
+check's 30 s limit while the card was resized. After a restart: 171 of 171, the desktop up in 14.5 s.
 
 ### Fixed
 - **Chrome 160 would decode video in software (VID-12).** From version 160 (due on Chrome's stable channel

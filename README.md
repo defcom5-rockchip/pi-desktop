@@ -35,7 +35,7 @@ were checked on that board, and each says how. The 8.0 image was checked on an O
 171 first-boot checks on the very first boot, and 172 of 172 after Pro Updates, the first-click apps and a restart);
 items marked 8.0 were checked on that board, and each says how. The 8.5 image was checked on the same board
 (2026-12-16: 170 of 171 first-boot checks on the very first boot, when resizing the card brought the desktop up 2.3 s
-past the check's 30 s limit; the check after a restart was not run); items marked 8.5 were checked on that board, on
+past the check's 30 s limit, and 171 of 171 after a restart); items marked 8.5 were checked on that board, on
 the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says which.
 
 - **Pure Audio (new in 7.0): the 5 Plus as a quiet music player for a USB DAC that you run from a phone.** The Pure
