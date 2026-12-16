@@ -27,8 +27,9 @@ Pi 5 Plus (2026-12-16) 170 of 171 first-boot checks on the very first boot (resi
   picture; mpv kept showing that picture through it while the decoder had moved on, so a picture or two from before
   came back many times a second. Driver 5.5.0 copies each picture into the surface's own buffer unless the player
   shows that it fetches and waits for every picture; mpv `~pd6` does both for every picture it shows and keeps
-  zero-copy. Measured on the test image with a 4K60 HEVC clip that carries its picture number as a barcode, read
-  back from the buffer on screen: 74 steps backward in 6 s before; none with 5.5.0, with 8.5's mpv and with 8.0's.
+  zero-copy. With a 4K60 HEVC clip that carries its picture number as a barcode, read back from the buffer on
+  screen: 74 steps backward in 6 s with driver 5.0.0 (2026-12-13); none with 5.5.0 on the test image, with 8.5's mpv
+  and with 8.0's.
   mpv's default output (`gpu-next`) and 10-bit video were not affected.
 - **The Orange Pi 5 Plus's wired network could stop sending for up to two minutes** (found after 8.0's release;
   kernel patch 0044). The two Ethernet ports (Realtek RTL8125, `r8169` driver) could stop transmitting for 5 to 110
