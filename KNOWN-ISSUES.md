@@ -986,8 +986,8 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   5.5.0, and mpv `~pd6`, which asks for every picture it shows and waits for it). mpv's default output and 10-bit
   video were not affected, but VID-6 and VID-9 suggest `--vo=dmabuf-wayland` for 4K60: with 8-bit video (YouTube's VP9 is often
   8-bit) mpv showed a picture or two from before, then caught up again, many times a second. With a 4K60 HEVC clip
-  (8-bit) that carries its picture number as a barcode: 74 steps backward in 6 s with driver 5.0.0 (2026-12-13), none
-  with 5.5.0 on the test image. **On an 8.0 board:** driver 5.5.0 (above) puts the pictures in order with 8.0's mpv as
+  (8-bit) that carries its picture number as a barcode, on the test image (2026-12-16, composited, four aspect
+  changes): 158 steps backward in 6 s with driver 5.0.0 and 8.0's mpv, none with 5.5.0. **On an 8.0 board:** driver 5.5.0 (above) puts the pictures in order with 8.0's mpv as
   well (checked 2026-12-16 with 8.0's mpv on the test image). If you stay on 5.0.0, put `RKVA_ZERO_COPY=0` in front
   of the mpv command.
 - **The Orange Pi 5 Plus's wired network could stop sending for up to two minutes** (found 2026-12-10, cause found

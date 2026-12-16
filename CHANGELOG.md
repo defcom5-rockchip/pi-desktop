@@ -31,9 +31,9 @@ check's 30 s limit while the card was resized. The check after a restart was not
   mpv the decoder's own buffer for a picture instead of a copy ("zero-copy"); mpv kept that buffer and showed later
   pictures through it, so a picture or two from before came back many times a second. Driver 5.5.0 gives the player
   a copy unless it asks for every picture it shows and waits for each; mpv `~pd6` does, so it keeps zero-copy. With
-  a 4K60 HEVC clip (8-bit) that carries its picture number as a barcode, read back from the buffer on screen: 74
-  steps backward in 6 s with driver 5.0.0 (2026-12-13); none with 5.5.0 on the test image, with either 8.5's mpv or
-  8.0's.
+  a 4K60 HEVC clip (8-bit) that carries its picture number as a barcode, four aspect changes, then 6 s of the
+  composited screen read back on the test image (2026-12-16): 158 steps backward with driver 5.0.0 and 8.0's mpv;
+  none with 5.5.0, with either 8.5's mpv or 8.0's.
 - **The Orange Pi 5 Plus's wired network could stop sending for up to two minutes** (found 2026-12-10, after 8.0's
   release; kernel patch 0044). Its Ethernet ports (Realtek RTL8125, `r8169` driver; one was measured) could stop
   transmitting for 5 to 110 seconds until the driver's watchdog reset the chip; in Pure Audio the phone page stopped
@@ -64,7 +64,7 @@ check's 30 s limit while the card was resized. The check after a restart was not
 
 ### Known
 - **New: Pure Audio stopped once with the USB adapter on the USB-C port (AUD-4).** During a listening session the
-  sound stopped and Pause then Play did not start it again; the USB-C port's USB controller had stopped, and the
+  sound stopped and Pause then Play did not start it again; the USB-C port's USB controller raised no more interrupts, and the
   kernel logged nothing. If it happens: unplug the adapter, wait five seconds and plug it back in; that started the
   music again. Seen once, cause unknown; a USB-A port has not been tried with the same adapter yet.
 - **Newly listed: Cinemosk's *Open a film* plays a copied DVD folder without its menu (APP-3).** Use Cinemosk's
