@@ -376,8 +376,8 @@ the user's video above dropped 7-9 of about 1,200 frames with the script and 524
 runs, the 8.5-based test image with driver 6.0.0, whose 10-bit pictures through that output were fixed later: 9.0 has
 7.5.0). A 10-bit AV1 4K60 file that is not HDR is taken by the script too, being 4K; that case was not measured.
 
-**YouTube in mpv on 9.0:** yt-dlp is in the image (the nightly build, in `/usr/local/bin`, kept current by Pro
-Updates), and YouTube also needs Deno, which Pro Updates offers to install the first time its window opens. Open a
+**YouTube in mpv on 9.0:** yt-dlp is in the image (the nightly build, in `/usr/local/bin`; Pro Updates offers
+each new nightly when its window opens), and YouTube also needs Deno, which Pro Updates offers to install the first time its window opens. Open a
 link with `mpv 'URL'` (the link in place of `URL`), or with *Play link with mpv* in Chrome or Chromium. The script's
 test with a YouTube link asked for streams of up to 2160 lines, the height of a 4K screen; mpv then played the video's
 4K60 HDR10 AV1 stream and dropped 9 of about 1,200 frames in a 20 s run (2026-12-21, the 8.5-based test image, driver

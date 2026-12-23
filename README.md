@@ -100,7 +100,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   or title) and choose *Play link with mpv*, or right-click the page and choose *Play page with mpv*: the video opens
   in mpv's own window, and a video in a playlist brings the whole playlist. Plaid Pi's own extension and helper hand
   mpv one http or https address and nothing else. yt-dlp, which mpv uses for YouTube, is in the image as its nightly
-  build, kept current by Pro Updates. YouTube also needs Deno: before you play YouTube in mpv, open Pro Updates once
+  build; Pro Updates offers each new nightly when you open it. YouTube also needs Deno: before you play YouTube in mpv, open Pro Updates once
   and install Deno, which it offers, ticked. For Firefox the How-To recommends ff2mpv, which you install yourself.
   Checked by the maintainer in both browsers on a test image (8.5 with kernel patch 0045 and *Play with mpv* added,
   2026-12-21), with a YouTube playlist.
@@ -260,7 +260,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   stored readable by root only.
 - **Updates that cannot undo the work.** Ubuntu's security updates and the browsers' own repositories update daily
   by themselves; Pro Updates (2.0.0 on 9.0, 1.5.0 before) shows and applies the rest when you open it, and from 9.0
-  also keeps the image's yt-dlp nightly current and offers Deno, which yt-dlp needs for YouTube, checking each against
+  also offers each new yt-dlp nightly for the image's copy, and Deno, which yt-dlp needs for YouTube, checking each against
   the signature or the checksums Pro Updates pins. The kernel, device
   tree, bootloader, BSP and firmware packages are held and change only with Plaid Pi releases — otherwise
   Armbian's next release would replace the kernel and silently drop the patches. On 4.0 the daily automatic

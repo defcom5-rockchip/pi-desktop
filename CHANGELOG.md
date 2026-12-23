@@ -96,7 +96,7 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   place for both browsers and the helper started mpv for an https address only; the browsers were not started there.
 - **yt-dlp in the image, the nightly build** (`/usr/local/bin/yt-dlp`, 2026.12.18.232715, unmodified). mpv opens
   YouTube links through it. YouTube changes break older yt-dlp releases every few weeks, so Pro Updates 2.0.0 (below)
-  keeps it current. The build checks it with Pro Updates' own code and pins: the release's checksum list must carry a
+  offers each new nightly when you open it. The build checks it with Pro Updates' own code and pins: the release's checksum list must carry a
   good signature from the yt-dlp signing key that Pro Updates pins, the file must match it, and its version must be
   no older than Pro Updates' minimum; otherwise the image is not made. YouTube also needs Deno, which is not in the
   image: Pro Updates offers it.
