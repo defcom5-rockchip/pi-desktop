@@ -226,8 +226,9 @@ What the script costs:
 - To play a file with mpv's own renderer: `mpv --vo=gpu-next FILE`. Any `--vo=`, on the command line or in your
   `~/.config/mpv/mpv.conf`, wins over the script. To leave the script out of one run:
   `mpv --script-opts=pidesktop_fastvo-enable=no FILE`. To leave it out of every run, *Play with mpv*'s included
-  (which passes mpv no options), put the line `enable=no` in `~/.config/mpv/script-opts/pidesktop_fastvo.conf` (not
-  tried that way).
+  (which passes mpv no `--vo` or `--script-opts`), run
+  `mkdir -p ~/.config/mpv/script-opts && echo enable=no > ~/.config/mpv/script-opts/pidesktop_fastvo.conf`
+  once (not tried that way).
 
 **What we got wrong:** the 8.0 and 8.5 README said a 10-bit 4K60 VP9 video "plays smoothly" with
 `--vo=dmabuf-wayland`, and VID-6 and VID-9 suggested that output for 10-bit 4K60. That came from counting frames, not
