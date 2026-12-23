@@ -68,8 +68,8 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   (SYS-7).
 - **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, found after 8.5's release while testing a user's
   report and in a review of the driver's code; 7.5.0 contains both; measured on the 8.5-based test image, 2026-12-21
-  and 2026-12-22). 10-bit video at a width that is not a multiple of 4, or at an odd height (YouTube's 480p HDR VP9
-  stream is 854×480), made the kernel log a line for every picture (seen with 8.5's driver, 5.5.0); such pictures are
+  and 2026-12-22). 10-bit video at a width that is not a multiple of 4 (YouTube's 480p HDR VP9 stream is
+  854×480), or at an odd height, made the kernel log a line for every picture (seen with 8.5's driver, 5.5.0); such pictures are
   now repacked on the CPU. 6.0.0 also checks the RGA engine's 10-bit output against the CPU's before it trusts it:
   with an RGA library that lacks the engine's 10-bit mode, as some other systems have, 10-bit pictures were green and
   purple (reproduced with 5.5.0 and librga 1.10.3; the image's own librga is not affected). The faults below were
