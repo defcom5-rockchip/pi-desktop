@@ -224,7 +224,9 @@ What the script costs:
   Blu-rays and films at 24 fps, and Cinemosk works for them as before.
 - To play a file with mpv's own renderer: `mpv --vo=gpu-next FILE`. Any `--vo=`, on the command line or in your
   `~/.config/mpv/mpv.conf`, wins over the script. To leave the script out of one run:
-  `mpv --script-opts=pidesktop_fastvo-enable=no FILE`.
+  `mpv --script-opts=pidesktop_fastvo-enable=no FILE`. To leave it out of every run, *Play with mpv*'s included
+  (which passes mpv no options), put the line `enable=no` in `~/.config/mpv/script-opts/pidesktop_fastvo.conf` (not
+  tried that way).
 
 **What we got wrong:** the 8.0 and 8.5 README said `--vo=dmabuf-wayland` "plays smoothly" a 10-bit 4K60 VP9 video,
 and VID-6 and VID-9 suggested that output for 10-bit 4K60. That came from counting frames, not from watching.
@@ -384,14 +386,19 @@ mpv --ytdl-format='bestvideo[height<=?2160]+bestaudio/best' 'URL'
 To make that the choice of every mpv window, *Play with mpv*'s included, put the line
 `ytdl-format=bestvideo[height<=?2160]+bestaudio/best` in `~/.config/mpv/mpv.conf` (not tried that way).
 
-**On 8.0 and 8.5** a 10-bit AV1 file on disk has no way round this: `--vo=dmabuf-wayland` drops fewer frames than the
-default renderer, but still about one in six (8.0's mpv). For a 10-bit 4K60 YouTube video, the advice was to ask mpv
-for the VP9 version and let the desktop draw it. With those images' video driver, 10-bit video through
-`--vo=dmabuf-wayland` flickers where the picture moves (VID-6, What we got wrong), so install driver 7.5.0 first
-([Fixed in 9.0](#fixed-in-90)). mpv opens YouTube links through yt-dlp, which is not on those images; install it first
-(`sudo apt update && sudo apt install yt-dlp`). Put the video's link inside the single quotes, in place of `URL`. On
-the video above this picks the 4K60 HDR10 VP9 stream (format 337); a video with no VP9 stream up to 2160 lines gets
-its best stream up to 2160 lines instead, usually AV1.
+**On 8.0** a 10-bit AV1 file on disk has no way round this: `--vo=dmabuf-wayland` drops fewer frames than the
+default renderer, but still about one in six (8.0's mpv). **On 8.5** the way round is driver 7.5.0 with 9.0's mpv
+script added by hand ([Fixed in 9.0](#fixed-in-90)); 8.5 has 9.0's mpv, but that was not tried on an 8.5 board.
+
+For a 10-bit 4K60 YouTube video on 8.0 and 8.5, the advice was to ask mpv for the VP9 version and let the desktop
+draw it. With those images' video driver, 10-bit video through `--vo=dmabuf-wayland` flickers where the picture moves
+(VID-6, What we got wrong), so install driver 7.5.0 first ([Fixed in 9.0](#fixed-in-90)). mpv opens YouTube links
+through yt-dlp, which is not on those images. Ubuntu's yt-dlp (`sudo apt install yt-dlp`, version 2026.03.17) can be
+too old for YouTube, and YouTube also needs Deno, which Ubuntu's archive does not have. For YouTube in mpv, 9.0 is
+the way: it has the yt-dlp nightly, and its Pro Updates keeps yt-dlp current and installs Deno (above). Getting a
+current yt-dlp and Deno onto an 8.0 or 8.5 board was not tried. With a yt-dlp that works, put the video's link inside
+the single quotes, in place of `URL`. On the video above this picks the 4K60 HDR10 VP9 stream (format 337); a video
+with no VP9 stream up to 2160 lines gets its best stream up to 2160 lines instead, usually AV1.
 
 ```bash
 mpv --vo=dmabuf-wayland --ytdl-format="bv*[vcodec~='^vp0?9'][height<=2160][protocol=https]+ba/bv*[height<=2160]+ba/b" 'URL'
@@ -1126,11 +1133,14 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   driver file, and GStreamer was not run (the driver's
   [KI-34](https://github.com/defcom5-rockchip/rockchip-vaapi/blob/v7.5.0/KNOWN-ISSUES.md#ki-34-mpv---vodmabuf-wayland--10-bit-pictures-show-two-frames-at-once-under-kde-plasma-a-copy-into-a-buffer-the-compositor-still-reads--fixed-in-v750)).
   **On an 8.5 board:** play 10-bit video with mpv's default output (without `--vo=dmabuf-wayland`), or install driver
-  7.5.0: download `rockchip-vaapi_7.5.0-1_arm64.deb` from the driver's
+  7.5.0: download `rockchip-vaapi_7.5.0-1_arm64.deb` and `SHA256SUMS` from the driver's
   [v7.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0), then, in the folder you
-  saved it to, `sudo apt install ./rockchip-vaapi_7.5.0-1_arm64.deb --allow-change-held-packages` (8.5 holds the
-  package), and restart mpv and the browsers. Leave 8.5's `vgem` module as it is. 7.5.0 was tested on the 9.0 test image
-  (8.5's kernel with patch 0045, 8.5's mpv and Mesa); the upgrade itself has not been run on an 8.5 board.
+  saved them to, check the package with `sha256sum -c SHA256SUMS` (it prints `rockchip-vaapi_7.5.0-1_arm64.deb: OK`;
+  the package's sha256 begins `332c7899`), install it with
+  `sudo apt install ./rockchip-vaapi_7.5.0-1_arm64.deb --allow-change-held-packages` (8.5 holds the package), and
+  restart mpv and the browsers. Nothing else is needed: 8.5 already loads the `vgem` module the driver's notes
+  mention. 7.5.0's code was tested on the 9.0 test image, which has 8.5's mpv and Mesa and 8.5's kernel with patch
+  0045; installing the package on an 8.5 board has not been tried.
 - **mpv dropped close to half the frames of HDR video at 60 fps and of the heaviest 4K60 scenes on the 5 Plus**
   ([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom),
   [VID-9](#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv); an mpv script in the KDE edition). From 9.0 mpv plays
@@ -1138,9 +1148,12 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   mpv's picture settings and Cinemosk's choices do not apply to those videos) and how to turn it off. **On an 8.5
   board:** after driver 7.5.0 (above), the script can be added by hand: download
   [`pidesktop-fastvo.lua`](https://raw.githubusercontent.com/defcom5-rockchip/pi-desktop-recipe/inputs-9.0/userpatches/overlay/pidesktop/etc/mpv/scripts/pidesktop-fastvo.lua)
-  from the 9.0 recipe, then, in that folder,
-  `sudo install -Dm0644 pidesktop-fastvo.lua /etc/mpv/scripts/pidesktop-fastvo.lua`. 8.5 has the same mpv, but this
-  was not tried on an 8.5 board; with 6.0.0 and 7.0.0 (measured), and by its source with 5.5.0, the script's 10-bit
+  from the 9.0 recipe (right-click the link, *Save Link As*), then, in the folder you saved it to,
+  `sudo install -Dm0644 pidesktop-fastvo.lua /etc/mpv/scripts/pidesktop-fastvo.lua`. To take it out again:
+  `sudo rm /etc/mpv/scripts/pidesktop-fastvo.lua`. To keep it but leave it out of every mpv window, *Play with mpv*'s
+  included (which passes mpv no options): the line `enable=no` in `~/.config/mpv/script-opts/pidesktop_fastvo.conf`
+  (not tried that way); for one run, VID-6 has the switch. 8.5 has the same mpv, but none of this was tried on an 8.5
+  board; with 6.0.0 and 7.0.0 (measured), and by its source with 5.5.0, the script's 10-bit
   pictures flicker (above).
 - **Every board written from the same image had the same machine ID**
   ([SYS-7](#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)): from 9.0 each board makes
