@@ -93,7 +93,7 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   does not ship it (its licence adds a restriction on use). Checked on an Orange Pi 5 Plus with 1.5.0 on the 8.5-based
   test image (2026-12-21): the maintainer played videos from both browsers' menus and went to the next video of a
   YouTube playlist; the helper's own test passes its 33 cases. On the test image's first boot the files were in
-  place for both browsers and the helper started mpv for an https address only; the browsers were not started there.
+  place for both browsers and the helper started mpv when given an https address; the browsers were not started there.
 - **yt-dlp in the image, the nightly build** (`/usr/local/bin/yt-dlp`, 2026.12.18.232715, unmodified). mpv opens
   YouTube links through it. YouTube changes break older yt-dlp releases every few weeks, so Pro Updates 2.0.0 (below)
   offers each new nightly when you open it. The build checks it with Pro Updates' own code and pins: the release's checksum list must carry a
@@ -136,7 +136,7 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   YouTube), and 4K and HDR video through KDE's video path. The image notice (`/usr/share/doc/pi-desktop/copyright`)
   lists the mpv script, yt-dlp and *Play with mpv*.
 - **Ubuntu's updates up to 2026-12-23**, 30 packages built from 8 source packages: curl, Samba's libraries and tools,
-  Perl, Kerberos, `passwd`, libcaca, liberror-perl and linux-libc-dev (the kernel headers programs build against; the
+  Perl, Kerberos, shadow (`passwd`, `login.defs`), libcaca, liberror-perl and linux-libc-dev (the kernel headers programs build against; the
   kernel itself is unchanged). Apart from these, the video driver, Pro Updates and the rebuilt kernel (8.5's version
   number, now with 0045), every package has the version 8.5 shipped.
 - Mesa stays at Ubuntu's 26.2.4: Ubuntu has no Mesa 26.3 for 26.04, and a new Mesa series under the desktop, mpv and
@@ -147,7 +147,7 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   debanding and tone-mapping settings, and Cinemosk's choices, do not apply to it, and the GPU has little to spare.
   KDE's HDR setting is off on the image, so KDE shows HDR video tone-mapped to standard range (SDR); HDR output was not
   tried. `mpv --vo=gpu-next FILE`, or
-  `mpv --script-opts=pidesktop_fastvo-enable=no FILE`, plays a file the way 8.5 did.
+  `mpv --script-opts=pidesktop_fastvo-enable=no FILE`, plays a file with mpv's own renderer, as 8.5 did.
 - **Boards set up from 8.0 or 8.5 keep their shared machine ID (SYS-7)** for now; a tested way to give such a
   board its own ID follows in an update.
 - **YouTube in mpv needs Deno**, which is not in the image: Pro Updates offers it, ticked, the first time its window
@@ -157,7 +157,9 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
 - Firefox still drops frames in the heaviest 4K60 AV1 scenes (VID-11); not measured again on 9.0.
 - As in 8.5: Pure Audio stopped once with the USB adapter on the USB-C port (AUD-4; a USB-A port has not been tried
   yet); to start the 5 Plus after Shut down, switch its power off and on; Wi-Fi and Ethernet on the same network can
-  leave the wired port without routes (NET-3), seen once, under investigation.
+  leave the wired port without routes (NET-3), seen once, under investigation; the first boot accepts an empty
+  password for your own account (SYS-6); in Pure Audio, Select all at the top of a share picks nothing, so open an
+  album first (AUD-3); installing to the 5 Plus's eMMC is untested (HW-2).
 
 ## 8.5 — 2026-12-16
 
