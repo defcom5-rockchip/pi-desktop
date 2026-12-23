@@ -34,8 +34,10 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   image (2026-12-23), on an 81-minute 10-bit VP9 HDR10 4K60 file (shown as SDR, KDE's HDR setting off): no flicker with plain `--vo=dmabuf-wayland` and
   7.5.0's code loaded from a RAM disk, nor with the mpv script, nor later with 7.5.0's own driver file, where 7.0.0
   had flickered the day before. 10-bit HEVC and AV1 were measured, not watched. mpv's default output
-  and Firefox were not affected; 8.0's and 8.5's drivers, 5.0.0 and 5.5.0, make the same copy (read in their source, not run). Firefox 162
-  and Chrome 159 ran on builds of the fix (no mixed picture), not on 7.5.0's own driver file; Chromium was not run.
+  and Firefox were not affected; 8.0's and 8.5's drivers, 5.0.0 and 5.5.0, make the same copy (read in their source, not run). 7.5.0 makes the
+  copy into Firefox's pictures wait too (a precaution: Firefox never showed a mixed picture); Chrome's and Chromium's
+  keep 7.0.0's copy. Firefox 162, and Chrome 159 on the builds that leave its pictures out, ran on builds of the fix
+  (no mixed picture), not on 7.5.0's own driver file; Chromium was not run.
   Details: the
   driver's [7.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0) and KNOWN-ISSUES,
   Fixed in 9.0.
