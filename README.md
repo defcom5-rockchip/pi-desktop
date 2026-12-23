@@ -100,9 +100,10 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   or title) and choose *Play link with mpv*, or right-click the page and choose *Play page with mpv*: the video opens
   in mpv's own window, and a video in a playlist brings the whole playlist. Plaid Pi's own extension and helper hand
   mpv one http or https address and nothing else. yt-dlp, which mpv uses for YouTube, is in the image as its nightly
-  build, kept current by Pro Updates; YouTube also needs Deno, which Pro Updates offers to install. For Firefox the
-  How-To recommends ff2mpv, which you install yourself. Checked by the maintainer in both browsers on a test image
-  (8.5 with kernel patch 0045 and *Play with mpv* added, 2026-12-21), with a YouTube playlist.
+  build, kept current by Pro Updates. YouTube also needs Deno: before you play YouTube in mpv, open Pro Updates once
+  and install Deno, which it offers, ticked. For Firefox the How-To recommends ff2mpv, which you install yourself.
+  Checked by the maintainer in both browsers on a test image (8.5 with kernel patch 0045 and *Play with mpv* added,
+  2026-12-21), with a YouTube playlist.
 - **An Orange Pi 5 Plus image (new in 6.5): KDE Plasma 6.6 on the open Panthor GPU driver.** The same video stack, the
   Plaid look on Plasma, Dolphin with the Network Drive and disc menus, 4K at 120 Hz on its first HDMI output; tested on one
   5 Plus here (what was not: [KNOWN-ISSUES HW-2](KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested)).

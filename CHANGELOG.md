@@ -131,10 +131,10 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
 - **The KDE How-To** on the desktop has two new paragraphs: *Play with mpv* (with ff2mpv for Firefox and Deno for
   YouTube), and 4K and HDR video through KDE's video path. The image notice (`/usr/share/doc/pi-desktop/copyright`)
   lists the mpv script, yt-dlp and *Play with mpv*.
-- **Ubuntu's updates up to 2026-12-23**, 30 packages built from 8 source packages:
-  among them curl, Samba's client libraries, Perl, Kerberos, `passwd`, libcaca, liberror-perl and the kernel headers
-  package. Apart from these, the video driver, Pro Updates and the rebuilt
-  kernel (8.5's version number, now with 0045), every package has the version 8.5 shipped.
+- **Ubuntu's updates up to 2026-12-23**, 30 packages built from 8 source packages: curl, Samba's libraries and tools,
+  Perl, Kerberos, `passwd`, libcaca, liberror-perl and linux-libc-dev (the kernel headers programs build against; the
+  kernel itself is unchanged). Apart from these, the video driver, Pro Updates and the rebuilt kernel (8.5's version
+  number, now with 0045), every package has the version 8.5 shipped.
 - Mesa stays at Ubuntu's 26.2.4: Ubuntu has no Mesa 26.3 for 26.04, and a new Mesa series under the desktop, mpv and
   the browsers needs the full GPU tests first.
 

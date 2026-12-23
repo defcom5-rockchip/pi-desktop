@@ -117,8 +117,9 @@ Chromium and Chrome both played a 10-bit HDR VP9 4K60 file on the video engine w
 ### VID-6: 10-bit 4K60 in mpv leaves little GPU headroom
 
 **Status:** measured on the Orange Pi 5B images 2026-10-09 (5.0, mpv `0.41.0-2ubuntu4+pd1`) and 2026-10-24 (6.0), and
-on the 5 Plus on 2026-12-09 (8.0), 2026-12-21 (the 8.5-based test image) and 2026-12-22 and 2026-12-23 (the 9.0 test
-image), below; on the 5 Plus worked around from 9.0, whose mpv script plays 4K and HDR video above 30 fps through the
+on the 5 Plus on 2026-12-09 (8.0), 2026-12-21 (the 8.5-based test image: 8.5 with kernel patch 0045) and 2026-12-22
+and 2026-12-23 (the 9.0 test image: 9.0 with driver 7.0.0, 7.5.0's code and the script loaded for the tests), below;
+on the 5 Plus worked around from 9.0, whose mpv script plays 4K and HDR video above 30 fps through the
 desktop · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B images; on the 5
 Plus, with mpv's default renderer (`gpu-next`), HDR video above 30 fps at any size, full screen, and the heaviest 4K60
 scenes: by default up to 8.5; on 9.0 only with `--vo=gpu-next`. On 4.0, mpv plays 10-bit through copy-back, which runs
@@ -178,9 +179,9 @@ to draw, yet the heaviest stretch of an 8-bit AV1 4K60 video still dropped 214 t
 `/etc/mpv/scripts/pidesktop-fastvo.lua`, plays a file with `--vo=dmabuf-wayland` and mpv's decoder queue
 (`--vd-queue-enable=yes --vd-queue-max-samples=8`) when all of these hold: mpv runs in KDE on Wayland, no output was
 chosen (no `--vo` on the command line or in your mpv.conf), hardware decoding is on and the video engine decodes the
-codec, the video runs above 30 frames a second, and it is 4K (from 3840×1600, known before the file
-starts) or HDR (PQ or HLG, known from its first picture, so an HDR video below 4K switches output once as it starts).
-mpv's terminal then says "zero-copy output". If hardware decoding does not start, the script goes back to the default
+codec, the video runs above 30 frames a second, and it is 4K (from 3840×1600, known before the file starts) or HDR
+(PQ or HLG, known from its first picture, so an HDR video below 4K switches output once as it starts). mpv's terminal
+then says "zero-copy output". If hardware decoding does not start, the script goes back to the default
 renderer, which shows software-decoded pictures.
 
 Dropped frames of about 1,200 in 20 s runs on the 4K@120 output (2026-12-21, the 8.5-based test image with driver
@@ -228,8 +229,9 @@ What the script costs:
   (which passes mpv no options), put the line `enable=no` in `~/.config/mpv/script-opts/pidesktop_fastvo.conf` (not
   tried that way).
 
-**What we got wrong:** the 8.0 and 8.5 README said `--vo=dmabuf-wayland` "plays smoothly" a 10-bit 4K60 VP9 video,
-and VID-6 and VID-9 suggested that output for 10-bit 4K60. That came from counting frames, not from watching.
+**What we got wrong:** the 8.0 and 8.5 README said a 10-bit 4K60 VP9 video "plays smoothly" with
+`--vo=dmabuf-wayland`, and VID-6 and VID-9 suggested that output for 10-bit 4K60. That came from counting frames, not
+from watching.
 Watched on 2026-12-22 (the 9.0 test image), 10-bit video through that output flickered on the right side and at the
 bottom, where the picture moved, with drivers 6.0.0 and 7.0.0. 8.5's driver, 5.5.0, makes the same copy (read in its
 source; not run). On an 8.5 board, play 10-bit video with mpv's default output, or install driver 7.5.0
@@ -1125,12 +1127,12 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   samples of a 10-bit VP9 HDR10 4K60 clip (16 to 37 % with 6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1;
   with 7.5.0 none, in every codec and setting tried. Watched by the maintainer on the 9.0 test image (2026-12-23), on
   an 81-minute 10-bit VP9 HDR10 4K60 file: no flicker with plain `--vo=dmabuf-wayland` and 7.5.0's code loaded from a
-  RAM disk (mpv counted 0 frames dropped by the decoder, 5 by the output), with the mpv script (0 and 11), and later
-  with 7.5.0's own driver file, where 7.0.0 had flickered the day before. 10-bit HEVC and AV1 were measured, not
-  watched. For Chrome's buffers the driver keeps the earlier copy,
-  without the wait: with 7.0.0 Chrome showed a mixed picture only in a few samples at a test clip's loop point (2 of 4
-  runs), and none in 7 runs on builds of the fix that leave Chrome's surfaces out; no browser ran on 7.5.0's own
-  driver file, and GStreamer was not run (the driver's
+  RAM disk (mpv counted 0 frames dropped by the decoder, 5 by the output; how long each test ran was not recorded),
+  with the mpv script (0 and 11), and later with 7.5.0's own driver file, where 7.0.0 had flickered the day before.
+  10-bit HEVC and AV1 were measured, not watched. For Chrome's buffers the driver keeps the earlier copy, without the
+  wait: with 7.0.0 Chrome showed a mixed picture only in a few samples at a test clip's loop point (2 of 4 runs), and
+  none in 7 runs on builds of the fix that leave Chrome's surfaces out; no browser ran on 7.5.0's own driver file,
+  and GStreamer was not run (the driver's
   [KI-34](https://github.com/defcom5-rockchip/rockchip-vaapi/blob/v7.5.0/KNOWN-ISSUES.md#ki-34-mpv---vodmabuf-wayland--10-bit-pictures-show-two-frames-at-once-under-kde-plasma-a-copy-into-a-buffer-the-compositor-still-reads--fixed-in-v750)).
   **On an 8.5 board:** play 10-bit video with mpv's default output (without `--vo=dmabuf-wayland`), or install driver
   7.5.0: download `rockchip-vaapi_7.5.0-1_arm64.deb` and `SHA256SUMS` from the driver's
@@ -1153,21 +1155,19 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   `sudo rm /etc/mpv/scripts/pidesktop-fastvo.lua`. To keep it but leave it out of every mpv window, *Play with mpv*'s
   included (which passes mpv no options): the line `enable=no` in `~/.config/mpv/script-opts/pidesktop_fastvo.conf`
   (not tried that way); for one run, VID-6 has the switch. 8.5 has the same mpv, but none of this was tried on an 8.5
-  board; with 6.0.0 and 7.0.0 (measured), and by its source with 5.5.0, the script's 10-bit
-  pictures flicker (above).
+  board; with 6.0.0 and 7.0.0 (measured), and by its source with 5.5.0, the script's 10-bit pictures flicker (above).
 - **Every board written from the same image had the same machine ID**
   ([SYS-7](#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)): from 9.0 each board makes
   its own at its first boot. **On a board set up from an earlier image:** see SYS-7.
 - **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, both contained in 7.5.0; found after 8.5's release,
   while testing a user's report and in a review of the driver's code; measured on the 8.5-based test image, 2026-12-21
   and 2026-12-22). 10-bit video at a width that is not a multiple of 4, or at an odd height (YouTube's 480p HDR VP9
-  stream is 854×480), made the kernel log a line for every picture,
-  although the picture was right (seen with 8.5's driver, 5.5.0); such pictures are now repacked on the CPU. The
-  faults below were measured with 6.0.0; 5.5.0 was not run for them. VP9 pictures of odd width or height lost their last
-  row of colour samples and the last colour sample of each row. A 10-bit VP9 clip at 1434×806 ended FFmpeg with a
-  segmentation fault in 13 of 30 runs; it now plays to its end, though its picture is still not right at that width.
-  AV1 streams with order hints switched off (rare) did not decode. The driver also checks what a program hands it
-  before using it. Details: the driver's
+  stream is 854×480), made the kernel log a line for every picture, although the picture was right (seen with 8.5's
+  driver, 5.5.0); such pictures are now repacked on the CPU. The faults below were measured with 6.0.0; 5.5.0 was not
+  run for them. VP9 pictures of odd width or height lost their last row of colour samples and the last colour sample
+  of each row. A 10-bit VP9 clip at 1434×806 ended FFmpeg with a segmentation fault in 13 of 30 runs; it now plays to
+  its end, though its picture is still not right at that width. AV1 streams with order hints switched off (rare) did
+  not decode. The driver also checks what a program hands it before using it. Details: the driver's
   [6.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v6.0.0) and
   [7.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.0.0) notes. **On an 8.5 board:** driver
   7.5.0, as in the first item.
@@ -1183,7 +1183,8 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   mpv); the upgrade itself has not been run on an 8.0 board.
 - **mpv's `--vo=dmabuf-wayland` showed 8-bit video out of order** (found 2026-12-13, after 8.0's release; video driver
   5.5.0, and mpv `~pd6`, which asks for every picture it shows and waits for it). mpv's default output and 10-bit
-  video were not affected, but VID-6 and VID-9 suggest `--vo=dmabuf-wayland` for 4K60: with 8-bit video (YouTube's VP9 is often
+  video were not affected, but VID-6 and VID-9 suggested `--vo=dmabuf-wayland` for 4K60 (10-bit had another fault,
+  [Fixed in 9.0](#fixed-in-90)): with 8-bit video (YouTube's VP9 is often
   8-bit) mpv showed a picture or two from before, then caught up again, many times a second. With a 4K60 HEVC clip
   (8-bit) that carries its picture number as a barcode, on the test image (2026-12-16, composited, four aspect
   changes): 158 steps backward in 6 s with driver 5.0.0 and 8.0's mpv, none with 5.5.0. **On an 8.0 board:** driver 5.5.0 (above) puts the pictures in order with 8.0's mpv as
