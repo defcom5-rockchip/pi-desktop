@@ -1132,10 +1132,12 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   an 81-minute 10-bit VP9 HDR10 4K60 file (shown as SDR, KDE's HDR setting off): no flicker with plain `--vo=dmabuf-wayland` and 7.5.0's code loaded from a
   RAM disk (mpv counted 0 frames dropped by the decoder, 5 by the output; how long each test ran was not recorded),
   with the mpv script (0 and 11), and later with 7.5.0's own driver file, where 7.0.0 had flickered the day before.
-  10-bit HEVC and AV1 were measured, not watched. For Chrome's buffers the driver keeps the earlier copy, without the
-  wait: with 7.0.0 Chrome showed a mixed picture only in a few samples at a test clip's loop point (2 of 4 runs), and
-  none in 7 runs on builds of the fix that leave Chrome's surfaces out; no browser ran on 7.5.0's own driver file,
-  and GStreamer was not run (the driver's
+  10-bit HEVC and AV1 were measured, not watched. 7.5.0 makes the copy into Firefox's
+  pictures wait too. For Chrome's and Chromium's buffers (exported before their first decode) the driver keeps the
+  earlier copy, without the wait: with 7.0.0 Chrome showed a mixed picture only in a few samples at a test clip's loop
+  point (2 of 4 runs), and none in 7 runs on builds of the fix that leave Chrome's surfaces out; Firefox 162 on builds
+  of the fix showed no mixed picture and about the same drops as 7.0.0. No browser ran on 7.5.0's own driver file,
+  and Chromium and GStreamer were not run (the driver's
   [KI-34](https://github.com/defcom5-rockchip/rockchip-vaapi/blob/v7.5.0/KNOWN-ISSUES.md#ki-34-mpv---vodmabuf-wayland--10-bit-pictures-show-two-frames-at-once-under-kde-plasma-a-copy-into-a-buffer-the-compositor-still-reads--fixed-in-v750)).
   **On an 8.5 board:** play 10-bit video with mpv's default output (without `--vo=dmabuf-wayland`), or install driver
   7.5.0: download `rockchip-vaapi_7.5.0-1_arm64.deb` and `SHA256SUMS` from the driver's
