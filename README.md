@@ -205,8 +205,9 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   renderer drops close to half the frames of HDR video at 60 fps; from 9.0 an mpv script plays 4K and HDR video above
   30 fps through KDE instead (HDR shown as SDR; above, and [KNOWN-ISSUES
   VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). What we got wrong: up to 8.5 this item
-  said `--vo=dmabuf-wayland` plays a 10-bit 4K60 VP9 video smoothly. That was a frame count; watched, 10-bit video
-  through that output flickered until driver 7.5.0 (VID-6).
+  said `--vo=dmabuf-wayland` plays a 10-bit 4K60 VP9 video smoothly. That was a frame count;
+  watched with drivers 6.0.0 and 7.0.0, 10-bit video through that output flickered (8.5's driver, 5.5.0, makes the
+  same copy: read in its source, not run); driver 7.5.0 fixes it (VID-6).
 - **Netflix and Prime Video in the browsers (new in 6.0).** Install Google Chrome with one click; Chromium and Firefox
   then use Chrome's Widevine module too, so keep Chrome installed (nothing is copied; it stays Google's install).
   Checked on the 6.0 test builds: Netflix plays in Chrome, Chromium and Firefox, Prime Video in Firefox and Chrome, and
