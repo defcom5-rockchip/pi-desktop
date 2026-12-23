@@ -381,7 +381,7 @@ runs, the 8.5-based test image with driver 6.0.0, whose 10-bit pictures through 
 each new nightly when its window opens), and YouTube also needs Deno, which Pro Updates offers to install the first time its window opens. Open a
 link with `mpv 'URL'` (the link in place of `URL`), or with *Play link with mpv* in Chrome or Chromium. The script's
 test with a YouTube link asked for streams of up to 2160 lines, the height of a 4K screen; mpv then played the video's
-4K60 HDR10 AV1 stream and dropped 9 frames (how long it ran was not recorded; 2026-12-21, the 8.5-based test image, driver
+4K60 HDR10 AV1 stream and dropped 9 of about 1,200 frames in a 20 s run, all at the start (2026-12-21, the 8.5-based test image, driver
 6.0.0; counted, not watched):
 
 ```bash
@@ -399,7 +399,8 @@ For a 10-bit 4K60 YouTube video on 8.0 and 8.5, the advice was to ask mpv for th
 draw it, with the command below. That advice is superseded: with those images' video driver, 10-bit video through
 `--vo=dmabuf-wayland` flickers where the picture moves (VID-6, What we got wrong), and YouTube in mpv needs a current
 yt-dlp and Deno, which those images lack (Ubuntu's yt-dlp, 2026.03.17, can be too old for YouTube, and Ubuntu's
-archive has no Deno; getting both onto an 8.0 or 8.5 board was not tried). 9.0 has both (above). Kept for reference:
+archive has no Deno; getting both onto an 8.0 or 8.5 board was not tried). 9.0 has the yt-dlp nightly, and its Pro
+Updates offers Deno (above). Kept for reference:
 with the video's link in place of `URL`, the command picks the 4K60 HDR10 VP9 stream of the video above (format 337),
 and for a video with no VP9 stream up to 2160 lines its best stream up to 2160 lines, usually AV1.
 
