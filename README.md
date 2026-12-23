@@ -261,7 +261,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   stored readable by root only.
 - **Updates that cannot undo the work.** Ubuntu's security updates and the browsers' own repositories update daily
   by themselves; Pro Updates (2.0.0 on 9.0, 1.5.0 before) shows and applies the rest when you open it, and from 9.0
-  also offers each new yt-dlp nightly for the image's copy, and Deno, which yt-dlp needs for YouTube, checking each against
+  also offers each new yt-dlp nightly, and Deno, which yt-dlp needs for YouTube, checking each against
   the signature or the checksums Pro Updates pins. The kernel, device
   tree, bootloader, BSP and firmware packages are held and change only with Plaid Pi releases — otherwise
   Armbian's next release would replace the kernel and silently drop the patches. On 4.0 the daily automatic

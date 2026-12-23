@@ -209,7 +209,7 @@ off), a 10-bit HDR10 VP9 4K60 clip dropped 4 of about 1,200 frames at 60 Hz and 
 runs, some with other settings; `gpu-next` on 7.0.0, its HDR pass costs the same with every driver). Watched by the
 maintainer the same day on the 9.0 test image, with 7.5.0's code and the script, on an 81-minute 10-bit HDR10 VP9
 4K60 file: no flicker; mpv counted no frame dropped by the decoder and 11 by the output (how long it ran was not
-recorded), and the colours, shown as SDR with KDE's HDR setting off, looked good to the maintainer (compared with plain `--vo=dmabuf-wayland`; whether against
+recorded), and the colours (shown as SDR) looked good to the maintainer (compared with plain `--vo=dmabuf-wayland`; whether against
 `gpu-next` side by side was not recorded). 8-bit 4K60 video and 10-bit HEVC and AV1 through the script were measured
 (frame counts, and the flicker meter in [Fixed in 9.0](#fixed-in-90)), not watched. On the 9.0 release image:
 [[PENDING: maintainer's eye test of the release image: plain mpv on the HDR file and a 4K60 clip, "zero-copy output", no flicker; a 1080p film stays on mpv's renderer]].
