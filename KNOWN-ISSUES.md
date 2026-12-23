@@ -117,11 +117,12 @@ Chromium and Chrome both played a 10-bit HDR VP9 4K60 file on the video engine w
 ### VID-6: 10-bit 4K60 in mpv leaves little GPU headroom
 
 **Status:** measured on the Orange Pi 5B images 2026-10-09 (5.0, mpv `0.41.0-2ubuntu4+pd1`) and 2026-10-24 (6.0), and
-on the 5 Plus on 2026-12-09 (8.0) and from 2026-12-21 to 2026-12-23 (test images for 9.0, below); on the 5 Plus worked
-around from 9.0, whose mpv script plays 4K and HDR video above 30 fps through the desktop · **Severity:** performance ·
-**Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B images; on the 5 Plus, HDR video above 30 fps at any size
-and the heaviest 4K60 scenes, with mpv's default renderer: by default up to 8.5, on 9.0 only when you ask for that
-renderer. On 4.0, mpv plays 10-bit through copy-back, which runs 10-bit 4K60 at about half speed.
+on the 5 Plus on 2026-12-09 (8.0), 2026-12-21 (the 8.5-based test image) and 2026-12-22 and 2026-12-23 (the 9.0 test
+image), below; on the 5 Plus worked around from 9.0, whose mpv script plays 4K and HDR video above 30 fps through the
+desktop · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B images; on the 5
+Plus, with mpv's default renderer (`gpu-next`), HDR video above 30 fps at any size, full screen, and the heaviest 4K60
+scenes: by default up to 8.5; on 9.0 only with `--vo=gpu-next`. On 4.0, mpv plays 10-bit through copy-back, which runs
+10-bit 4K60 at about half speed.
 
 5.0's mpv draws 8-bit and 10-bit video zero-copy (VID-7). Measured on the development board, full screen on a 4K@120 output,
 with the image's settings, 20 s after a 5 s settle (frames dropped out of about 1,200; GPU load median):
@@ -199,11 +200,12 @@ Also run that day: seeks, pause, frame steps, full screen on and off, a playlist
 output follows each file), `--vo=gpu-next` and the off switch (both respected), and the driver told to hide AV1, so
 that hardware decoding could not start (back to `gpu-next`). Those runs counted frames. With driver 6.0.0, 10-bit
 video through this output showed two frames at once where the picture moved; 9.0's driver, 7.5.0, fixes that
-([Fixed in 9.0](#fixed-in-90)). With 7.5.0's code (2026-12-23, full screen, KDE's HDR setting off), a 10-bit HDR10
-VP9 4K60 clip dropped 4 and 8 of about 1,200 frames with `--vo=dmabuf-wayland` at 60 and 120 Hz, and 467 to 492 with
-`gpu-next` in the same session (five runs, some with other settings). Watched by the maintainer the same day, with
-7.5.0's code and the script, on an 81-minute 10-bit HDR10 VP9 4K60 file: no flicker, no frame dropped by the decoder
-and 11 by the output, and the colours looked good to the maintainer (who compared the script with plain `--vo=dmabuf-wayland`,
+([Fixed in 9.0](#fixed-in-90)). With 7.5.0's code (2026-12-23, the 9.0 test image, full screen, KDE's HDR setting
+off), a 10-bit HDR10 VP9 4K60 clip dropped 4 of about 1,200 frames at 60 Hz and 8 at 120 Hz with plain
+`--vo=dmabuf-wayland` (without the script's decoder queue), and 467 to 492 with `gpu-next` in the same session (five
+runs, some with other settings; `gpu-next` on 7.0.0, its HDR pass costs the same with every driver). Watched by the
+maintainer the same day, with 7.5.0's code and the script, on an 81-minute 10-bit HDR10 VP9 4K60 file: no flicker;
+mpv counted no frame dropped by the decoder and 11 by the output (how long it ran was not recorded), and the colours looked good to the maintainer (who compared the script with plain `--vo=dmabuf-wayland`,
 not with `gpu-next`). On the 9.0 release image:
 [[PENDING: maintainer's eye test of the release image: plain mpv on the HDR file and a 4K60 clip, "zero-copy output", no flicker; a 1080p film stays on mpv's renderer]].
 
@@ -369,8 +371,9 @@ runs, the 8.5-based test image with driver 6.0.0, whose 10-bit pictures through 
 **YouTube in mpv on 9.0:** yt-dlp is in the image (the nightly build, in `/usr/local/bin`, kept current by Pro
 Updates), and YouTube also needs Deno, which Pro Updates offers to install the first time its window opens. Open a
 link with `mpv 'URL'` (the link in place of `URL`), or with *Play link with mpv* in Chrome or Chromium. The script's
-test with a YouTube link asked for streams of up to 2160 lines; mpv then played the video's 4K60 HDR10 AV1 stream and
-dropped 9 frames (2026-12-21):
+test with a YouTube link asked for streams of up to 2160 lines, the height of a 4K screen; mpv then played the video's
+4K60 HDR10 AV1 stream and dropped 9 of about 1,200 frames in a 20 s run (2026-12-21, the 8.5-based test image, driver
+6.0.0; counted, not watched):
 
 ```bash
 mpv --ytdl-format='bestvideo[height<=?2160]+bestaudio/best' 'URL'
@@ -1112,8 +1115,10 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   times a second (2026-12-22 and 2026-12-23): with driver 7.0.0 a picture made of two frames in 24 to 40 % of the
   samples of a 10-bit VP9 HDR10 4K60 clip (16 to 37 % with 6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1;
   with 7.5.0 none, in every codec and setting tried. Watched by the maintainer: no flicker on an 81-minute 10-bit VP9
-  HDR10 4K60 file, where 7.0.0 had flickered the day before. Chrome keeps the earlier copy for its own buffers and
-  showed a mixed picture only in a few samples at a test clip's loop point; GStreamer was not run (the driver's
+  HDR10 4K60 file, where 7.0.0 had flickered the day before. For Chrome's buffers the driver keeps the earlier copy,
+  without the wait: with 7.0.0 Chrome showed a mixed picture only in a few samples at a test clip's loop point (2 of 4
+  runs), and none in 7 runs on builds of the fix that leave Chrome's surfaces out; no browser ran on 7.5.0's own
+  driver file, and GStreamer was not run (the driver's
   [KI-34](https://github.com/defcom5-rockchip/rockchip-vaapi/blob/v7.5.0/KNOWN-ISSUES.md#ki-34-mpv---vodmabuf-wayland--10-bit-pictures-show-two-frames-at-once-under-kde-plasma-a-copy-into-a-buffer-the-compositor-still-reads--fixed-in-v750)).
   **On an 8.5 board:** play 10-bit video with mpv's default output (without `--vo=dmabuf-wayland`), or install driver
   7.5.0: download `rockchip-vaapi_7.5.0-1_arm64.deb` from the driver's
@@ -1121,7 +1126,7 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   saved it to, `sudo apt install ./rockchip-vaapi_7.5.0-1_arm64.deb --allow-change-held-packages` (8.5 holds the
   package), and restart mpv and the browsers. Leave 8.5's `vgem` module as it is. 7.5.0 was tested on the 9.0 test image
   (8.5's kernel with patch 0045, 8.5's mpv and Mesa); the upgrade itself has not been run on an 8.5 board.
-- **mpv dropped close to half the frames of HDR and 4K60 video on the 5 Plus**
+- **mpv dropped close to half the frames of HDR video at 60 fps and of the heaviest 4K60 scenes on the 5 Plus**
   ([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom),
   [VID-9](#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv); an mpv script in the KDE edition). From 9.0 mpv plays
   4K and HDR video above 30 fps through the desktop by itself; VID-6 says what that costs (KDE draws the picture, so
@@ -1130,13 +1135,15 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   [`pidesktop-fastvo.lua`](https://raw.githubusercontent.com/defcom5-rockchip/pi-desktop-recipe/inputs-9.0/userpatches/overlay/pidesktop/etc/mpv/scripts/pidesktop-fastvo.lua)
   from the 9.0 recipe, then, in that folder,
   `sudo install -Dm0644 pidesktop-fastvo.lua /etc/mpv/scripts/pidesktop-fastvo.lua`. 8.5 has the same mpv, but this
-  was not tried on an 8.5 board; with an older driver than 7.5.0 the script's 10-bit pictures flicker (above).
+  was not tried on an 8.5 board; with 6.0.0 and 7.0.0 (measured), and by its source with 5.5.0, the script's 10-bit
+  pictures flicker (above).
 - **Every board written from the same image had the same machine ID**
   ([SYS-7](#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)): from 9.0 each board makes
   its own at its first boot. **On a board set up from an earlier image:** see SYS-7.
 - **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, both contained in 7.5.0; found after 8.5's release,
-  while testing a user's report and in a review of the driver's code). 10-bit video at a width that is not a multiple
-  of 4, or at an odd height (YouTube's 480p HDR VP9 stream is 854×480), made the kernel log a line for every picture,
+  while testing a user's report and in a review of the driver's code; measured on the 8.5-based test image, 2026-12-21
+  and 2026-12-22). 10-bit video at a width that is not a multiple of 4, or at an odd height (YouTube's 480p HDR VP9
+  stream is 854×480), made the kernel log a line for every picture,
   although the picture was right (seen with 8.5's driver, 5.5.0); such pictures are now repacked on the CPU. The
   faults below were measured with 6.0.0; 5.5.0 was not run for them. VP9 pictures of odd width or height lost their last
   row of colour samples and the last colour sample of each row. A 10-bit VP9 clip at 1434×806 ended FFmpeg with a
