@@ -396,14 +396,12 @@ default renderer, but still about one in six (8.0's mpv). **On 8.5** the way rou
 script added by hand ([Fixed in 9.0](#fixed-in-90)); 8.5 has 9.0's mpv, but that was not tried on an 8.5 board.
 
 For a 10-bit 4K60 YouTube video on 8.0 and 8.5, the advice was to ask mpv for the VP9 version and let the desktop
-draw it. With those images' video driver, 10-bit video through `--vo=dmabuf-wayland` flickers where the picture moves
-(VID-6, What we got wrong), so install driver 7.5.0 first ([Fixed in 9.0](#fixed-in-90)). mpv opens YouTube links
-through yt-dlp, which is not on those images. Ubuntu's yt-dlp (`sudo apt install yt-dlp`, version 2026.03.17) can be
-too old for YouTube, and YouTube also needs Deno, which Ubuntu's archive does not have. For YouTube in mpv, 9.0 is
-the way: it has the yt-dlp nightly, and its Pro Updates keeps yt-dlp current and installs Deno (above). Getting a
-current yt-dlp and Deno onto an 8.0 or 8.5 board was not tried. With a yt-dlp that works, put the video's link inside
-the single quotes, in place of `URL`. On the video above this picks the 4K60 HDR10 VP9 stream (format 337); a video
-with no VP9 stream up to 2160 lines gets its best stream up to 2160 lines instead, usually AV1.
+draw it, with the command below. That advice is superseded: with those images' video driver, 10-bit video through
+`--vo=dmabuf-wayland` flickers where the picture moves (VID-6, What we got wrong), and YouTube in mpv needs a current
+yt-dlp and Deno, which those images lack (Ubuntu's yt-dlp, 2026.03.17, can be too old for YouTube, and Ubuntu's
+archive has no Deno; getting both onto an 8.0 or 8.5 board was not tried). 9.0 has both (above). Kept for reference:
+with the video's link in place of `URL`, the command picks the 4K60 HDR10 VP9 stream of the video above (format 337),
+and for a video with no VP9 stream up to 2160 lines its best stream up to 2160 lines, usually AV1.
 
 ```bash
 mpv --vo=dmabuf-wayland --ytdl-format="bv*[vcodec~='^vp0?9'][height<=2160][protocol=https]+ba/bv*[height<=2160]+ba/b" 'URL'
@@ -412,7 +410,6 @@ mpv --vo=dmabuf-wayland --ytdl-format="bv*[vcodec~='^vp0?9'][height<=2160][proto
 The stream choice was checked with yt-dlp, and with the image's mpv, on a PC; a downloaded copy of the VP9 stream
 played this way on the Orange Pi 5 Plus with 8.0. Streaming it on the board, a desktop with HDR turned on and the
 Orange Pi 5B images (GNOME, Mali driver) were not tried, and we counted frames without checking the picture by eye.
-That command with driver 7.5.0 on an 8.0 or 8.5 board has not been run.
 
 ---
 
