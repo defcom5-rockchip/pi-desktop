@@ -42,8 +42,8 @@ Updates' source; their traffic was not recorded.
   local mount table and probes each mount with a local `stat`; the dock (Dhruva) contacts nothing unless you switch
   its music pill on (see the table). 9.0's mpv script for 4K and HDR video contacts nothing either.
 - **The machine ID (9.0).** Each board makes its own `/etc/machine-id` at its first boot; on 8.0 and 8.5 every board
-  written from one image had the same one; a board set up from either keeps it for now, and a tested fix
-  follows in an update ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
+  written from one image had the same one; a board set up from either keeps it for now, and a tested fix follows in an
+  update ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
   Plaid Pi sends it nowhere. Network software can derive a DHCP client identity from it, which your router would then
   see; whether that happens on Plaid Pi was not tested.
 - **Not installed:** `popularity-contest`, `ubuntu-report`, the Ubuntu Pro client, `snapd`, Armbian's

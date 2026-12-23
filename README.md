@@ -83,28 +83,28 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   in one boot (2026-12-11), the patched driver stalled in none of 200 large NFS reads and
   the unmodified one in 3 of 40 ([KNOWN-ISSUES](KNOWN-ISSUES.md#fixed-in-85)). 9.0 adds a guard to the same driver's
   clean-up (kernel patch 0045, [CHANGELOG](CHANGELOG.md)).
-- **mpv keeps up with 4K and HDR video on the 5 Plus (new in 9.0).** On Mesa's Panfrost driver mpv's default
-  renderer takes 20 to 24 ms of GPU time for a frame of HDR video, more than the 16.7 ms a frame has at 60 fps, so it
-  dropped close to half the frames of HDR video and up to half in the heaviest 4K60 scenes. An mpv script in the KDE edition
+- **mpv keeps up with 4K and HDR video on the 5 Plus (new in 9.0).** On Mesa's Panfrost driver mpv's default renderer
+  takes 20 to 24 ms of GPU time for a frame of HDR video, more than the 16.7 ms a frame has at 60 fps, so it dropped
+  close to half the frames of HDR video and up to half in the heaviest 4K60 scenes. An mpv script in the KDE edition
   plays 4K and HDR video above 30 fps through KDE's video path instead (`--vo=dmabuf-wayland`). A 10-bit HDR10 AV1
   4K60 video dropped 7-9 of about 1,200 frames with it, against 524-604 without (2026-12-21, a test image with an
   earlier driver), and the maintainer watched an 81-minute 10-bit HDR10 VP9 4K60 file with it and 9.0's driver code on
   the 9.0 test image: no flicker (2026-12-23); 8-bit 4K60 video and 10-bit HEVC and AV1 through it were measured, not
   watched. The cost: KDE draws those videos: it scales them and, with its HDR setting off as on the image, shows HDR
   video tone-mapped to standard range (SDR; HDR output was not tried), so mpv's picture settings and Cinemosk's
-  choices do not apply to them; `mpv --vo=gpu-next` plays a file the old way
-  ([KNOWN-ISSUES VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). Video driver 7.5.0
-  made it possible: before it, 10-bit pictures through that output could show two frames at once
-  ([Fixed in 9.0](KNOWN-ISSUES.md#fixed-in-90)).
-- ***Play with mpv* (new in 9.0).** In Chrome or Chromium, right-click a link to a video (on YouTube, its thumbnail
-  or title) and choose *Play link with mpv*, or right-click the page and choose *Play page with mpv*: the video opens
-  in mpv's own window, and a video in a playlist brings the whole playlist. Plaid Pi's own extension and helper hand
-  mpv one http or https address from the page, with certificate checks on. Chrome and Chromium are first-click installs; each adds the
-  extension by itself when it first starts. yt-dlp, which mpv uses for YouTube, is in the image as its nightly build;
-  Pro Updates offers each new nightly when you open it. YouTube also needs Deno: before you play YouTube in mpv, open
-  Pro Updates once and install Deno, which it offers, ticked. For Firefox the How-To recommends ff2mpv, which you install yourself.
-  Checked by the maintainer in both browsers on a test image (8.5 with kernel patch 0045 and *Play with mpv* added,
-  2026-12-21), with a YouTube playlist.
+  choices do not apply to them; `mpv --vo=gpu-next` plays a file the old way ([KNOWN-ISSUES
+  VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). Video driver 7.5.0 made it possible:
+  before it, 10-bit pictures through that output could show two frames at once ([Fixed in
+  9.0](KNOWN-ISSUES.md#fixed-in-90)).
+- ***Play with mpv* (new in 9.0).** In Chrome or Chromium, right-click a link to a video (on YouTube, its thumbnail or
+  title) and choose *Play link with mpv*, or right-click the page and choose *Play page with mpv*: the video opens in
+  mpv's own window, and a video in a playlist brings the whole playlist. Plaid Pi's own extension and helper hand mpv
+  one http or https address from the page, with certificate checks on. Chrome and Chromium are first-click installs;
+  each adds the extension by itself when it first starts. yt-dlp, which mpv uses for YouTube, is in the image as its
+  nightly build; Pro Updates offers each new nightly when you open it. YouTube also needs Deno: before you play
+  YouTube in mpv, open Pro Updates once and install Deno, which it offers, ticked. For Firefox the How-To recommends
+  ff2mpv, which you install yourself. Checked by the maintainer in both browsers on a test image (8.5 with kernel
+  patch 0045 and *Play with mpv* added, 2026-12-21), with a YouTube playlist.
 - **An Orange Pi 5 Plus image (new in 6.5): KDE Plasma 6.6 on the open Panthor GPU driver.** The same video stack, the
   Plaid look on Plasma, Dolphin with the Network Drive and disc menus, 4K at 120 Hz on its first HDMI output; tested on one
   5 Plus here (what was not: [KNOWN-ISSUES HW-2](KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested)).
@@ -318,20 +318,20 @@ recovery.
 
 ## The recipe is public
 
-**Built on Armbian, by hook.** Plaid Pi images are built from pinned Armbian build-framework inputs. Armbian owns
-the RK3588 boot chain: U-Boot, partition layout, kernel branch, device trees, modules, firmware, board-support
-packages and the first-boot filesystem resize. Plaid Pi changes the kernel there: upstream stable 6.1.191 (6.5 to 9.0)
-or 6.1.189 (6.0) merged into Armbian's branch, and the recipe's patches (42 in 9.0, numbered 0001–0045 with gaps; 41 in
+**Built on Armbian, by hook.** Plaid Pi images are built from pinned Armbian build-framework inputs. Armbian owns the
+RK3588 boot chain: U-Boot, partition layout, kernel branch, device trees, modules, firmware, board-support packages
+and the first-boot filesystem resize. Plaid Pi changes the kernel there: upstream stable 6.1.191 (6.5 to 9.0) or
+6.1.189 (6.0) merged into Armbian's branch, and the recipe's patches (42 in 9.0, numbered 0001–0045 with gaps; 41 in
 8.5, 0001–0044; 40 in 7.5 and 8.0, 0001–0043; 37 in 7.0, 0001–0040; 25 in 6.5, 0001–0028; 16 in 6.0, 0001–0017; of the
-42, 27 are Plaid Pi's, 3 Armbian's and 12 upstream fixes) applied through Armbian's own `userpatches` mechanism, all published with the source. Everything
-else is a userspace layer applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in
-the recipe repository.
-There is no default user: the first boot creates yours. The image is built with Armbian's default root password, 1234.
-On 4.0 to 7.5 it stays unless you set a new one when the first boot asks; from 8.0 the first boot replaces it with
-yours or, after two empty answers, locks root when the setup is finished
-([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password) has the exceptions). From 7.0 each board
-makes its own SSH keys and self-signed certificate, and its own machine ID
-(except on 8.0 and 8.5: [SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
+42, 27 are Plaid Pi's, 3 Armbian's and 12 upstream fixes) applied through Armbian's own `userpatches` mechanism, all
+published with the source. Everything else is a userspace layer applied through Armbian's late image hook,
+`customize-image.sh`, and every line of it is in the recipe repository. There is no default user: the first boot
+creates yours. The image is built with Armbian's default root password, 1234. On 4.0 to 7.5 it stays unless you set a
+new one when the first boot asks; from 8.0 the first boot replaces it with yours or, after two empty answers, locks
+root when the setup is finished ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password) has the
+exceptions). From 7.0 each board makes its own SSH keys and self-signed certificate, and its own machine ID (except on
+8.0 and 8.5:
+[SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
 
 Don't trust the image; audit the recipe.
 
