@@ -1141,28 +1141,35 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   and Chromium and GStreamer were not run (the driver's
   [KI-34](https://github.com/defcom5-rockchip/rockchip-vaapi/blob/v7.5.0/KNOWN-ISSUES.md#ki-34-mpv---vodmabuf-wayland--10-bit-pictures-show-two-frames-at-once-under-kde-plasma-a-copy-into-a-buffer-the-compositor-still-reads--fixed-in-v750)).
   **On an 8.5 board:** play 10-bit video with mpv's default output (without `--vo=dmabuf-wayland`), or install driver
-  7.5.0: download `rockchip-vaapi_7.5.0-1_arm64.deb` and `SHA256SUMS` from the driver's
-  [v7.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0), then, in the folder you
-  saved them to, check the package with `sha256sum -c SHA256SUMS` (it prints `rockchip-vaapi_7.5.0-1_arm64.deb: OK`;
-  the package's sha256 begins `332c7899`), install it with
-  `sudo apt install ./rockchip-vaapi_7.5.0-1_arm64.deb --allow-change-held-packages` (8.5 holds the package), and
-  restart mpv and the browsers. Nothing else is needed: 8.5 already loads the `vgem` module the driver's notes
-  mention. 7.5.0's code was tested on the 9.0 test image, which has 8.5's mpv and Mesa and 8.5's kernel with patch
-  0045; installing the package on an 8.5 board has not been tried.
+  7.5.0 (not tried on an 8.5 board; 7.5.0's code was tested on the 9.0 test image, which has 8.5's mpv and Mesa and
+  8.5's kernel with patch 0045):
+
+  1. Download `rockchip-vaapi_7.5.0-1_arm64.deb` and `SHA256SUMS` from the driver's
+     [v7.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0).
+  2. In the folder you saved them to, check the package: `sha256sum -c SHA256SUMS` (it prints
+     `rockchip-vaapi_7.5.0-1_arm64.deb: OK`; the package's sha256 begins `332c7899`).
+  3. Install it: `sudo apt install ./rockchip-vaapi_7.5.0-1_arm64.deb --allow-change-held-packages` (8.5 holds the
+     package; a note from apt that the download is performed unsandboxed as root is harmless).
+  4. Restart mpv and the browsers.
+
+  Nothing else is needed: 8.5 already loads the `vgem` module the driver's notes mention.
 - **mpv dropped close to half the frames of HDR video at 60 fps and of the heaviest 4K60 scenes on the 5 Plus**
   ([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom),
   [VID-9](#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv); an mpv script in the KDE edition). From 9.0 mpv plays
   4K and HDR video above 30 fps through the desktop by itself; VID-6 says what that costs (KDE draws the picture, so
   mpv's picture settings and Cinemosk's choices do not apply to those videos, and with KDE's HDR setting off, as on
   the image, HDR video is shown as SDR) and how to turn it off. **On an 8.5
-  board:** after driver 7.5.0 (above), the script can be added by hand: download
-  [`pidesktop-fastvo.lua`](https://raw.githubusercontent.com/defcom5-rockchip/pi-desktop-recipe/inputs-9.0/userpatches/overlay/pidesktop/etc/mpv/scripts/pidesktop-fastvo.lua)
-  from the 9.0 recipe (right-click the link, *Save Link As*), then, in the folder you saved it to,
-  `sudo install -Dm0644 pidesktop-fastvo.lua /etc/mpv/scripts/pidesktop-fastvo.lua`. To take it out again:
-  `sudo rm /etc/mpv/scripts/pidesktop-fastvo.lua`. To keep it but leave it out of every mpv window, *Play with mpv*'s
-  included (which passes mpv no options): the line `enable=no` in `~/.config/mpv/script-opts/pidesktop_fastvo.conf`
-  (not tried that way); for one run, VID-6 has the switch. 8.5 has the same mpv, but none of this was tried on an 8.5
-  board; with 6.0.0 and 7.0.0 (measured), and by its source with 5.5.0, the script's 10-bit pictures flicker (above).
+  board** the script can be added by hand, after driver 7.5.0 (above): with 6.0.0 and 7.0.0 (measured), and by its
+  source with 5.5.0, 10-bit pictures through it flicker. 8.5 has the same mpv, but none of this was tried on an 8.5
+  board.
+
+  1. Download [`pidesktop-fastvo.lua`](https://raw.githubusercontent.com/defcom5-rockchip/pi-desktop-recipe/inputs-9.0/userpatches/overlay/pidesktop/etc/mpv/scripts/pidesktop-fastvo.lua)
+     from the 9.0 recipe (right-click the link, *Save Link As*).
+  2. In the folder you saved it to: `sudo install -Dm0644 pidesktop-fastvo.lua /etc/mpv/scripts/pidesktop-fastvo.lua`.
+
+  To take it out again: `sudo rm /etc/mpv/scripts/pidesktop-fastvo.lua`. To keep it but leave it out of every mpv
+  window: `mkdir -p ~/.config/mpv/script-opts && echo enable=no > ~/.config/mpv/script-opts/pidesktop_fastvo.conf`
+  (not tried that way); for one run, VID-6 has the switch.
 - **Every board written from the same image had the same machine ID**
   ([SYS-7](#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)): from 9.0 each board makes
   its own at its first boot. **On a board set up from the 8.0 or 8.5 image:** see SYS-7.
