@@ -3,20 +3,21 @@
 Plaid Pi (formerly Pi-Desktop) is a niche distro with a single maintainer, running on the Rockchip vendor 6.1 kernel.
 This file exists on purpose. We'd rather tell you what's rough than let you find out.
 
-Current as of **Plaid Pi Plus 8.5** (the Orange Pi 5 Plus KDE image, 2026-12-16: 170 of 171 first-boot checks on the
-very first boot, the desktop 2.3 s past the check's 30 s limit while the card was resized; 171 of 171 after a
-restart) and **Plaid Pi 6.0** (the
-Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 8.0, 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept where they
-still apply. The 2.0.x
+Current as of **Plaid Pi Plus 9.0** (the Orange Pi 5 Plus KDE image, [[PENDING: release date]]:
+[[PENDING: first-boot check result on the very first boot]] on the very first boot;
+[[PENDING: restart check result]] after a restart) and **Plaid Pi 6.0** (the
+Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 8.5, 8.0, 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept
+where they still apply. The 2.0.x
 sections further down are the retired line's history and stay as they were.
 
 ---
 
-## 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0 and 8.5
+## 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5 and 9.0
 
-Each entry applies to 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0 and 8.5 unless its status line says otherwise; GNOME-only
-entries (the dock, GDM, Settings, the screensaver service) do not apply to the 6.5, 7.0, 7.5, 8.0 and 8.5 KDE images.
-Problems that 8.5 fixes are listed under [Fixed in 8.5](#fixed-in-85), those that 8.0 fixes under
+Each entry applies to 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5 and 9.0 unless its status line says otherwise;
+GNOME-only entries (the dock, GDM, Settings, the screensaver service) do not apply to the 6.5, 7.0, 7.5, 8.0, 8.5 and
+9.0 KDE images. Problems that 9.0 fixes are listed under [Fixed in 9.0](#fixed-in-90), those that 8.5 fixes under
+[Fixed in 8.5](#fixed-in-85), those that 8.0 fixes under
 [Fixed in 8.0](#fixed-in-80), those that 7.5 fixes under
 [Fixed in 7.5](#fixed-in-75), those that 7.0 fixes under [Fixed in 7.0](#fixed-in-70), those that 6.5 fixes under
 [Fixed in 6.5](#fixed-in-65), those that 6.0 fixes under [Fixed in 6.0](#fixed-in-60), those that 5.0 fixes under
@@ -116,8 +117,11 @@ Chromium and Chrome both played a 10-bit HDR VP9 4K60 file on the video engine w
 ### VID-6: 10-bit 4K60 in mpv leaves little GPU headroom
 
 **Status:** measured on the Orange Pi 5B images 2026-10-09 (5.0, mpv `0.41.0-2ubuntu4+pd1`) and 2026-10-24 (6.0), and
-on the 5 Plus image 2026-12-09 (8.0, below) · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in
-mpv. On 4.0, mpv plays 10-bit through copy-back, which runs 10-bit 4K60 at about half speed.
+on the 5 Plus on 2026-12-09 (8.0) and from 2026-12-21 to 2026-12-23 (test cards for 9.0, below); on the 5 Plus worked
+around from 9.0, whose mpv script plays 4K and HDR video above 30 fps through the desktop · **Severity:** performance ·
+**Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B images; on the 5 Plus, HDR video above 30 fps at any size
+and the heaviest 4K60 scenes, with mpv's default renderer: by default up to 8.5, on 9.0 only when you ask for that
+renderer. On 4.0, mpv plays 10-bit through copy-back, which runs 10-bit 4K60 at about half speed.
 
 5.0's mpv draws 8-bit and 10-bit video zero-copy (VID-7). Measured on the development board, full screen on a 4K@120 output,
 with the image's settings, 20 s after a 5 s settle (frames dropped out of about 1,200; GPU load median):
@@ -150,15 +154,80 @@ extensions off or on, and with USB devices unplugged; it is cosmetic and not a d
 logged no display or decoder errors. mpv's binaries, the GPU driver and the kernel are the same as 5.5's, so this is
 likely not new in 6.0, but 5.5 was never measured at 4K@120.
 
-**On the Orange Pi 5 Plus image (Mesa's Panfrost driver), `gpu-next` drops close to half the frames of a 10-bit 4K60
-VP9 video.** Everything above is from the Orange Pi 5B images, on the Mali blob driver; the desktop (GNOME there, KDE
+**On the Orange Pi 5 Plus images (Mesa's Panfrost driver), `gpu-next` drops close to half the frames of a 10-bit
+4K60 VP9 video.** Everything above is from the Orange Pi 5B images, on the Mali blob driver; the desktop (GNOME there, KDE
 here), mpv's version and the clips differ too. On 8.0 (2026-12-09), a downloaded 10-bit HDR10 VP9 4K60 YouTube video,
 in a window on the 4K@120 output with the image's settings, dropped 529-534 of about 1,200 frames in 20 s with
 `gpu-next`, and 3-5, all at the start, with `--vo=dmabuf-wayland`, where the desktop draws the video. The GPU ran at
 its 1 GHz maximum in both (87-88 % busy with `gpu-next`, 97-98 % with `--vo=dmabuf-wayland`), so the desktop's way has
 little to spare too. An 8-bit AV1 4K60 video (3840x1600) played smoothly with `gpu-next` after the start (21 dropped,
-16 of them in the first 5 s). 10-bit HEVC at 4K60 was not measured on this image. VID-9 has the AV1 numbers and a way
-to ask mpv for the VP9 version of a YouTube video.
+16 of them in the first 5 s). 10-bit HEVC at 4K60 was not measured on this image. VID-9 has the AV1 numbers.
+
+**Why, measured for 9.0** (2026-12-21 and 2026-12-23, mpv `~pd6`, the same build in 8.5 and 9.0): on Mesa's
+Panfrost driver `gpu-next` takes 20 to 24 ms of GPU time to draw a frame of HDR video, nearly all of it in the pass
+that maps HDR to the screen, and at 60 frames a second a frame has 16.7 ms. The pass is drawn at the size of the
+screen, so an HDR video at 1080p or 1440p played full screen costs as much as a 4K one. Cheaper tone-mapping settings
+left it above 16.7 ms (17.9 ms at best); for HDR video the screen at 60 Hz instead of 120 Hz, and the memory held at
+its top speed, changed nothing (the memory ran at its top speed in every sample anyway, its bus below 60 % busy). The
+Orange Pi 5B images, on Arm's Mali driver, run the same pass in time (the tables above). An 8-bit frame takes 4 to 9 ms
+to draw, yet the heaviest stretch of an 8-bit AV1 4K60 video still dropped 214 to 588 frames in 20 s with `gpu-next` at
+120 Hz (60 at 60 Hz); why is not pinned down.
+
+**From 9.0 mpv picks the desktop's way by itself** (Orange Pi 5 Plus, KDE edition). The image's mpv script,
+`/etc/mpv/scripts/pidesktop-fastvo.lua`, plays a file with `--vo=dmabuf-wayland` and mpv's decoder queue
+(`--vd-queue-enable=yes --vd-queue-max-samples=8`) when all of these hold: mpv runs in KDE on Wayland, no output was
+chosen (no `--vo` on the command line or in your mpv.conf), hardware decoding is on and the video engine decodes the
+codec, the video runs above 30 frames a second, and it is 4K (from 3840×1600, known before the file
+starts) or HDR (PQ or HLG, known from its first picture, so an HDR video below 4K switches output once as it starts).
+mpv's terminal then says "zero-copy output". If hardware decoding does not start, the script goes back to the default
+renderer, which shows software-decoded pictures.
+
+Dropped frames of about 1,200 in 20 s runs on the 4K@120 output (2026-12-21, an 8.5-based test card with driver
+6.0.0):
+
+| Video | `gpu-next` | with the script |
+|---|---|---|
+| 10-bit HDR10 AV1 4K60 (the YouTube video under VID-9) | 524-604 | 7-9 |
+| 10-bit HDR10 VP9 4K60 (the same video's VP9 version) | 487-558 | 1-8 |
+| 8-bit AV1 4K60, its heaviest stretch | 545-588 | 5-10 |
+| 8-bit AV1 4K60, a light stretch | 20-27 | 9 |
+| 10-bit HDR10 HEVC 1080p60, full screen | 519-556 | 7-8 |
+| 10-bit HDR10 HEVC 1440p60, full screen | 486-511 | 10-15 |
+| 8-bit AV1 1080p (the script leaves it to `gpu-next`) | 1 | 1 |
+
+Also run that day: seeks, pause, frame steps, full screen on and off, a playlist of 4K60, 1080p and 4K60 files (the
+output follows each file), `--vo=gpu-next` and the off switch (both respected), and the driver told to hide AV1, so
+that hardware decoding could not start (back to `gpu-next`). Those runs counted frames. With driver 6.0.0, 10-bit
+video through this output showed two frames at once where the picture moved; 9.0's driver, 7.5.0, fixes that
+([Fixed in 9.0](#fixed-in-90)). With 7.5.0's code (2026-12-23, full screen, KDE's HDR setting off), a 10-bit HDR10
+VP9 4K60 clip dropped 4 and 8 of about 1,200 frames with `--vo=dmabuf-wayland` at 60 and 120 Hz, and 467 to 492 with
+`gpu-next` in the same session (five runs, some with other settings). Watched by the maintainer the same day, with
+7.5.0's code and the script, on an 81-minute 10-bit HDR10 VP9 4K60 file: no flicker, no frame dropped by the decoder
+and 11 by the output, and the colours looked good to the maintainer (who compared the script with plain `--vo=dmabuf-wayland`,
+not with `gpu-next`). On the 9.0 release image:
+[[PENDING: maintainer's eye test of the release image: plain mpv on the HDR file and a 4K60 clip, "zero-copy output", no flicker; a 1080p film stays on mpv's renderer]].
+
+What the script costs:
+
+- KDE draws these videos, not mpv: mpv's scaling filters, shaders, debanding and tone-mapping settings, and Cinemosk's
+  choices, do not apply to them. KDE scales the picture and maps HDR to the screen (with KDE's HDR setting off, to
+  standard range). KDE with its HDR setting on was not tried.
+- The GPU has little to spare: KDE's compositing kept it 99-100 % busy in the 2026-12-23 runs.
+- The decoder queue holds up to eight more decoded pictures (more memory; how much was not measured).
+- Subtitles and mpv's on-screen display show (a text subtitle was tried, not judged by eye); `screenshot video` works,
+  and a window screenshot shows what KDE drew.
+- HDR at 24 to 30 frames a second stays with `gpu-next`, whose pass fits the 33-42 ms such a frame has; so do DVDs,
+  Blu-rays and films at 24 fps, and Cinemosk works for them as before.
+- To play a file with mpv's own renderer: `mpv --vo=gpu-next FILE`. Any `--vo=`, on the command line or in your
+  `~/.config/mpv/mpv.conf`, wins over the script. To leave the script out of one run:
+  `mpv --script-opts=pidesktop_fastvo-enable=no FILE`.
+
+**What we got wrong:** the 8.0 and 8.5 README said `--vo=dmabuf-wayland` "plays smoothly" a 10-bit 4K60 VP9 video,
+and VID-6 and VID-9 suggested that output for 10-bit 4K60. That came from counting frames, not from watching.
+Watched on 2026-12-22 (a 9.0 test card), 10-bit video through that output flickered on the right side and at the
+bottom, where the picture moved, with drivers 6.0.0 and 7.0.0. 8.5's driver, 5.5.0, makes the same copy (read in its
+source; not run). On an 8.5 board, play 10-bit video with mpv's default output, or install driver 7.5.0
+([Fixed in 9.0](#fixed-in-90)).
 
 Plaid Pi's mpv is held. If Ubuntu's mpv replaces it anyway (after `apt-mark unhold mpv` and an upgrade), dpkg
 installs Ubuntu's own `/etc/mpv/mpv.conf` without asking, because the file still matches Plaid Pi's package. That
@@ -258,10 +327,13 @@ plays correctly, it is one of the remaining cases. Browsers have no such switch;
 
 ### VID-9: AV1 at 4K60 10-bit drops most frames in mpv
 
-**Status:** open · measured 2026-10-24 on the 6.0 test image (Orange Pi 5B, Mali driver, mpv `+pd2` binaries =
-`+pd3`'s, MPP `+pd35`, rockchip-vaapi 3.5.0) and 2026-12-09 on 8.0 (Orange Pi 5 Plus, Mesa's Panfrost driver, mpv
-`0.42.0-1~pd4`, MPP `+pd36`, rockchip-vaapi 5.0.0) · **Severity:** performance · **Affects:** 10-bit AV1 at 4K and
-50-60 fps in mpv; on 7.5 a user measured about the same as on 8.0; other releases were not measured.
+**Status:** open on the Orange Pi 5B (6.0) and on the 5 Plus up to 8.5; on the 5 Plus worked around from 9.0 by the
+mpv script in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom) · measured 2026-10-24 on the 6.0 test
+image (Orange Pi 5B, Mali driver, mpv `+pd2` binaries = `+pd3`'s, MPP `+pd35`, rockchip-vaapi 3.5.0), 2026-12-09 on
+8.0 (Orange Pi 5 Plus, Mesa's Panfrost driver, mpv `0.42.0-1~pd4`, MPP `+pd36`, rockchip-vaapi 5.0.0), 2026-12-10
+with 8.5's mpv and 2026-12-21 with the script · **Severity:** performance · **Affects:** 10-bit AV1 at 4K and 50-60
+fps in mpv: on the 5B images, on the 5 Plus up to 8.5, and on 9.0 with mpv's default renderer when you ask for it
+(`--vo=gpu-next`); on 7.5 a user measured about the same as on 8.0; other releases were not measured.
 
 **On 6.0 (Orange Pi 5B, Mali driver):** a 20 s 4K60 10-bit AV1 test clip (SVT-AV1, with film grain, tagged HDR10)
 played full screen on the 4K@120 output: in the 10 s after warm-up mpv dropped 408-476 of about 600 frames, with
@@ -286,11 +358,32 @@ start (21 dropped, 16 of them in the first 5 s). Browsers were not measured with
 output. On the 5 Plus, 30 s of a 10-bit AV1 4K60 test clip (about 1,800 frames) with the default renderer dropped
 793 and 807 frames, against 1,388 and 1,391 with 8.0's mpv, and played at full speed instead of 0.87 times full speed (2026-12-10,
 with the test build `~pd5`, which has the same change; the user's video above was not measured again). That is still
-close to half the frames, so the advice below stands.
+close to half the frames.
 
-A 10-bit AV1 file on disk has no way round this yet: `--vo=dmabuf-wayland` drops fewer frames than the default
-renderer, but still about one in six. For a 10-bit 4K60 YouTube video, ask mpv for the VP9 version and let the desktop
-draw it. mpv opens YouTube links through yt-dlp, which is not on the image; install it first
+**On 9.0 (Orange Pi 5 Plus, KDE edition)** mpv plays 4K and HDR video above 30 fps through the desktop by itself (the
+script in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom), which has what it costs). The AV1 version of
+the user's video above dropped 7-9 of about 1,200 frames with the script and 524-604 with `gpu-next` (2026-12-21, 20 s
+runs, an 8.5-based test card with driver 6.0.0, whose 10-bit pictures through that output were fixed later: 9.0 has
+7.5.0). A 10-bit AV1 4K60 file that is not HDR is taken by the script too, being 4K; that case was not measured.
+
+**YouTube in mpv on 9.0:** yt-dlp is in the image (the nightly build, in `/usr/local/bin`, kept current by Pro
+Updates), and YouTube also needs Deno, which Pro Updates offers to install the first time its window opens. Open a
+link with `mpv 'URL'` (the link in place of `URL`), or with *Play link with mpv* in Chrome or Chromium. The script's
+test with a YouTube link asked for streams of up to 2160 lines; mpv then played the video's 4K60 HDR10 AV1 stream and
+dropped 9 frames (2026-12-21):
+
+```bash
+mpv --ytdl-format='bestvideo[height<=?2160]+bestaudio/best' 'URL'
+```
+
+To make that the choice of every mpv window, *Play with mpv*'s included, put the line
+`ytdl-format=bestvideo[height<=?2160]+bestaudio/best` in `~/.config/mpv/mpv.conf` (not tried that way).
+
+**On 8.0 and 8.5** a 10-bit AV1 file on disk has no way round this: `--vo=dmabuf-wayland` drops fewer frames than the
+default renderer, but still about one in six (8.0's mpv). For a 10-bit 4K60 YouTube video, the advice was to ask mpv
+for the VP9 version and let the desktop draw it. With those images' video driver, 10-bit video through
+`--vo=dmabuf-wayland` flickers where the picture moves (VID-6, What we got wrong), so install driver 7.5.0 first
+([Fixed in 9.0](#fixed-in-90)). mpv opens YouTube links through yt-dlp, which is not on those images; install it first
 (`sudo apt update && sudo apt install yt-dlp`). Put the video's link inside the single quotes, in place of `URL`. On
 the video above this picks the 4K60 HDR10 VP9 stream (format 337); a video with no VP9 stream up to 2160 lines gets
 its best stream up to 2160 lines instead, usually AV1.
@@ -302,6 +395,7 @@ mpv --vo=dmabuf-wayland --ytdl-format="bv*[vcodec~='^vp0?9'][height<=2160][proto
 The stream choice was checked with yt-dlp, and with the image's mpv, on a PC; a downloaded copy of the VP9 stream
 played this way on the Orange Pi 5 Plus with 8.0. Streaming it on the board, a desktop with HDR turned on and the
 Orange Pi 5B images (GNOME, Mali driver) were not tried, and we counted frames without checking the picture by eye.
+That command with driver 7.5.0 on an 8.0 or 8.5 board has not been run.
 
 ---
 
@@ -353,8 +447,8 @@ start). Chromium takes the same path in the driver but was not measured. Details
 ### VID-11: Firefox drops frames in the heaviest 4K60 AV1 scenes (8.0)
 
 **Status:** open · measured 2026-12-09 on the 8.0 release image (Firefox 162, Mesa 26.2.4, rockchip-vaapi 5.0.0, MPP
-`+pd36`); not measured again on the 8.5 image (with driver 5.5.0 a shorter 4K60 AV1 run dropped about as many frames
-as with 5.0.0: the driver's [5.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0)) ·
+`+pd36`); not measured again on the 8.5 or 9.0 image (with driver 5.5.0 a shorter 4K60 AV1 run dropped about as many
+frames as with 5.0.0: the driver's [5.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0)) ·
 **Severity:** performance · **Affects:** Firefox playing 4K60 AV1; earlier releases were not measured on
 the same video. Chrome is not affected (Chromium was not measured).
 
@@ -509,7 +603,7 @@ mpv a local gvfs path.
 
 ### APP-3: Cinemosk's "Open a film" plays a copied DVD folder without its menu (8.5)
 
-**Status:** open, to be fixed in the next release; first listed in 8.5 · **Severity:** minor · **Affects:** Cinemosk
+**Status:** open (not fixed in 9.0); first listed in 8.5 · **Severity:** minor · **Affects:** Cinemosk
 on the KDE images, choosing a copied DVD folder (the folder that holds `VIDEO_TS`) with **Open a film**
 
 The file dialog of the KDE desktop hands Cinemosk the folder itself, and mpv plays a folder as a list of its files: the
@@ -617,6 +711,7 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
   The 8.5 image has that guide with one more troubleshooting row (AUD-4); it is attached to the 8.5 release as
   `Pure-Audio-Guide-8.5.pdf`
   ([download](https://github.com/defcom5-rockchip/pi-desktop/releases/download/v8.5.0/Pure-Audio-Guide-8.5.pdf)).
+  The 9.0 image has the same guide, byte for byte.
 - **192 kHz over an optical cable.** Not every optical cable carries 192 kHz cleanly: a WiiM Ultra's optical input was
   silent or dropped out at 24/192 with the cable at hand, and played when the plug was held in place. The page still
   shows BIT-PERFECT then; the loss is in the cable.
@@ -644,8 +739,8 @@ controller raised no more interrupts, and the kernel logged nothing. Unplugging 
 plugging it back in started the music again. The kernel has 7.0's USB-audio recovery patches (0030–0037, AUD-3); they
 did not prevent it.
 
-**If it happens:** unplug the adapter, wait five seconds and plug it back in. 8.5's Pure Audio guide has this step in
-its troubleshooting table.
+**If it happens:** unplug the adapter, wait five seconds and plug it back in. The Pure Audio guide of 8.5 and 9.0 has
+this step in its troubleshooting table.
 
 ---
 
@@ -681,10 +776,10 @@ Open vSwitch users do the same for `openvswitch`.
 
 ### SYS-6: The first boot accepts an empty password
 
-**Status:** root's half fixed in 8.0; open on 4.0 to 7.5, and on 8.0 and 8.5 for your own account · **Severity:** high if
-either question got an empty answer on 4.0 to 7.5, or your account's question on 8.0 and 8.5 (local privilege escalation:
+**Status:** root's half fixed in 8.0; open on 4.0 to 7.5, and on 8.0 to 9.0 for your own account · **Severity:** high if
+either question got an empty answer on 4.0 to 7.5, or your account's question on 8.0 to 9.0 (local privilege escalation:
 anyone or anything already on the board can become root); none if you typed both. No login over the network ·
-**Affects:** 4.0 to 7.5; 8.0 and 8.5 for your own account only, with a warning
+**Affects:** 4.0 to 7.5; 8.0, 8.5 and 9.0 for your own account only, with a warning
 
 The image is built with Armbian's default root password, `1234`. The first boot asks for a new root password and then
 for your own account's, and it takes an empty answer to either:
@@ -733,6 +828,38 @@ on an Orange Pi 5 Plus that day with test accounts: the setup's own command, giv
 as it was; `su` into an account with no password, and `sudo` from it, took an empty answer; such an account set its own
 password with `passwd`; SSH is set to refuse both. The first-boot questions themselves, and root's login at a text
 console and the serial port, were read in Armbian's scripts and the login settings, not replayed on a board.
+
+---
+
+### SYS-7: Every board written from the same image has the same machine ID (up to 8.5)
+
+**Status:** found 2026-12-21; fixed in 9.0 for boards set up from its image; a board set up from an earlier image
+keeps the shared ID · **Severity:** low (two boards can look like one) · **Affects:** the Orange Pi 5 Plus images up
+to 8.5 and the 6.0 image, as far as we can tell: found in the first 9.0 test build and in a test image built like 8.5
+(8.5 with kernel patch 0045), and confirmed on a board running that test image; the release images were not checked
+one by one, but they were built the same way
+
+Linux keeps a machine ID in `/etc/machine-id`: a random number made once for each installation, which systemd, D-Bus
+and some programs use to tell one installation from another. The Armbian build framework leaves that file empty in the
+image, so that each board makes its own at its first boot, and removes D-Bus's copy (`/var/lib/dbus/machine-id`).
+Plaid Pi's part of the build runs after that and installs packages, and one of them made the D-Bus copy again. At the
+first boot systemd found `/etc/machine-id` empty and took the ID from that copy instead of making a new one. So every
+board written from one image got the same ID: the one made on the build computer when that image was built (each image
+has its own).
+
+What uses it: the system journal (its files are named after it), D-Bus, and network software that derives a DHCP
+client identity from it (DHCPv6, and in some setups DHCP for IPv4), so two such boards on one network can be taken for
+the same client; some applications also use it to tell devices apart. Which of these happen on Plaid Pi was not
+tested. The ID is not sent to the maintainer. To see whether two boards share one, run `cat /etc/machine-id` on each:
+the same 32 characters means the same ID.
+
+**Fixed in 9.0.** The image ships with an empty `/etc/machine-id` and no D-Bus copy, and each board makes its own ID
+at its first boot. Checked on an Orange Pi 5 Plus with a 9.0 test card (2026-12-22): at the first boot the board made
+its own ID from the random generator and saved it to the card, and the D-Bus file is a link to it. On the 9.0 release
+image: [[PENDING: the release image first-boot check "own machine ID, made on this board"]].
+
+**On a board set up from an earlier image** the shared ID stays for now. A tested way to give such a board its own
+ID follows in an update.
 
 ---
 
@@ -841,7 +968,7 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 
 **Status:** supported from 6.5 (its own image, tested on one board) · **Severity:** informational
 
-The 6.5, 7.0, 7.5, 8.0 and 8.5 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, two HDMI outputs, HDMI
+The 6.5, 7.0, 7.5, 8.0, 8.5 and 9.0 images are built for the Orange Pi 5 Plus (RK3588, two 2.5 GbE ports, two HDMI outputs, HDMI
 in, two M.2 slots) and were tested on one: on 6.5, 150 of 150 first-boot checks, 4K at 120 Hz on a 32-inch HDMI 2.1
 monitor, hardware video in mpv (measured) and the browsers (by eye), Wi-Fi and Bluetooth audio on an Intel AX210 card
 in the M.2 E-key slot; on 7.0, 164 of 164 first-boot checks, after one restart (163 of 164 on the first boot, which
@@ -849,7 +976,8 @@ also resizes the card and took 50 s to reach the desktop); on 7.5, 167 of 167 af
 first boot, 31 s to the login screen while the card was resized); on 8.0, 171 of 171 on the very first boot and 172 of
 172 after Pro Updates, the first-click apps and a restart, with 4K at 120 Hz and Bluetooth audio to a WiiM on the same
 AX210 card (by ear); on 8.5, 170 of 171 on the very first boot (the card resize brought the desktop up 2.3 s past the
-check's 30 s limit) and 171 of 171 after a restart.
+check's 30 s limit) and 171 of 171 after a restart; on 9.0, [[PENDING: first-boot check result]] on the very first
+boot and [[PENDING: restart check result]] after a restart.
 
 **The fan** (7.0). The fan table was tuned by ear and thermometer on one board with one small 2-pin 5 V fan, which may
 have a cable rubbing on it: that fan does not turn below about 60 of 255 and needs a push to start at 75, so the driver
@@ -972,6 +1100,51 @@ Supported means: nothing here is tested on a 5; reports from owners in [issues](
 We do not own a 5; if something is wrong there, report it and it will be looked at.
 
 ---
+
+## Fixed in 9.0
+
+- **10-bit video flickered in mpv's `--vo=dmabuf-wayland` output** (found 2026-12-22, after 8.5's release; video
+  driver 7.5.0). Where the picture moved, its right side and its bottom showed a later picture than the top left;
+  still areas looked clean. mpv's default output and Firefox were not affected. The driver copies each 10-bit picture
+  into the buffer that mpv hands to KDE, and KDE's GPU could still be reading the previous picture from that buffer
+  when the copy began; 7.5.0 first waits until the GPU has finished reading, at most 40 ms per picture. Measured on
+  9.0 test cards with clips that show their frame number in nine places, read from the picture on screen about 185
+  times a second (2026-12-22 and 2026-12-23): with driver 7.0.0 a picture made of two frames in 24 to 40 % of the
+  samples of a 10-bit VP9 HDR10 4K60 clip (16 to 37 % with 6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1;
+  with 7.5.0 none, in every codec and setting tried. Watched by the maintainer: no flicker on an 81-minute 10-bit VP9
+  HDR10 4K60 file, where 7.0.0 had flickered the day before. Chrome keeps the earlier copy for its own buffers and
+  showed a mixed picture only in a few samples at a test clip's loop point; GStreamer was not run (the driver's
+  [KI-34](https://github.com/defcom5-rockchip/rockchip-vaapi/blob/v7.5.0/KNOWN-ISSUES.md#ki-34-mpv---vodmabuf-wayland--10-bit-pictures-show-two-frames-at-once-under-kde-plasma-a-copy-into-a-buffer-the-compositor-still-reads--fixed-in-v750)).
+  **On an 8.5 board:** play 10-bit video with mpv's default output (without `--vo=dmabuf-wayland`), or install driver
+  7.5.0: download `rockchip-vaapi_7.5.0-1_arm64.deb` from the driver's
+  [v7.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0), then, in the folder you
+  saved it to, `sudo apt install ./rockchip-vaapi_7.5.0-1_arm64.deb --allow-change-held-packages` (8.5 holds the
+  package), and restart mpv and the browsers. Leave 8.5's `vgem` module as it is. 7.5.0 was tested on 9.0 test cards
+  (8.5's kernel with patch 0045, 8.5's mpv and Mesa); the upgrade itself has not been run on an 8.5 board.
+- **mpv dropped close to half the frames of HDR and 4K60 video on the 5 Plus**
+  ([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom),
+  [VID-9](#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv); an mpv script in the KDE edition). From 9.0 mpv plays
+  4K and HDR video above 30 fps through the desktop by itself; VID-6 says what that costs (KDE draws the picture, so
+  mpv's picture settings and Cinemosk's choices do not apply to those videos) and how to turn it off. **On an 8.5
+  board:** after driver 7.5.0 (above), the script can be added by hand: download
+  [`pidesktop-fastvo.lua`](https://raw.githubusercontent.com/defcom5-rockchip/pi-desktop-recipe/inputs-9.0/userpatches/overlay/pidesktop/etc/mpv/scripts/pidesktop-fastvo.lua)
+  from the 9.0 recipe, then, in that folder,
+  `sudo install -Dm0644 pidesktop-fastvo.lua /etc/mpv/scripts/pidesktop-fastvo.lua`. 8.5 has the same mpv, but this
+  was not tried on an 8.5 board; with an older driver than 7.5.0 the script's 10-bit pictures flicker (above).
+- **Every board written from the same image had the same machine ID**
+  ([SYS-7](#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)): from 9.0 each board makes
+  its own at its first boot. **On a board set up from an earlier image:** see SYS-7.
+- **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, both contained in 7.5.0; found after 8.5's release,
+  in a review of the driver's code and while testing it). 10-bit video at a width that is not a multiple of 4, or at an
+  odd height (YouTube's 480p HDR VP9 stream is 854×480), made the kernel log a line for every picture, although the
+  picture was right; such pictures are now repacked on the CPU. VP9 pictures of odd width or height lost their last
+  row of colour samples and the last colour sample of each row. A 10-bit VP9 clip at 1434×806 ended FFmpeg with a
+  segmentation fault in 13 of 30 runs; it now plays to its end, though its picture is still not right at that width.
+  AV1 streams with order hints switched off (rare) did not decode. The driver also checks what a program hands it
+  before using it. Details: the driver's
+  [6.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v6.0.0) and
+  [7.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.0.0) notes. **On an 8.5 board:** driver
+  7.5.0, as in the first item.
 
 ## Fixed in 8.5
 
