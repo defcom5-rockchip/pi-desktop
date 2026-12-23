@@ -99,7 +99,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
 - ***Play with mpv* (new in 9.0).** In Chrome or Chromium, right-click a link to a video (on YouTube, its thumbnail
   or title) and choose *Play link with mpv*, or right-click the page and choose *Play page with mpv*: the video opens
   in mpv's own window, and a video in a playlist brings the whole playlist. Plaid Pi's own extension and helper hand
-  mpv one http or https address and nothing else. Chrome and Chromium are first-click installs; each adds the
+  mpv one http or https address from the page, with certificate checks on. Chrome and Chromium are first-click installs; each adds the
   extension by itself when it first starts. yt-dlp, which mpv uses for YouTube, is in the image as its nightly build;
   Pro Updates offers each new nightly when you open it. YouTube also needs Deno: before you play YouTube in mpv, open
   Pro Updates once and install Deno, which it offers, ticked. For Firefox the How-To recommends ff2mpv, which you install yourself.
