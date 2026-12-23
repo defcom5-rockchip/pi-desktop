@@ -207,7 +207,7 @@ off), a 10-bit HDR10 VP9 4K60 clip dropped 4 of about 1,200 frames at 60 Hz and 
 runs, some with other settings; `gpu-next` on 7.0.0, its HDR pass costs the same with every driver). Watched by the
 maintainer the same day on the 9.0 test image, with 7.5.0's code and the script, on an 81-minute 10-bit HDR10 VP9
 4K60 file: no flicker; mpv counted no frame dropped by the decoder and 11 by the output (how long it ran was not
-recorded), and the colours looked good to the maintainer (compared with plain `--vo=dmabuf-wayland`; whether against
+recorded), and the colours, shown as SDR with KDE's HDR setting off, looked good to the maintainer (compared with plain `--vo=dmabuf-wayland`; whether against
 `gpu-next` side by side was not recorded). 8-bit 4K60 video and 10-bit HEVC and AV1 through the script were measured
 (frame counts, and the flicker meter in [Fixed in 9.0](#fixed-in-90)), not watched. On the 9.0 release image:
 [[PENDING: maintainer's eye test of the release image: plain mpv on the HDR file and a 4K60 clip, "zero-copy output", no flicker; a 1080p film stays on mpv's renderer]].
@@ -369,7 +369,8 @@ with the test build `~pd5`, which has the same change; the user's video above wa
 close to half the frames.
 
 **On 9.0 (Orange Pi 5 Plus, KDE edition)** mpv plays 4K and HDR video above 30 fps through the desktop by itself (the
-script in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom), which has what it costs). The AV1 version of
+script in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom), which has what it costs; KDE's HDR setting is off
+on the image, so HDR video is shown as SDR). The AV1 version of
 the user's video above dropped 7-9 of about 1,200 frames with the script and 524-604 with `gpu-next` (2026-12-21, 20 s
 runs, the 8.5-based test image with driver 6.0.0, whose 10-bit pictures through that output were fixed later: 9.0 has
 7.5.0). A 10-bit AV1 4K60 file that is not HDR is taken by the script too, being 4K; that case was not measured.
@@ -1127,7 +1128,7 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   times a second (2026-12-22 and 2026-12-23): with driver 7.0.0 a picture made of two frames in 24 to 40 % of the
   samples of a 10-bit VP9 HDR10 4K60 clip (16 to 37 % with 6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1;
   with 7.5.0 none, in every codec and setting tried. Watched by the maintainer on the 9.0 test image (2026-12-23), on
-  an 81-minute 10-bit VP9 HDR10 4K60 file: no flicker with plain `--vo=dmabuf-wayland` and 7.5.0's code loaded from a
+  an 81-minute 10-bit VP9 HDR10 4K60 file (shown as SDR, KDE's HDR setting off): no flicker with plain `--vo=dmabuf-wayland` and 7.5.0's code loaded from a
   RAM disk (mpv counted 0 frames dropped by the decoder, 5 by the output; how long each test ran was not recorded),
   with the mpv script (0 and 11), and later with 7.5.0's own driver file, where 7.0.0 had flickered the day before.
   10-bit HEVC and AV1 were measured, not watched. For Chrome's buffers the driver keeps the earlier copy, without the
@@ -1148,7 +1149,8 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   ([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom),
   [VID-9](#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv); an mpv script in the KDE edition). From 9.0 mpv plays
   4K and HDR video above 30 fps through the desktop by itself; VID-6 says what that costs (KDE draws the picture, so
-  mpv's picture settings and Cinemosk's choices do not apply to those videos) and how to turn it off. **On an 8.5
+  mpv's picture settings and Cinemosk's choices do not apply to those videos, and with KDE's HDR setting off, as on
+  the image, HDR video is shown as SDR) and how to turn it off. **On an 8.5
   board:** after driver 7.5.0 (above), the script can be added by hand: download
   [`pidesktop-fastvo.lua`](https://raw.githubusercontent.com/defcom5-rockchip/pi-desktop-recipe/inputs-9.0/userpatches/overlay/pidesktop/etc/mpv/scripts/pidesktop-fastvo.lua)
   from the 9.0 recipe (right-click the link, *Save Link As*), then, in the folder you saved it to,

@@ -203,7 +203,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   film full screen. 10-bit 4K at 60 fps uses most of the GPU on the 5B, and 4K60 10-bit AV1 drops most frames in mpv
   there ([VID-9](KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv)). On the 5 Plus mpv's default
   renderer drops close to half the frames of HDR video at 60 fps; from 9.0 an mpv script plays 4K and HDR video above
-  30 fps through KDE instead (above, and [KNOWN-ISSUES
+  30 fps through KDE instead (HDR shown as SDR; above, and [KNOWN-ISSUES
   VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). What we got wrong: up to 8.5 this item
   said `--vo=dmabuf-wayland` plays a 10-bit 4K60 VP9 video smoothly. That was a frame count; watched, 10-bit video
   through that output flickered until driver 7.5.0 (VID-6).
@@ -283,7 +283,9 @@ we'd rather tell you what's rough than let you find out. Suspend is disabled. 10
 Chromium, Chrome and mpv, and in Firefox (on the GNOME image through our launcher library; VID-5, VID-7); AV1 in Chromium
 can show a rare stale frame mid-stream; on 7.5, in the most demanding 4K60 AV1 scenes, Chrome and Chromium can flicker
 in the lower part of the picture ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75), fixed in 8.0; Firefox is not affected).
-HDR on the maintainer's monitor stays pale, and that is the monitor. The Orange Pi 5B and 5 have two display outputs,
+With GNOME's HDR switch on, HDR on the maintainer's monitor stays pale, and that is the monitor
+([DSP-2](KNOWN-ISSUES.md#dsp-2-hdr-looks-pale--on-the-monitor-we-have-it-is-the-monitor)); on the 5 Plus image KDE's HDR
+setting is off, so HDR video is shown tone-mapped to SDR. The Orange Pi 5B and 5 have two display outputs,
 HDMI 2.1 and DisplayPort over USB-C, nothing else (the 5 Plus adds a second HDMI output, which stops at 4K at 60 Hz, and an HDMI input, untested here:
 HW-2); a passive HDMI-to-DisplayPort adapter cannot work on any computer
 ([DSP-1](KNOWN-ISSUES.md#dsp-1-two-display-outputs-a-passive-hdmi-to-displayport-adapter-cannot-work)).

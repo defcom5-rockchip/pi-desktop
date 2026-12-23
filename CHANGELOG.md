@@ -3,7 +3,7 @@
 ## 9.0 — [[PENDING: release date]]
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 9.0**: 8.5 with video driver 7.5.0, an mpv script that plays 4K and HDR
-video above 30 fps through KDE, *Play with mpv* in the right-click menu of Chrome and Chromium, the yt-dlp nightly with
+video above 30 fps through KDE (HDR shown as SDR: KDE's HDR setting is off on the image), *Play with mpv* in the right-click menu of Chrome and Chromium, the yt-dlp nightly with
 Pro Updates 2.0.0, kernel patch 0045, a machine ID of its own for every board written from it, the firmware package
 pinned to the tested build, and Ubuntu's updates up to 2026-12-23. KDE Plasma 6.6 on Mesa's open Panfrost driver
 (still Ubuntu's 26.2.4) on the kernel's Panthor driver, Ubuntu 26.04 packages, kernel
@@ -31,7 +31,7 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   picture on screen (clips that show their frame number in nine places, read about 185 times a second): with driver
   7.0.0 a picture made of two frames in 24 to 40 % of the samples of a 10-bit VP9 HDR10 4K60 clip (16 to 37 % with
   6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1; with 7.5.0 none. Watched by the maintainer on the test
-  image (2026-12-23), on an 81-minute 10-bit VP9 HDR10 4K60 file: no flicker with plain `--vo=dmabuf-wayland` and
+  image (2026-12-23), on an 81-minute 10-bit VP9 HDR10 4K60 file (shown as SDR, KDE's HDR setting off): no flicker with plain `--vo=dmabuf-wayland` and
   7.5.0's code loaded from a RAM disk, nor with the mpv script, nor later with 7.5.0's own driver file, where 7.0.0
   had flickered the day before. 10-bit HEVC and AV1 were measured, not watched. mpv's default output
   and Firefox were not affected; 8.5's driver, 5.5.0, makes the same copy (read in its source, not run). Details: the
