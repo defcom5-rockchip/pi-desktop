@@ -121,10 +121,11 @@ on the 5 Plus on 2026-12-09 (8.0), 2026-12-21 (the 8.5-based test image: 8.5 wit
 and 2026-12-23 (the 9.0 test image: 9.0 with driver 7.0.0, 7.5.0's code and the script loaded for the tests), below;
 on the 5 Plus worked around from 9.0, whose mpv script plays 4K and HDR video above 30 fps through the
 desktop · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B images. On the 5
-Plus, mpv's default renderer (`gpu-next`) with HDR video above 30 fps shown full screen (at any video size) and with
-the heaviest 4K60 scenes. Up to 8.5 that renderer is the default; on 9.0 it is used for those videos only when it is
-chosen (`--vo=gpu-next` or a `vo=` line in mpv.conf), when the script is switched off, or outside KDE. On 4.0, mpv plays 10-bit through copy-back, which runs
-10-bit 4K60 at about half speed.
+Plus, mpv's default renderer (`gpu-next`) with HDR video above 30 fps at 4K, or at any size full screen, and with
+the heaviest 4K60 scenes. Up to 8.5 that renderer is the default; on 9.0 it draws those videos only when it is chosen
+(`--vo=gpu-next`, or `vo=gpu-next` in mpv.conf), when the script is switched off, when hardware decoding is off or
+does not start, or outside a KDE Wayland session. On 4.0 (Orange Pi 5B), mpv plays 10-bit through copy-back, which
+runs 10-bit 4K60 at about half speed.
 
 5.0's mpv draws 8-bit and 10-bit video zero-copy (VID-7). Measured on the development board, full screen on a 4K@120 output,
 with the image's settings, 20 s after a 5 s settle (frames dropped out of about 1,200; GPU load median):
@@ -342,8 +343,8 @@ mpv script in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom) · m
 image (Orange Pi 5B, Mali driver, mpv `+pd2` binaries = `+pd3`'s, MPP `+pd35`, rockchip-vaapi 3.5.0), 2026-12-09 on
 8.0 (Orange Pi 5 Plus, Mesa's Panfrost driver, mpv `0.42.0-1~pd4`, MPP `+pd36`, rockchip-vaapi 5.0.0), 2026-12-10
 with 8.5's mpv and 2026-12-21 with the script · **Severity:** performance · **Affects:** 10-bit AV1 at 4K and 50-60
-fps in mpv: on the 5B images, on the 5 Plus up to 8.5, and on 9.0 with mpv's default renderer when you ask for it
-(`--vo=gpu-next`); on 7.5 a user measured about the same as on 8.0; other releases were not measured.
+fps in mpv: on the 5B images, on the 5 Plus up to 8.5, and on 9.0 with mpv's default renderer when it draws the
+video (VID-6's Affects line lists when); on 7.5 a user measured about the same as on 8.0; other releases were not measured.
 
 **On 6.0 (Orange Pi 5B, Mali driver):** a 20 s 4K60 10-bit AV1 test clip (SVT-AV1, with film grain, tagged HDR10)
 played full screen on the 4K@120 output: in the 10 s after warm-up mpv dropped 408-476 of about 600 frames, with
