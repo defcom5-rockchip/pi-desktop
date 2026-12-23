@@ -1,7 +1,7 @@
 # Plaid Pi (formerly Pi-Desktop)
 ### The Orange Pi 5, 5B and 5 Plus, as a desktop computer.
 
-**Plaid Pi Plus 8.5** (Orange Pi 5 Plus) · **Plaid Pi 6.0** (Orange Pi 5B and 5; image being rebuilt) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
+**Plaid Pi Plus 9.0** (Orange Pi 5 Plus) · **Plaid Pi 6.0** (Orange Pi 5B and 5; image being rebuilt) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
 [Privacy](PRIVACY.md) · [Legal](LEGAL.md) · [Security](SECURITY.md) · [Website](https://defcom5-rockchip.github.io/pi-desktop/)
 
 > The 2.0.x line on `ubuntu-rockchip` was retired at v2.0.2 (2026-09-23); 4.0 was its successor on a new base; 5.0
@@ -9,12 +9,14 @@
 > Orange Pi 5 Plus with its own KDE Plasma image, 7.0 (2026-11-29) added Pure Audio to it, 7.5 (2026-12-03) fixed the
 > picture that froze in Chrome and Chromium when YouTube switched a video's codec, and three GPU problems, 8.0
 > (2026-12-09) all but ended the flicker of demanding 4K60 AV1 scenes in Chrome, made the first boot lock root when
-> both root-password prompts are left empty and gave Pure Audio playlists, and 8.5 (2026-12-16) keeps Chrome 160 on
-> the video engine and stops the 5 Plus's wired network from stalling — see the [CHANGELOG](CHANGELOG.md).
+> both root-password prompts are left empty and gave Pure Audio playlists, 8.5 (2026-12-16) kept Chrome 160 on the
+> video engine and stopped the 5 Plus's wired network from stalling, and 9.0 ([[PENDING: release date]]) lets mpv keep
+> up with 4K and HDR video on the 5 Plus, adds *Play with mpv* to Chrome and Chromium and gives every board its own
+> machine ID — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor
-kernel merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 8.5, backported
-upstream fixes): **Plaid Pi Plus 8.5** for the Orange Pi 5 Plus (RK3588; KDE Plasma 6.6 on Mesa's open Panfrost driver
+kernel merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 9.0, backported
+upstream fixes): **Plaid Pi Plus 9.0** for the Orange Pi 5 Plus (RK3588; KDE Plasma 6.6 on Mesa's open Panfrost driver
 on the kernel's Panthor driver, kernel 6.1.191) and **Plaid Pi 6.0** for the Orange Pi 5B and Orange Pi 5 (RK3588S;
 GNOME 50 on Arm's Mali driver, kernel 6.1.189; its image is being rebuilt). Not affiliated with or endorsed by
 Canonical or Armbian. Not a Raspberry Pi product.
@@ -36,7 +38,11 @@ were checked on that board, and each says how. The 8.0 image was checked on an O
 items marked 8.0 were checked on that board, and each says how. The 8.5 image was checked on the same board
 (2026-12-16: 170 of 171 first-boot checks on the very first boot, when resizing the card brought the desktop up 2.3 s
 past the check's 30 s limit, and 171 of 171 after a restart); items marked 8.5 were checked on that board, on
-the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says which.
+the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says which. The 9.0 image was checked on the
+same board ([[PENDING: date]]: [[PENDING: first-boot check result]] on the very first boot,
+[[PENDING: restart check result]] after a restart); items marked 9.0 were checked on that board, on the 9.0 image or on
+a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for the tests, or 8.5 with kernel patch
+0045), and each says which.
 
 - **Pure Audio (new in 7.0): the 5 Plus as a quiet music player for a USB DAC that you run from a phone.** The Pure
   Audio menu entry (or `pure-audio on`) closes the desktop, with no restart, and mpv plays your music straight to a
@@ -56,9 +62,9 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
   mid-song (by ear; nothing measured at the cable). That adapter takes no 88.2 or 176.4 kHz: such files are resampled,
   and the page says so. The page has no password: anyone on your network can use it while Pure Audio is on, saved
   playlists included ([SECURITY.md](SECURITY.md)). After its Shut down, switch the board's power off and on to start
-  it again. "Pure Audio Guide.pdf" in the first account's Documents folder has every step; on 8.5 it is the guide
-  written for 8.0, with playlists, plus one troubleshooting row (8.0's image has the 7.0 guide, without playlists). It
-  is attached to the 8.5 release as
+  it again. "Pure Audio Guide.pdf" in the first account's Documents folder has every step; on 8.5 and 9.0 it is the
+  guide written for 8.0, with playlists, plus one troubleshooting row (8.0's image has the 7.0 guide, without
+  playlists). It is attached to the 8.5 release as
   [Pure-Audio-Guide-8.5.pdf](https://github.com/defcom5-rockchip/pi-desktop/releases/download/v8.5.0/Pure-Audio-Guide-8.5.pdf),
   and [KNOWN-ISSUES AUD-3](KNOWN-ISSUES.md#aud-3-pure-audio--what-to-know-70) has what to know (and
   [AUD-4](KNOWN-ISSUES.md#aud-4-pure-audio-stopped-once-with-the-usb-adapter-on-the-usb-c-port-85) the one time the
@@ -74,7 +80,26 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
   could take a packet it had just handed to the chip for one already sent and clear it, because a read barrier (it
   makes the processor read two values in the right order) was missing; kernel patch 0044 adds it. On the test board,
   in one boot (2026-12-11), the patched driver stalled in none of 200 large NFS reads and
-  the unmodified one in 3 of 40 ([KNOWN-ISSUES](KNOWN-ISSUES.md#fixed-in-85)).
+  the unmodified one in 3 of 40 ([KNOWN-ISSUES](KNOWN-ISSUES.md#fixed-in-85)). 9.0 adds a guard to the same driver's
+  clean-up (kernel patch 0045, [CHANGELOG](CHANGELOG.md)).
+- **mpv keeps up with 4K and HDR video on the 5 Plus (new in 9.0).** On Mesa's Panfrost driver mpv's default
+  renderer takes 20 to 24 ms of GPU time for a frame of HDR video, more than the 16.7 ms a frame has at 60 fps, so it
+  dropped close to half the frames of HDR video and of the heaviest 4K60 scenes. An mpv script in the KDE edition
+  plays 4K and HDR video above 30 fps through KDE's video path instead (`--vo=dmabuf-wayland`). A 10-bit HDR10 AV1
+  4K60 video dropped 7-9 of about 1,200 frames with it, against 524-604 without (2026-12-21, a test image with an
+  earlier driver), and the maintainer watched an 81-minute 10-bit HDR10 VP9 4K60 file with it and 9.0's driver code:
+  no flicker (2026-12-23). The cost: KDE scales those videos and maps HDR to the screen, so mpv's picture settings and
+  Cinemosk's choices do not apply to them; `mpv --vo=gpu-next` plays a file the old way
+  ([KNOWN-ISSUES VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). Video driver 7.5.0
+  made it possible: before it, 10-bit pictures through that output could show two frames at once
+  ([Fixed in 9.0](KNOWN-ISSUES.md#fixed-in-90)).
+- ***Play with mpv* (new in 9.0).** In Chrome or Chromium, right-click a link to a video (on YouTube, its thumbnail
+  or title) and choose *Play link with mpv*, or right-click the page and choose *Play page with mpv*: the video opens
+  in mpv's own window, and a video in a playlist brings the whole playlist. Plaid Pi's own extension and helper hand
+  mpv one http or https address and nothing else. yt-dlp, which mpv uses for YouTube, is in the image as its nightly
+  build, kept current by Pro Updates; YouTube also needs Deno, which Pro Updates offers to install. For Firefox the
+  How-To recommends ff2mpv, which you install yourself. Checked by the maintainer in both browsers on a test image
+  (8.5 with kernel patch 0045 and *Play with mpv* added, 2026-12-21), with a YouTube playlist.
 - **An Orange Pi 5 Plus image (new in 6.5): KDE Plasma 6.6 on the open Panthor GPU driver.** The same video stack, the
   Plaid look on Plasma, Dolphin with the Network Drive and disc menus, 4K at 120 Hz on its first HDMI output; tested on one
   5 Plus here (what was not: [KNOWN-ISSUES HW-2](KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested)).
@@ -108,13 +133,13 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
   that stops at 4K at 60 Hz, so there 120 Hz is offered only up to 2560×1440 (both outputs' limits checked on our board,
   2026-12-03).
 - **A flicker-free desktop and browser.** On the 6.0 image the GPU's proprietary user-space driver instead of Mesa
-  panfork, on the 6.5, 7.0, 7.5, 8.0 and 8.5 images Mesa's open Panfrost driver on the kernel's Panthor driver, and AFBC
+  panfork, on the 6.5, 7.0, 7.5, 8.0, 8.5 and 9.0 images Mesa's open Panfrost driver on the kernel's Panthor driver, and AFBC
   scanout rejected in the kernel (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is
   gone. Video in Chrome and Chromium on 7.5 was a separate matter, fixed in 8.0:
   [VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75).
 - **Hardware video, including 10-bit and AV1, in Chromium** (shipped on the 6.0 image, a first-click install on the 6.5,
-  7.0, 7.5, 8.0 and 8.5 KDE images). Our
-  [rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi) driver (5.5.0 on 8.5, 4.0.0 on 6.0), on our
+  7.0, 7.5, 8.0, 8.5 and 9.0 KDE images). Our
+  [rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi) driver (7.5.0 on 9.0, 4.0.0 on 6.0), on our
   build of Rockchip's
   MPP library. Measured on 4.0 (2026-10-03): Chromium decodes a 4K HEVC **Main 10** file on the video engine — 595
   frames, none dropped, about a fifth of the CPU (21 % across its processes) — so Jellyfin direct-plays 10-bit
@@ -125,8 +150,8 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
   YouTube 4K60 AV1 on the video engine with 1.2–1.5 % of frames dropped after start-up, where driver 3.0.0 dropped
   91–95 %; Chromium and Chrome start AV1 playback clean in 10 of 10 measured first plays (VID-5). mpv (0.41 in 6.0, 0.42 from 6.5) goes
   through VA-API, with profiles that keep DVDs and Blu-rays from stuttering at 120 Hz.
-- **The Number Nine video driver.** Our VA-API driver, rockchip-vaapi (5.5.0 "Imagine 128" on 8.5, 4.0.0 "Pepper Pro"
-  on 6.0), hands video to the RK3588's video engine, so Chromium, Chrome, Firefox and mpv decode H.264, HEVC, VP9 and
+- **The Number Nine video driver.** Our VA-API driver, rockchip-vaapi (7.5.0 "Ticket to Ride" on 9.0, 4.0.0 "Pepper
+  Pro" on 6.0), hands video to the RK3588's video engine, so Chromium, Chrome, Firefox and mpv decode H.264, HEVC, VP9 and
   AV1, 8- and 10-bit, in hardware (KNOWN-ISSUES lists the exceptions). 4.0.0 rebuilds the H.264 and HEVC headers per
   picture, so most of the streams earlier releases decoded wrong now decode bit-exact (VID-8: H.264 conformance 74 →
   111 of 135, HEVC 17 → 141 of 147). For AV1 it rebuilds the headers MPP needs from the VA-API parameters, and with
@@ -147,10 +172,16 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
   kernel and mpv) with the 5.5.0 code; Chromium 160 takes the same path but was not tried). It also gives a player a
   copy of each 8-bit picture unless the player asks for every picture it shows and waits for it; mpv's
   `--vo=dmabuf-wayland` had shown some 8-bit pictures out of order (KNOWN-ISSUES,
-  [Fixed in 8.5](KNOWN-ISSUES.md#fixed-in-85)).
+  [Fixed in 8.5](KNOWN-ISSUES.md#fixed-in-85)). 6.0.0 checks the RGA engine's 10-bit output before it trusts it, and
+  7.0.0 has the fixes of a review of the driver's code (VP9 at odd sizes, a 10-bit VP9 crash in FFmpeg at some widths,
+  AV1 without order hints). 7.5.0 (9.0) waits until the desktop's GPU has finished reading a buffer before it copies
+  the next picture into it, so 10-bit video through mpv's `--vo=dmabuf-wayland` no longer shows two frames at once
+  (none in the samples, where 7.0.0 showed two frames in 24 to 40 % on a 10-bit VP9 clip:
+  [Fixed in 9.0](KNOWN-ISSUES.md#fixed-in-90)).
   A fork of Eduardo García-Mádico Portabella's driver:
   [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi). *Number Nine* is a tribute to
-  the 1980s graphics-card maker, whose Pepper co-processor boards and Imagine 128 card name the releases; not
+  the 1980s graphics-card maker, whose Pepper co-processor boards, Imagine 128 card and Ticket to Ride chip name the
+  releases; not
   affiliated with or endorsed by Number Nine or the successors to its assets.
 - **GPU fixes (7.5, kernel 0041–0043).** The GPU now slows down for heat at 85 °C with the CPUs; with the Panthor
   driver it kept its full clock up to the 115 °C shutdown. A speed change that arrives while the GPU is going to sleep or
@@ -165,11 +196,13 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
   4K60 VP9 runs 44 % faster for 10-bit and 29 % for 8-bit than on one core.
 - **Full-screen video capable.** 4K video decoded on the video engine — H.264, HEVC, VP9 and AV1, 8- and 10-bit — and
   drawn zero-copy by mpv, full screen on a 4K monitor at 120 Hz; on the GNOME image the screensaver already loops a
-  film full screen. 10-bit 4K at 60 fps uses most of the GPU on the 5B; on the 5 Plus, mpv's default renderer drops
-  close to half the frames of a 10-bit 4K60 VP9 video, which `--vo=dmabuf-wayland` plays smoothly ([KNOWN-ISSUES
-  VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)); and 4K60 10-bit AV1 drops most frames
-  in mpv on the 5B, and close to half on the 5 Plus with 8.5's mpv
-  ([VID-9](KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv)).
+  film full screen. 10-bit 4K at 60 fps uses most of the GPU on the 5B, and 4K60 10-bit AV1 drops most frames in mpv
+  there ([VID-9](KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv)). On the 5 Plus mpv's default
+  renderer drops close to half the frames of HDR video at 60 fps; from 9.0 an mpv script plays 4K and HDR video above
+  30 fps through KDE instead (above, and [KNOWN-ISSUES
+  VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). What we got wrong: up to 8.5 this item
+  said `--vo=dmabuf-wayland` plays a 10-bit 4K60 VP9 video smoothly. That was a frame count; watched, 10-bit video
+  through that output flickered until driver 7.5.0 (VID-6).
 - **Netflix and Prime Video in the browsers (new in 6.0).** Install Google Chrome with one click; Chromium and Firefox
   then use Chrome's Widevine module too, so keep Chrome installed (nothing is copied; it stays Google's install).
   Checked on the 6.0 test builds: Netflix plays in Chrome, Chromium and Firefox, Prime Video in Firefox and Chrome, and
@@ -196,10 +229,13 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
   on the GNOME image, SDDM on the KDE image); Log Out back in GNOME's power menu.
 - **Fixes you would otherwise find yourself.** GUI password prompts hang on Ubuntu 26.04 with a 6.1 kernel
   (polkit's new helper wants Linux 6.5) — fixed. A large file copy could get the whole session killed by
-  systemd-oomd — fixed. The first boot asks for a computer name instead of every board having the same name.
+  systemd-oomd — fixed. The first boot asks for a computer name instead of every board having the same name. From
+  9.0 every board also makes its own machine ID at its first boot; up to 8.5 every board written from one image had
+  the same one ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)).
 - **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes);
   7.0: 1.34 GiB (1,437,802,726 bytes), with the firmware for chips its kernel has no driver for left out; 7.5: 1.34 GiB
-  (1,435,668,868 bytes); 8.0: 1.35 GiB (1,446,108,735 bytes); 8.5: 1.35 GiB (1,453,505,142 bytes). Firefox, LibreOffice, GIMP,
+  (1,435,668,868 bytes); 8.0: 1.35 GiB (1,446,108,735 bytes); 8.5: 1.35 GiB (1,453,505,142 bytes); 9.0:
+  [[PENDING: image size in GiB and bytes]]. Firefox, LibreOffice, GIMP,
   Inkscape, Thunderbird, VSCodium and Google Chrome sit in the app grid or the Application Launcher (Chrome and Firefox in
   the GNOME dock; Chrome, Chromium and Firefox in the KDE panel) as placeholders that download the real app from its own
   repository on the first click, then step aside; on the KDE image Chromium is one more such install. All seven
@@ -217,7 +253,9 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
   log in over SSH with a password, only with a key; system changes ask for your password, and Network Drive logins are
   stored readable by root only.
 - **Updates that cannot undo the work.** Ubuntu's security updates and the browsers' own repositories update daily
-  by themselves; Pro Updates 1.5.0 shows and applies the rest when you open it. The kernel, device
+  by themselves; Pro Updates (2.0.0 on 9.0, 1.5.0 before) shows and applies the rest when you open it, and from 9.0
+  also keeps the image's yt-dlp nightly current and offers Deno, which yt-dlp needs for YouTube, checking each against
+  the signature or the checksums Pro Updates pins. The kernel, device
   tree, bootloader, BSP and firmware packages are held and change only with Plaid Pi releases — otherwise
   Armbian's next release would replace the kernel and silently drop the patches. On 4.0 the daily automatic
   updates were switched off (Armbian's default): run `sudo apt update && sudo apt upgrade`, or turn them on as
@@ -225,8 +263,8 @@ the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says 
 
 ## Honest scope
 
-**Supported boards:** the **Orange Pi 5 Plus** (the 8.5 image, like 6.5, 7.0, 7.5 and 8.0, is built for it and tested on
-it), the **Orange Pi 5B**,
+**Supported boards:** the **Orange Pi 5 Plus** (the 9.0 image, like 6.5, 7.0, 7.5, 8.0 and 8.5, is built for it and
+tested on it), the **Orange Pi 5B**,
 which the 6.0 image is built for and tested on, and the original **Orange Pi 5**, which uses the 5B image: same chip, and the 5B's device tree is the 5's plus the eMMC and the
 Wi-Fi/Bluetooth module, minus the SPI flash. We have no Orange Pi 5 to test on, so the 5 is supported through
 [issues](../../issues), pull requests to the [recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe) and [Discussions](../../discussions); readers
@@ -251,8 +289,9 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 
 ## Download
 
-**Plaid Pi Plus 8.5 for the Orange Pi 5 Plus** — [Releases](../../releases):
-`Plaid-Pi-Plus-8.5-orangepi5-plus.img.zst` (1.35 GiB; 6.58 GiB written; a 16 GB card or more) and its `.sha256`.
+**Plaid Pi Plus 9.0 for the Orange Pi 5 Plus** — [Releases](../../releases):
+`Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` ([[PENDING: compressed size in GiB]]; [[PENDING: written size in GiB]]
+written; a 16 GB card or more) and its `.sha256`.
 **Plaid Pi 6.0 for the Orange Pi 5B and 5** — the image was withdrawn and is being rebuilt; the rebuilt image will be
 linked here. Verify the checksum, write the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`),
 boot. The first boot grows the filesystem to the card, then asks (in a text console) for a root password, then a user,
@@ -271,32 +310,34 @@ recovery.
 
 **Built on Armbian, by hook.** Plaid Pi images are built from pinned Armbian build-framework inputs. Armbian owns
 the RK3588 boot chain: U-Boot, partition layout, kernel branch, device trees, modules, firmware, board-support
-packages and the first-boot filesystem resize. Plaid Pi changes the kernel there: upstream stable 6.1.191 (6.5 to 8.5)
-or 6.1.189 (6.0) merged into Armbian's branch, and the recipe's patches (41 in 8.5, numbered 0001–0044 with gaps; 40 in
-7.5 and 8.0, 0001–0043; 37 in 7.0, 0001–0040; 25 in 6.5, 0001–0028; 16 in 6.0, 0001–0017; of the 41, 26 are Plaid
-Pi's, 3 Armbian's and 12 upstream fixes) applied through Armbian's own `userpatches` mechanism, all published with the source. Everything
+packages and the first-boot filesystem resize. Plaid Pi changes the kernel there: upstream stable 6.1.191 (6.5 to 9.0)
+or 6.1.189 (6.0) merged into Armbian's branch, and the recipe's patches (42 in 9.0, numbered 0001–0045 with gaps; 41 in
+8.5, 0001–0044; 40 in 7.5 and 8.0, 0001–0043; 37 in 7.0, 0001–0040; 25 in 6.5, 0001–0028; 16 in 6.0, 0001–0017; of the
+42, 27 are Plaid Pi's, 3 Armbian's and 12 upstream fixes) applied through Armbian's own `userpatches` mechanism, all published with the source. Everything
 else is a userspace layer applied through Armbian's late image hook, `customize-image.sh`, and every line of it is in
 the recipe repository.
 There is no default user: the first boot creates yours. The image is built with Armbian's default root password, 1234.
 On 4.0 to 7.5 it stays unless you set a new one when the first boot asks; from 8.0 the first boot replaces it with
 yours or, after two empty answers, locks root when the setup is finished
 ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password) has the exceptions). From 7.0 each board
-makes its own SSH keys and self-signed certificate.
+makes its own SSH keys and self-signed certificate, and from 9.0 its own machine ID
+([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)).
 
 Don't trust the image; audit the recipe.
 
 - **Recipe** — the Armbian `userpatches/` layer: build config, customize script, overlay (every service, rule
   and script), kernel patches, package build scripts:
   [defcom5-rockchip/pi-desktop-recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe).
-- **Kernel** — Armbian's `rk-6.1-rkr7.2` at commit `44bbd021` merged with upstream stable v6.1.191 (8.5: tag
-  `pi-desktop-8.5`, the same commit as 8.0's `pi-desktop-8.0`, 7.5's `pi-desktop-7.5`, 7.0's `pi-desktop-7.0` and 6.5's
-  `pi-desktop-6.5`; the recipe's patches applied at build time; from 8.0 the kernel is built with `vgem`,
+- **Kernel** — Armbian's `rk-6.1-rkr7.2` at commit `44bbd021` merged with upstream stable v6.1.191 (9.0: tag
+  `pi-desktop-9.0`, the same commit as 8.5's `pi-desktop-8.5`, 8.0's `pi-desktop-8.0`, 7.5's `pi-desktop-7.5`, 7.0's
+  `pi-desktop-7.0` and 6.5's `pi-desktop-6.5`; the recipe's patches applied at build time; from 8.0 the kernel is built with `vgem`,
   `CONFIG_DRM_VGEM=m`) or v6.1.189
   (5.0–6.0: tag `pi-desktop-5.0`, all but 0016 also as commits on the tag; 0016 patches drivers Armbian adds at build
   time; 4.0: tag `pi-desktop-4.0`):
   [defcom5-rockchip/linux-rockchip](https://github.com/defcom5-rockchip/linux-rockchip).
 - **Video driver** — [defcom5-rockchip/rockchip-vaapi](https://github.com/defcom5-rockchip/rockchip-vaapi),
-  release [v5.5.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0) (8.5;
+  release [v7.5.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0) (9.0;
+  [v5.5.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0) for 8.5,
   [v5.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.0.0) for 8.0,
   [v4.5.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.5.0) for 7.5,
   [v4.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v4.0.0) for 6.0).
