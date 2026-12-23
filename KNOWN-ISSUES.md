@@ -117,7 +117,7 @@ Chromium and Chrome both played a 10-bit HDR VP9 4K60 file on the video engine w
 ### VID-6: 10-bit 4K60 in mpv leaves little GPU headroom
 
 **Status:** measured on the Orange Pi 5B images 2026-10-09 (5.0, mpv `0.41.0-2ubuntu4+pd1`) and 2026-10-24 (6.0), and
-on the 5 Plus on 2026-12-09 (8.0) and from 2026-12-21 to 2026-12-23 (test cards for 9.0, below); on the 5 Plus worked
+on the 5 Plus on 2026-12-09 (8.0) and from 2026-12-21 to 2026-12-23 (test images for 9.0, below); on the 5 Plus worked
 around from 9.0, whose mpv script plays 4K and HDR video above 30 fps through the desktop · **Severity:** performance ·
 **Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B images; on the 5 Plus, HDR video above 30 fps at any size
 and the heaviest 4K60 scenes, with mpv's default renderer: by default up to 8.5, on 9.0 only when you ask for that
@@ -182,7 +182,7 @@ starts) or HDR (PQ or HLG, known from its first picture, so an HDR video below 4
 mpv's terminal then says "zero-copy output". If hardware decoding does not start, the script goes back to the default
 renderer, which shows software-decoded pictures.
 
-Dropped frames of about 1,200 in 20 s runs on the 4K@120 output (2026-12-21, an 8.5-based test card with driver
+Dropped frames of about 1,200 in 20 s runs on the 4K@120 output (2026-12-21, the 8.5-based test image with driver
 6.0.0):
 
 | Video | `gpu-next` | with the script |
@@ -224,7 +224,7 @@ What the script costs:
 
 **What we got wrong:** the 8.0 and 8.5 README said `--vo=dmabuf-wayland` "plays smoothly" a 10-bit 4K60 VP9 video,
 and VID-6 and VID-9 suggested that output for 10-bit 4K60. That came from counting frames, not from watching.
-Watched on 2026-12-22 (a 9.0 test card), 10-bit video through that output flickered on the right side and at the
+Watched on 2026-12-22 (the 9.0 test image), 10-bit video through that output flickered on the right side and at the
 bottom, where the picture moved, with drivers 6.0.0 and 7.0.0. 8.5's driver, 5.5.0, makes the same copy (read in its
 source; not run). On an 8.5 board, play 10-bit video with mpv's default output, or install driver 7.5.0
 ([Fixed in 9.0](#fixed-in-90)).
@@ -363,7 +363,7 @@ close to half the frames.
 **On 9.0 (Orange Pi 5 Plus, KDE edition)** mpv plays 4K and HDR video above 30 fps through the desktop by itself (the
 script in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom), which has what it costs). The AV1 version of
 the user's video above dropped 7-9 of about 1,200 frames with the script and 524-604 with `gpu-next` (2026-12-21, 20 s
-runs, an 8.5-based test card with driver 6.0.0, whose 10-bit pictures through that output were fixed later: 9.0 has
+runs, the 8.5-based test image with driver 6.0.0, whose 10-bit pictures through that output were fixed later: 9.0 has
 7.5.0). A 10-bit AV1 4K60 file that is not HDR is taken by the script too, being 4K; that case was not measured.
 
 **YouTube in mpv on 9.0:** yt-dlp is in the image (the nightly build, in `/usr/local/bin`, kept current by Pro
@@ -854,7 +854,7 @@ tested. The ID is not sent to the maintainer. To see whether two boards share on
 the same 32 characters means the same ID.
 
 **Fixed in 9.0.** The image ships with an empty `/etc/machine-id` and no D-Bus copy, and each board makes its own ID
-at its first boot. Checked on an Orange Pi 5 Plus with a 9.0 test card (2026-12-22): at the first boot the board made
+at its first boot. Checked on an Orange Pi 5 Plus with the 9.0 test image (2026-12-22): at the first boot the board made
 its own ID from the random generator and saved it to the card, and the D-Bus file is a link to it. On the 9.0 release
 image: [[PENDING: the release image first-boot check "own machine ID, made on this board"]].
 
@@ -1108,7 +1108,7 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   still areas looked clean. mpv's default output and Firefox were not affected. The driver copies each 10-bit picture
   into the buffer that mpv hands to KDE, and KDE's GPU could still be reading the previous picture from that buffer
   when the copy began; 7.5.0 first waits until the GPU has finished reading, at most 40 ms per picture. Measured on
-  9.0 test cards with clips that show their frame number in nine places, read from the picture on screen about 185
+  the 9.0 test image with clips that show their frame number in nine places, read from the picture on screen about 185
   times a second (2026-12-22 and 2026-12-23): with driver 7.0.0 a picture made of two frames in 24 to 40 % of the
   samples of a 10-bit VP9 HDR10 4K60 clip (16 to 37 % with 6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1;
   with 7.5.0 none, in every codec and setting tried. Watched by the maintainer: no flicker on an 81-minute 10-bit VP9
@@ -1119,7 +1119,7 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   7.5.0: download `rockchip-vaapi_7.5.0-1_arm64.deb` from the driver's
   [v7.5.0 release](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0), then, in the folder you
   saved it to, `sudo apt install ./rockchip-vaapi_7.5.0-1_arm64.deb --allow-change-held-packages` (8.5 holds the
-  package), and restart mpv and the browsers. Leave 8.5's `vgem` module as it is. 7.5.0 was tested on 9.0 test cards
+  package), and restart mpv and the browsers. Leave 8.5's `vgem` module as it is. 7.5.0 was tested on the 9.0 test image
   (8.5's kernel with patch 0045, 8.5's mpv and Mesa); the upgrade itself has not been run on an 8.5 board.
 - **mpv dropped close to half the frames of HDR and 4K60 video on the 5 Plus**
   ([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom),
