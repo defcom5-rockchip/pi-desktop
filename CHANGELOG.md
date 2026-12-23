@@ -8,8 +8,7 @@ right-click menu of Chrome and Chromium, the yt-dlp nightly with Pro Updates 2.0
 its own for every board written from it, the firmware package pinned to the tested build, and Ubuntu's updates up to
 2026-12-23. KDE Plasma 6.6 on Mesa's open Panfrost driver (still Ubuntu's 26.2.4) on the kernel's Panthor driver,
 Ubuntu 26.04 packages, kernel `6.1.191-vendor-rk35xx` (tag `pi-desktop-9.0`, the same commit as 8.5's; the recipe
-applies 42 patches, 0045 new). One image, `Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` ([[PENDING: image size in bytes
-and GiB]]). The Orange Pi 5B and 5 stay on 6.0, whose image is being rebuilt.
+applies 42 patches, 0045 new). One image, `Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` ([[PENDING: image size in bytes and GiB]]). The Orange Pi 5B and 5 stay on 6.0, whose image is being rebuilt.
 
 Checked: 173 of 173 checks of the image file (2026-12-23). Unless an item says otherwise, the board tests below ran
 on one of two test images: the 9.0 test image of 2026-12-22 ("the test image": 9.0 with driver 7.0.0 and without the
