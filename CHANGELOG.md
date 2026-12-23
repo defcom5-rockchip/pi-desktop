@@ -72,8 +72,8 @@ boot; after a restart: [[PENDING: restart check result]].
   own window; a video in a playlist brings the whole playlist (> and < go to the next and the previous video). An
   extension and a small helper program (a native-messaging host) that hands mpv one http or https address, with
   certificate checks on, and takes requests from that extension only. Both browsers are first-click installs on the
-  KDE image; once installed, each adds the extension by itself the next time it starts, without asking, and the
-  entries are there from then on. Chrome's Safety Check may list *Play with mpv* as not from the Chrome Web Store: it
+  KDE image; once installed, each adds the extension by itself when it starts, without asking, and the entries
+  are there from then on. Chrome's Safety Check may list *Play with mpv* as not from the Chrome Web Store: it
   is Plaid Pi's own, choose *Keep*. For Firefox the How-To recommends ff2mpv, which you install yourself; Plaid Pi
   does not ship it (its licence adds a restriction on use). Checked on an Orange Pi 5 Plus with 1.5.0 on the 8.5-based
   test image (2026-12-21): the maintainer played videos from both browsers' menus and went to the next video of a
