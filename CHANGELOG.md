@@ -125,7 +125,9 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
 - **The firmware package is pinned.** The Armbian framework builds `armbian-firmware` from the newest commit of
   Armbian's firmware repository on the day of the build, and the first 9.0 test build picked up newer commits by
   itself that no card test had run with (new files for a Qualcomm Wi-Fi/Bluetooth card among them). From 9.0 the
-  build takes commit 316863bc of 2026-12-12, the one 8.5's package was built from: 9.0 has 8.5's firmware package.
+  build takes commit 316863bc of 2026-12-12, the one 8.5's package was built from: 9.0 has 8.5's firmware package. The
+  pin is in the recipe, `framework/config/sources/git_sources.json`, which the recipe README's build step copies into
+  the framework checkout.
 - **The KDE How-To** on the desktop has two new paragraphs: *Play with mpv* (with ff2mpv for Firefox and Deno for
   YouTube), and 4K and HDR video through KDE's video path. The image notice (`/usr/share/doc/pi-desktop/copyright`)
   lists the mpv script, yt-dlp and *Play with mpv*.
