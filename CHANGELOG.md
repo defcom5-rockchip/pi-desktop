@@ -53,10 +53,11 @@ boot; after a restart: [[PENDING: restart check result]].
   network can be taken for the same client (which of these happen on Plaid Pi was not tested). The 9.0 image ships
   with an empty `/etc/machine-id` and no D-Bus copy. Checked on the test image: the board made its own ID
   at the first boot. Boards set up from an earlier image keep the shared ID (SYS-7).
-- **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, found after 8.5's release in a review of the
-  driver's code and while testing it; 7.5.0 contains both). 10-bit video at a width that is not a multiple of 4, or at
-  an odd height (YouTube's 480p HDR VP9 stream is 854×480), made the kernel log a line for every picture; such pictures
-  are now repacked on the CPU. VP9 pictures of odd width or height lost their last row of colour samples and the last
+- **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, found after 8.5's release while testing a user's
+  report and in a review of the driver's code; 7.5.0 contains both). 10-bit video at a width that is not a multiple of
+  4, or at an odd height (YouTube's 480p HDR VP9 stream is 854×480), made the kernel log a line for every picture (seen
+  with 8.5's driver, 5.5.0); such pictures are now repacked on the CPU. The faults below were measured with 6.0.0;
+  5.5.0 was not run for them. VP9 pictures of odd width or height lost their last row of colour samples and the last
   colour sample of each row. A 10-bit VP9 clip at 1434×806 ended FFmpeg with a segmentation fault in 13 of 30 runs
   (now it plays to its end; its picture is still not right at that width). AV1 streams with order hints switched off,
   which are rare, did not decode. The driver also checks what a program hands it before using it. And 6.0.0 checks

@@ -1135,9 +1135,10 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   ([SYS-7](#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)): from 9.0 each board makes
   its own at its first boot. **On a board set up from an earlier image:** see SYS-7.
 - **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, both contained in 7.5.0; found after 8.5's release,
-  in a review of the driver's code and while testing it). 10-bit video at a width that is not a multiple of 4, or at an
-  odd height (YouTube's 480p HDR VP9 stream is 854×480), made the kernel log a line for every picture, although the
-  picture was right; such pictures are now repacked on the CPU. VP9 pictures of odd width or height lost their last
+  while testing a user's report and in a review of the driver's code). 10-bit video at a width that is not a multiple
+  of 4, or at an odd height (YouTube's 480p HDR VP9 stream is 854×480), made the kernel log a line for every picture,
+  although the picture was right (seen with 8.5's driver, 5.5.0); such pictures are now repacked on the CPU. The
+  faults below were measured with 6.0.0; 5.5.0 was not run for them. VP9 pictures of odd width or height lost their last
   row of colour samples and the last colour sample of each row. A 10-bit VP9 clip at 1434×806 ended FFmpeg with a
   segmentation fault in 13 of 30 runs; it now plays to its end, though its picture is still not right at that width.
   AV1 streams with order hints switched off (rare) did not decode. The driver also checks what a program hands it
