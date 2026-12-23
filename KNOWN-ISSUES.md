@@ -1143,6 +1143,7 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   same drops as 7.0.0. No browser ran on 7.5.0's own driver file, and Chromium and GStreamer were not run (the
   driver's
   [KI-34](https://github.com/defcom5-rockchip/rockchip-vaapi/blob/v7.5.0/KNOWN-ISSUES.md#ki-34-mpv---vodmabuf-wayland--10-bit-pictures-show-two-frames-at-once-under-kde-plasma-a-copy-into-a-buffer-the-compositor-still-reads--fixed-in-v750)).
+
   **On an 8.5 board:** play 10-bit video with mpv's default output (without `--vo=dmabuf-wayland`), or install driver
   7.5.0 (not tried on an 8.5 board; 7.5.0's code was tested on the 9.0 test image, which has 8.5's mpv and Mesa and
   8.5's kernel with patch 0045):
