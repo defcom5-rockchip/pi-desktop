@@ -85,7 +85,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   clean-up (kernel patch 0045, [CHANGELOG](CHANGELOG.md)).
 - **mpv keeps up with 4K and HDR video on the 5 Plus (new in 9.0).** On Mesa's Panfrost driver mpv's default
   renderer takes 20 to 24 ms of GPU time for a frame of HDR video, more than the 16.7 ms a frame has at 60 fps, so it
-  dropped close to half the frames of HDR video and of the heaviest 4K60 scenes. An mpv script in the KDE edition
+  dropped close to half the frames of HDR video and up to half in the heaviest 4K60 scenes. An mpv script in the KDE edition
   plays 4K and HDR video above 30 fps through KDE's video path instead (`--vo=dmabuf-wayland`). A 10-bit HDR10 AV1
   4K60 video dropped 7-9 of about 1,200 frames with it, against 524-604 without (2026-12-21, a test image with an
   earlier driver), and the maintainer watched an 81-minute 10-bit HDR10 VP9 4K60 file with it and 9.0's driver code on

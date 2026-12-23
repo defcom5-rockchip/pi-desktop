@@ -39,7 +39,7 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   Details: the
   driver's [7.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0) and KNOWN-ISSUES,
   Fixed in 9.0.
-- **mpv dropped close to half the frames of HDR video at 60 fps and of the heaviest 4K60 scenes on the 5 Plus (VID-6,
+- **mpv dropped close to half the frames of HDR video at 60 fps and up to half in the heaviest 4K60 scenes on the 5 Plus (VID-6,
   VID-9).** On Mesa's Panfrost driver mpv's default renderer, `gpu-next`, takes 20 to 24 ms of GPU time to draw a
   frame of HDR video, and at 60 frames a second a frame has 16.7 ms; full screen, the size of the video does not
   matter. A new mpv script in the KDE edition, `/etc/mpv/scripts/pidesktop-fastvo.lua`, plays 4K and HDR video above
@@ -47,7 +47,7 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   `gpu-next`.
   On 2026-12-21 (the 8.5-based test image with driver 6.0.0, 20 s runs of about 1,200 frames) a 10-bit HDR10 AV1 4K60
   video dropped 7-9 frames with the script and 524-604 without, its VP9 version 1-8 and 487-558, the heaviest
-  stretch of an 8-bit AV1 4K60 video 5-10 and 545-588 (a light stretch 9 and 20-27), and 10-bit HDR10 HEVC at 1080p60
+  stretch of an 8-bit AV1 4K60 video 5-10 and 457-588 (a light stretch 9 and 20-27), and 10-bit HDR10 HEVC at 1080p60
   full screen 7-8 and 519-556. With 7.5.0's code (2026-12-23, plain `--vo=dmabuf-wayland`, without the script's
   decoder queue) a 10-bit HDR10 VP9 4K60 clip dropped 4 of about 1,200 frames at 60 Hz and 8 at 120 Hz, and 467 to
   492 with `gpu-next` (`gpu-next` on 7.0.0; its HDR pass costs the same with every driver). The maintainer watched the

@@ -173,7 +173,7 @@ screen, so an HDR video at 1080p or 1440p played full screen costs as much as a 
 left it above 16.7 ms (17.9 ms at best); for HDR video the screen at 60 Hz instead of 120 Hz, and the memory held at
 its top speed, changed nothing (the memory ran at its top speed in every sample anyway, its bus below 60 % busy). The
 Orange Pi 5B images, on Arm's Mali driver, run the same pass in time (the tables above). An 8-bit frame takes 4 to 9 ms
-to draw, yet the heaviest stretch of an 8-bit AV1 4K60 video still dropped frames in 20 s with `gpu-next`: 545 to 588
+to draw, yet the heaviest stretch of an 8-bit AV1 4K60 video still dropped frames in 20 s with `gpu-next`: 457 to 588
 at 120 Hz on 2026-12-21, 214 to 254 at 120 Hz and 60 at 60 Hz on 2026-12-23; why is not pinned down.
 
 **From 9.0 mpv picks the desktop's way by itself** (Orange Pi 5 Plus, KDE edition). The image's mpv script,
@@ -192,7 +192,7 @@ Dropped frames of about 1,200 in 20 s runs on the 4K@120 output (2026-12-21, the
 |---|---|---|
 | 10-bit HDR10 AV1 4K60 (the YouTube video under VID-9) | 524-604 | 7-9 |
 | 10-bit HDR10 VP9 4K60 (the same video's VP9 version) | 487-558 | 1-8 |
-| 8-bit AV1 4K60, its heaviest stretch | 545-588 | 5-10 |
+| 8-bit AV1 4K60, its heaviest stretch | 457-588 | 5-10 |
 | 8-bit AV1 4K60, a light stretch | 20-27 | 9 |
 | 10-bit HDR10 HEVC 1080p60, full screen | 519-556 | 7-8 |
 | 10-bit HDR10 HEVC 1440p60, full screen | 486-511 | 10-15 |
@@ -1152,7 +1152,7 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   4. Restart mpv and the browsers.
 
   Nothing else is needed: 8.5 already loads the `vgem` module the driver's notes mention.
-- **mpv dropped close to half the frames of HDR video at 60 fps and of the heaviest 4K60 scenes on the 5 Plus**
+- **mpv dropped close to half the frames of HDR video at 60 fps and up to half in the heaviest 4K60 scenes on the 5 Plus**
   ([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom),
   [VID-9](#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv); an mpv script in the KDE edition). From 9.0 mpv plays
   4K and HDR video above 30 fps through the desktop by itself; VID-6 says what that costs (KDE draws the picture, so
