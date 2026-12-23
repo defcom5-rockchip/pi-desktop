@@ -61,7 +61,8 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   had the ID made on the build computer. The journal, D-Bus and some DHCP clients use it, so two such boards on one
   network can be taken for the same client (which of these happen on Plaid Pi was not tested). The 9.0 image ships
   with an empty `/etc/machine-id` and no D-Bus copy. Checked on the test image: the board made its own ID
-  at the first boot. Boards set up from an earlier image keep the shared ID (SYS-7).
+  at the first boot. Boards set up from an earlier image keep the shared ID for now; a tested fix follows in an update
+  (SYS-7).
 - **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, found after 8.5's release while testing a user's
   report and in a review of the driver's code; 7.5.0 contains both; measured on the 8.5-based test image, 2026-12-21
   and 2026-12-22). 10-bit video at a width that is not a multiple of 4, or at an odd height (YouTube's 480p HDR VP9
