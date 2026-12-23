@@ -235,8 +235,8 @@ What the script costs:
 `--vo=dmabuf-wayland`, and VID-6 and VID-9 suggested that output for 10-bit 4K60. That came from counting frames, not
 from watching.
 Watched on 2026-12-22 (the 9.0 test image), 10-bit video through that output flickered on the right side and at the
-bottom, where the picture moved, with drivers 6.0.0 and 7.0.0. 8.5's driver, 5.5.0, makes the same copy (read in its
-source; not run). On an 8.5 board, play 10-bit video with mpv's default output, or install driver 7.5.0
+bottom, where the picture moved, with drivers 6.0.0 and 7.0.0. 8.0's and 8.5's drivers, 5.0.0 and 5.5.0, make the same
+copy (read in their source; not run). On an 8.5 board, play 10-bit video with mpv's default output, or install driver 7.5.0
 ([Fixed in 9.0](#fixed-in-90)).
 
 Plaid Pi's mpv is held. If Ubuntu's mpv replaces it anyway (after `apt-mark unhold mpv` and an upgrade), dpkg
@@ -396,8 +396,9 @@ default renderer, but still about one in six (8.0's mpv). **On 8.5** the way rou
 script added by hand ([Fixed in 9.0](#fixed-in-90)); 8.5 has 9.0's mpv, but that was not tried on an 8.5 board.
 
 For a 10-bit 4K60 YouTube video on 8.0 and 8.5, the advice was to ask mpv for the VP9 version and let the desktop
-draw it, with the command below. That advice is superseded: with those images' video driver, 10-bit video through
-`--vo=dmabuf-wayland` flickers where the picture moves (VID-6, What we got wrong), and YouTube in mpv needs a current
+draw it, with the command below. That advice is superseded: 10-bit video through `--vo=dmabuf-wayland` flickered
+where the picture moved with drivers 6.0.0 and 7.0.0 (watched), and 8.0's and 8.5's drivers make the same copy (read
+in their source; VID-6, What we got wrong); and YouTube in mpv needs a current
 yt-dlp and Deno, which those images lack (Ubuntu's yt-dlp, 2026.03.17, can be too old for YouTube, and Ubuntu's
 archive has no Deno; getting both onto an 8.0 or 8.5 board was not tried). 9.0 has the yt-dlp nightly, and its Pro
 Updates offers Deno (above). Kept for reference:
