@@ -122,7 +122,8 @@ builds installed on first click), and in yt-dlp and Deno (upstream builds, unmod
   page chose, outside the browser's sandbox, as they do for any address you open in mpv. Chrome's Safety Check lists
   the extension as not from the Chrome Web Store.
 - **Each board has its own machine ID** (from 9.0): the image ships with an empty `/etc/machine-id`, and the first
-  boot makes it. Up to 8.5 every board written from one image had the same ID
+  boot makes it. Up to 8.5 every board written from one image had the same ID; a board set up from an earlier image
+  keeps it for now, and a tested fix follows in an update
   ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)).
 - **Pure Audio** (from 7.0) starts nothing by itself (unless `pure-audio boot on` sets it to start at power-on). While it is
   on, its phone page listens on port 8930 on every network interface, with no password: anyone who can reach the board

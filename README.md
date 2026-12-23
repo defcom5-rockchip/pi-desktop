@@ -11,8 +11,8 @@
 > (2026-12-09) all but ended the flicker of demanding 4K60 AV1 scenes in Chrome, made the first boot lock root when
 > both root-password prompts are left empty and gave Pure Audio playlists, 8.5 (2026-12-16) kept Chrome 160 on the
 > video engine and stopped the 5 Plus's wired network from stalling, and 9.0 ([[PENDING: release date]]) lets mpv keep
-> up with 4K and HDR video on the 5 Plus, adds *Play with mpv* to Chrome and Chromium and gives every board its own
-> machine ID — see the [CHANGELOG](CHANGELOG.md).
+> up with 4K and HDR video on the 5 Plus, adds *Play with mpv* to Chrome and Chromium and gives every board written
+> from it its own machine ID — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor
 kernel merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 9.0, backported
@@ -231,7 +231,8 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   (polkit's new helper wants Linux 6.5) — fixed. A large file copy could get the whole session killed by
   systemd-oomd — fixed. The first boot asks for a computer name instead of every board having the same name. From
   9.0 every board also makes its own machine ID at its first boot; up to 8.5 every board written from one image had
-  the same one ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)).
+  the same one; a board set up from an earlier image keeps it for now, and a tested fix follows in an update
+  ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)).
 - **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes);
   7.0: 1.34 GiB (1,437,802,726 bytes), with the firmware for chips its kernel has no driver for left out; 7.5: 1.34 GiB
   (1,435,668,868 bytes); 8.0: 1.35 GiB (1,446,108,735 bytes); 8.5: 1.35 GiB (1,453,505,142 bytes); 9.0:
