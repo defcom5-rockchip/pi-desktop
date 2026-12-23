@@ -204,16 +204,18 @@ video through this output showed two frames at once where the picture moved; 9.0
 off), a 10-bit HDR10 VP9 4K60 clip dropped 4 of about 1,200 frames at 60 Hz and 8 at 120 Hz with plain
 `--vo=dmabuf-wayland` (without the script's decoder queue), and 467 to 492 with `gpu-next` in the same session (five
 runs, some with other settings; `gpu-next` on 7.0.0, its HDR pass costs the same with every driver). Watched by the
-maintainer the same day, with 7.5.0's code and the script, on an 81-minute 10-bit HDR10 VP9 4K60 file: no flicker;
-mpv counted no frame dropped by the decoder and 11 by the output (how long it ran was not recorded), and the colours looked good to the maintainer (who compared the script with plain `--vo=dmabuf-wayland`,
-not with `gpu-next`). On the 9.0 release image:
+maintainer the same day on the 9.0 test image, with 7.5.0's code and the script, on an 81-minute 10-bit HDR10 VP9
+4K60 file: no flicker; mpv counted no frame dropped by the decoder and 11 by the output (how long it ran was not
+recorded), and the colours looked good to the maintainer (compared with plain `--vo=dmabuf-wayland`; whether against
+`gpu-next` side by side was not recorded). 8-bit 4K60 video and 10-bit HEVC and AV1 through the script were measured
+(frame counts, and the flicker meter in [Fixed in 9.0](#fixed-in-90)), not watched. On the 9.0 release image:
 [[PENDING: maintainer's eye test of the release image: plain mpv on the HDR file and a 4K60 clip, "zero-copy output", no flicker; a 1080p film stays on mpv's renderer]].
 
 What the script costs:
 
 - KDE draws these videos, not mpv: mpv's scaling filters, shaders, debanding and tone-mapping settings, and Cinemosk's
-  choices, do not apply to them. KDE scales the picture and maps HDR to the screen (with KDE's HDR setting off, to
-  standard range). KDE with its HDR setting on was not tried.
+  choices, do not apply to them. KDE scales the picture, and KDE's HDR setting is off on the image, so KDE shows HDR
+  video tone-mapped to standard range (SDR); HDR output was not tried.
 - The GPU has little to spare: KDE's compositing kept it 99-100 % busy in the 2026-12-23 runs.
 - The decoder queue holds up to eight more decoded pictures (more memory; how much was not measured).
 - Subtitles and mpv's on-screen display show (a text subtitle was tried, not judged by eye); `screenshot video` works,
@@ -1114,8 +1116,11 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   the 9.0 test image with clips that show their frame number in nine places, read from the picture on screen about 185
   times a second (2026-12-22 and 2026-12-23): with driver 7.0.0 a picture made of two frames in 24 to 40 % of the
   samples of a 10-bit VP9 HDR10 4K60 clip (16 to 37 % with 6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1;
-  with 7.5.0 none, in every codec and setting tried. Watched by the maintainer: no flicker on an 81-minute 10-bit VP9
-  HDR10 4K60 file, where 7.0.0 had flickered the day before. For Chrome's buffers the driver keeps the earlier copy,
+  with 7.5.0 none, in every codec and setting tried. Watched by the maintainer on the 9.0 test image (2026-12-23), on
+  an 81-minute 10-bit VP9 HDR10 4K60 file: no flicker with plain `--vo=dmabuf-wayland` and 7.5.0's code loaded from a
+  RAM disk (mpv counted 0 frames dropped by the decoder, 5 by the output), with the mpv script (0 and 11), and later
+  with 7.5.0's own driver file, where 7.0.0 had flickered the day before. 10-bit HEVC and AV1 were measured, not
+  watched. For Chrome's buffers the driver keeps the earlier copy,
   without the wait: with 7.0.0 Chrome showed a mixed picture only in a few samples at a test clip's loop point (2 of 4
   runs), and none in 7 runs on builds of the fix that leave Chrome's surfaces out; no browser ran on 7.5.0's own
   driver file, and GStreamer was not run (the driver's

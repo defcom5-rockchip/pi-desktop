@@ -19,7 +19,8 @@ nightly and *Play with mpv*, an 8.5-based one (8.5 with kernel patch 0045, those
 initramfs, boot loader and firmware package, and differs in the video driver (7.5.0), the mpv script, the image
 notice, the How-To and the build manifest, and in 41 files that change with every build (time stamps, caches, logs).
 The release image on an Orange Pi 5 Plus ([[PENDING: date]]): [[PENDING: first-boot check result]] on the very first
-boot; after a restart: [[PENDING: restart check result]].
+boot; after a restart: [[PENDING: restart check result]]. Watched by the maintainer on the release image:
+[[PENDING: eye test of the release image]].
 
 ### Fixed
 - **10-bit video flickered in mpv's `--vo=dmabuf-wayland` output** (found 2026-12-22, after 8.5's release). Where the
@@ -29,26 +30,30 @@ boot; after a restart: [[PENDING: restart check result]].
   first waits until the GPU has finished reading, at most 40 ms per picture. Measured on the test image from the
   picture on screen (clips that show their frame number in nine places, read about 185 times a second): with driver
   7.0.0 a picture made of two frames in 24 to 40 % of the samples of a 10-bit VP9 HDR10 4K60 clip (16 to 37 % with
-  6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1; with 7.5.0 none. Watched by the maintainer on an
-  81-minute 10-bit VP9 HDR10 4K60 file: no flicker, where 7.0.0 had flickered the day before. mpv's default output
+  6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1; with 7.5.0 none. Watched by the maintainer on the test
+  image (2026-12-23), on an 81-minute 10-bit VP9 HDR10 4K60 file: no flicker with plain `--vo=dmabuf-wayland` and
+  7.5.0's code loaded from a RAM disk, nor with the mpv script, nor later with 7.5.0's own driver file, where 7.0.0
+  had flickered the day before. 10-bit HEVC and AV1 were measured, not watched. mpv's default output
   and Firefox were not affected; 8.5's driver, 5.5.0, makes the same copy (read in its source, not run). Details: the
   driver's [7.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0) and KNOWN-ISSUES,
   Fixed in 9.0.
 - **mpv dropped close to half the frames of HDR video at 60 fps and of the heaviest 4K60 scenes on the 5 Plus (VID-6,
-  VID-9).** On Mesa's Panfrost
-  driver mpv's default renderer, `gpu-next`, takes 20 to 24 ms of GPU time to draw a frame of HDR video, and at 60
-  frames a second a frame has 16.7 ms; full screen, the size of the video does not matter. A new mpv script in the
-  KDE edition, `/etc/mpv/scripts/pidesktop-fastvo.lua`, plays 4K and HDR video above 30 fps with
-  `--vo=dmabuf-wayland` and mpv's decoder queue instead, so KDE draws the picture; everything else keeps `gpu-next`.
+  VID-9).** On Mesa's Panfrost driver mpv's default renderer, `gpu-next`, takes 20 to 24 ms of GPU time to draw a
+  frame of HDR video, and at 60 frames a second a frame has 16.7 ms; full screen, the size of the video does not
+  matter. A new mpv script in the KDE edition, `/etc/mpv/scripts/pidesktop-fastvo.lua`, plays 4K and HDR video above
+  30 fps with `--vo=dmabuf-wayland` and mpv's decoder queue instead, so KDE draws the picture; everything else keeps
+  `gpu-next`.
   On 2026-12-21 (the 8.5-based test image with driver 6.0.0, 20 s runs of about 1,200 frames) a 10-bit HDR10 AV1 4K60
   video dropped 7-9 frames with the script and 524-604 without, its VP9 version 1-8 and 487-558, the heaviest
   stretch of an 8-bit AV1 4K60 video 5-10 and 545-588 (a light stretch 9 and 20-27), and 10-bit HDR10 HEVC at 1080p60
   full screen 7-8 and 519-556. With 7.5.0's code (2026-12-23, plain `--vo=dmabuf-wayland`, without the script's
   decoder queue) a 10-bit HDR10 VP9 4K60 clip dropped 4 of about 1,200 frames at 60 Hz and 8 at 120 Hz, and 467 to
   492 with `gpu-next` (`gpu-next` on 7.0.0; its HDR pass costs the same with every driver). The maintainer watched the
-  script with 7.5.0's code on the 81-minute file: no flicker; mpv counted no frame dropped by the decoder and 11 by
-  the output (how long it ran was not recorded). The cost: KDE scales those videos and maps HDR to the screen, so mpv's
-  picture settings and Cinemosk's choices do not apply to them (24 fps films, DVDs and Blu-rays keep them).
+  script with 7.5.0's code on the 81-minute file on the test image: no flicker; mpv counted no frame dropped by the
+  decoder and 11 by the output (how long it ran was not recorded). 8-bit 4K60 video and 10-bit HEVC and AV1 through
+  the script were measured, not watched. The cost: KDE draws those videos: it scales them and, with its HDR setting
+  off as on the image, shows HDR video tone-mapped to standard range (SDR; HDR output was not tried), so mpv's picture
+  settings and Cinemosk's choices do not apply to them (24 fps films, DVDs and Blu-rays keep them).
   `mpv --vo=gpu-next FILE` plays a file with mpv's own renderer; KNOWN-ISSUES VID-6 has the rest.
 - **Every board written from the same image had the same machine ID (SYS-7)** (found 2026-12-21). The build left
   `/etc/machine-id` empty, as it should, but a package installed later in the build made D-Bus's copy
@@ -134,7 +139,8 @@ boot; after a restart: [[PENDING: restart check result]].
 ### Known
 - **What the mpv script costs (VID-6).** KDE draws 4K and HDR video above 30 fps: mpv's scaling filters, shaders,
   debanding and tone-mapping settings, and Cinemosk's choices, do not apply to it, and the GPU has little to spare.
-  KDE with its HDR setting on was not tried. `mpv --vo=gpu-next FILE`, or
+  KDE's HDR setting is off on the image, so KDE shows HDR video tone-mapped to standard range (SDR); HDR output was not
+  tried. `mpv --vo=gpu-next FILE`, or
   `mpv --script-opts=pidesktop_fastvo-enable=no FILE`, plays a file the way 8.5 did.
 - **Boards set up from 8.5 or earlier keep their shared machine ID (SYS-7)** for now; a tested way to give such a
   board its own ID follows in an update.
