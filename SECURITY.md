@@ -121,7 +121,7 @@ builds installed on first click), and in yt-dlp and Deno (upstream builds, unmod
   streams allowed in a web playlist; anything else starts nothing. mpv, FFmpeg and yt-dlp then work on media the web
   page chose, outside the browser's sandbox, as they do for any address you open in mpv. Chrome's Safety Check may
   list the extension as not from the Chrome Web Store.
-- **Each board has its own machine ID** (from 9.0): the image ships with an empty `/etc/machine-id`, and the first
+- **Each board has its own machine ID** (again from 9.0): the image ships with an empty `/etc/machine-id`, and the first
   boot makes it. On 8.0 and 8.5 every board written from one image had the same ID; a board set up from either
   keeps it for now, and a tested fix follows in an update
   ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).

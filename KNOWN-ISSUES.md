@@ -854,7 +854,7 @@ image keeps the shared ID · **Severity:** low (two boards can look like one) ·
 (Orange Pi 5 Plus): their release images carry D-Bus's copy of the ID (checked 2026-12-23). Found in the first 9.0
 test build and in a test image built like 8.5 (8.5 with kernel patch 0045), and confirmed on a board running that
 test image. The 6.0 (Orange Pi 5B), 6.5, 7.0 and 7.5 release images were checked too: they ship without the copy, so
-each of their boards made its own ID. 4.0 to 5.5 were not checked
+each of their boards makes its own at its first boot (read from the images). 4.0 to 5.5 were not checked
 
 Linux keeps a machine ID in `/etc/machine-id`: a random number made once for each installation, which systemd, D-Bus
 and some programs use to tell one installation from another. The Armbian build framework leaves that file empty in the
