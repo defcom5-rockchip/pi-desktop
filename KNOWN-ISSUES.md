@@ -120,9 +120,10 @@ Chromium and Chrome both played a 10-bit HDR VP9 4K60 file on the video engine w
 on the 5 Plus on 2026-12-09 (8.0), 2026-12-21 (the 8.5-based test image: 8.5 with kernel patch 0045) and 2026-12-22
 and 2026-12-23 (the 9.0 test image: 9.0 with driver 7.0.0, 7.5.0's code and the script loaded for the tests), below;
 on the 5 Plus worked around from 9.0, whose mpv script plays 4K and HDR video above 30 fps through the
-desktop · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B images; on the 5
-Plus, with mpv's default renderer (`gpu-next`), HDR video above 30 fps at any size, full screen, and the heaviest 4K60
-scenes: by default up to 8.5; on 9.0 only with `--vo=gpu-next`. On 4.0, mpv plays 10-bit through copy-back, which runs
+desktop · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B images. On the 5
+Plus, mpv's default renderer (`gpu-next`) with HDR video above 30 fps shown full screen (at any video size) and with
+the heaviest 4K60 scenes. Up to 8.5 that renderer is the default; on 9.0 it is used for those videos only when it is
+chosen (`--vo=gpu-next` or a `vo=` line in mpv.conf), when the script is switched off, or outside KDE. On 4.0, mpv plays 10-bit through copy-back, which runs
 10-bit 4K60 at about half speed.
 
 5.0's mpv draws 8-bit and 10-bit video zero-copy (VID-7). Measured on the development board, full screen on a 4K@120 output,
@@ -162,8 +163,8 @@ here), mpv's version and the clips differ too. On 8.0 (2026-12-09), a downloaded
 in a window on the 4K@120 output with the image's settings, dropped 529-534 of about 1,200 frames in 20 s with
 `gpu-next`, and 3-5, all at the start, with `--vo=dmabuf-wayland`, where the desktop draws the video. The GPU ran at
 its 1 GHz maximum in both (87-88 % busy with `gpu-next`, 97-98 % with `--vo=dmabuf-wayland`), so the desktop's way has
-little to spare too. An 8-bit AV1 4K60 video (3840x1600) played smoothly with `gpu-next` after the start (21 dropped,
-16 of them in the first 5 s). 10-bit HEVC at 4K60 was not measured on this image. VID-9 has the AV1 numbers.
+little to spare too. An 8-bit AV1 4K60 video (3840x1600) dropped 21 frames with `gpu-next`, 16 of them in the first
+5 s (counted, not watched; heavier 8-bit AV1 4K60 scenes drop far more, below). 10-bit HEVC at 4K60 was not measured on this image. VID-9 has the AV1 numbers.
 
 **Why, measured for 9.0** (2026-12-21 and 2026-12-23, mpv `~pd6`, the same build in 8.5 and 9.0): on Mesa's
 Panfrost driver `gpu-next` takes 20 to 24 ms of GPU time to draw a frame of HDR video, nearly all of it in the pass
@@ -172,14 +173,14 @@ screen, so an HDR video at 1080p or 1440p played full screen costs as much as a 
 left it above 16.7 ms (17.9 ms at best); for HDR video the screen at 60 Hz instead of 120 Hz, and the memory held at
 its top speed, changed nothing (the memory ran at its top speed in every sample anyway, its bus below 60 % busy). The
 Orange Pi 5B images, on Arm's Mali driver, run the same pass in time (the tables above). An 8-bit frame takes 4 to 9 ms
-to draw, yet the heaviest stretch of an 8-bit AV1 4K60 video still dropped 214 to 588 frames in 20 s with `gpu-next` at
-120 Hz (60 at 60 Hz); why is not pinned down.
+to draw, yet the heaviest stretch of an 8-bit AV1 4K60 video still dropped frames in 20 s with `gpu-next`: 545 to 588
+at 120 Hz on 2026-12-21, 214 to 254 at 120 Hz and 60 at 60 Hz on 2026-12-23; why is not pinned down.
 
 **From 9.0 mpv picks the desktop's way by itself** (Orange Pi 5 Plus, KDE edition). The image's mpv script,
 `/etc/mpv/scripts/pidesktop-fastvo.lua`, plays a file with `--vo=dmabuf-wayland` and mpv's decoder queue
 (`--vd-queue-enable=yes --vd-queue-max-samples=8`) when all of these hold: mpv runs in KDE on Wayland, no output was
 chosen (no `--vo` on the command line or in your mpv.conf), hardware decoding is on and the video engine decodes the
-codec, the video runs above 30 frames a second, and it is 4K (from 3840×1600, known before the file starts) or HDR
+codec, the video runs above 30 frames a second, and it is 4K (at least as many pixels as 3840×1600, known before the file starts) or HDR
 (PQ or HLG, known from its first picture, so an HDR video below 4K switches output once as it starts). mpv's terminal
 then says "zero-copy output". If hardware decoding does not start, the script goes back to the default
 renderer, which shows software-decoded pictures.
@@ -360,8 +361,8 @@ at 67-72 frames a second for the AV1 version and about 150 for the VP9 version: 
 has little to spare, the VP9 decoder plenty. In earlier runs without the image's mpv settings for KDE (they load only
 in the desktop session), less HDR work in `gpu-next` (no peak detection, clipped tone mapping, no dithering) and the
 older `gpu` renderer dropped as many frames of the AV1 version as the default renderer did. This video has no film
-grain, so grain is not the cause here. An 8-bit AV1 4K60 video (3840x1600) played smoothly with `gpu-next` after the
-start (21 dropped, 16 of them in the first 5 s). Browsers were not measured with 10-bit AV1 at 4K60.
+grain, so grain is not the cause here. An 8-bit AV1 4K60 video (3840x1600) dropped 21 frames with `gpu-next`, 16 of
+them in the first 5 s (counted, not watched; heavier 8-bit AV1 4K60 scenes drop far more: VID-6). Browsers were not measured with 10-bit AV1 at 4K60.
 
 **On 8.5,** mpv (`~pd6`) has upstream pull request 18767: it holds back four hardware-decoded frames before the video
 output. On the 5 Plus, 30 s of a 10-bit AV1 4K60 test clip (about 1,800 frames) with the default renderer dropped
@@ -380,7 +381,7 @@ runs, the 8.5-based test image with driver 6.0.0, whose 10-bit pictures through 
 each new nightly when its window opens), and YouTube also needs Deno, which Pro Updates offers to install the first time its window opens. Open a
 link with `mpv 'URL'` (the link in place of `URL`), or with *Play link with mpv* in Chrome or Chromium. The script's
 test with a YouTube link asked for streams of up to 2160 lines, the height of a 4K screen; mpv then played the video's
-4K60 HDR10 AV1 stream and dropped 9 of about 1,200 frames in a 20 s run (2026-12-21, the 8.5-based test image, driver
+4K60 HDR10 AV1 stream and dropped 9 frames (how long it ran was not recorded; 2026-12-21, the 8.5-based test image, driver
 6.0.0; counted, not watched):
 
 ```bash
