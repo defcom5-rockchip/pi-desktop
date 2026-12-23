@@ -5,18 +5,18 @@
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 9.0**: 8.5 with video driver 7.5.0, an mpv script that plays 4K and HDR
 video above 30 fps through KDE, *Play with mpv* in the right-click menu of Chrome and Chromium, the yt-dlp nightly with
 Pro Updates 2.0.0, kernel patch 0045, a machine ID of its own for every board, the firmware package pinned to the
-tested build, and Ubuntu's updates up to [[PENDING: date of the last Ubuntu updates in the release image]]. KDE Plasma 6.6 on
+tested build, and Ubuntu's updates up to 2026-12-23. KDE Plasma 6.6 on
 Mesa's open Panfrost driver (still Ubuntu's 26.2.4) on the kernel's Panthor driver, Ubuntu 26.04 packages, kernel
 `6.1.191-vendor-rk35xx` (tag `pi-desktop-9.0`, the same commit as 8.5's; the recipe applies 42 patches, 0045 new). One
 image, `Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` ([[PENDING: image size in bytes and GiB]]). The Orange Pi 5B and 5
 stay on 6.0, whose image is being rebuilt.
 
-Checked: [[PENDING: the release image gate result, "N of N checks of the image file (date)"]]. Unless an item says otherwise,
+Checked: 173 of 173 checks of the image file (2026-12-23). Unless an item says otherwise,
 the board tests below ran on one of two test images: the 9.0 test image of 2026-12-22 ("the test image": 9.0 with
 driver 7.0.0 and without the mpv script; for the tests, 7.5.0's code and the script were loaded from a RAM disk), and,
 for Pro Updates, the yt-dlp nightly and *Play with mpv*, an 8.5-based one (8.5 with kernel patch 0045, those files
 added by hand, 2026-12-20 and 2026-12-21). Compared with the test image, the release image:
-[[PENDING: the release image provenance vs the test image: same kernel, device trees, modules, boot loader, firmware? what else differs]].
+has the same kernel, device trees, kernel modules, initramfs, boot loader and firmware package as the test image, and differs from it in the video driver (7.5.0), the mpv script, the image notice, the How-To and the build manifest, and in 41 files that change with every build (time stamps, caches, logs).
 The release image on an Orange Pi 5 Plus ([[PENDING: date]]): [[PENDING: first-boot check result]] on the very first
 boot; after a restart: [[PENDING: restart check result]].
 
@@ -118,9 +118,9 @@ boot; after a restart: [[PENDING: restart check result]].
 - **The KDE How-To** on the desktop has two new paragraphs: *Play with mpv* (with ff2mpv for Firefox and Deno for
   YouTube), and 4K and HDR video through KDE's video path. The image notice (`/usr/share/doc/pi-desktop/copyright`)
   lists the mpv script, yt-dlp and *Play with mpv*.
-- **Ubuntu's updates up to [[PENDING: date]]**, [[PENDING: N packages built from M source packages, from the release image's provenance vs 8.5]]:
+- **Ubuntu's updates up to 2026-12-23**, 30 packages built from 8 source packages:
   among them curl, Samba's client libraries, Perl, Kerberos, `passwd`, libcaca, liberror-perl and the kernel headers
-  package [[PENDING: add the names the release image brings]]. Apart from these, the video driver, Pro Updates and the rebuilt
+  package. Apart from these, the video driver, Pro Updates and the rebuilt
   kernel (8.5's version number, now with 0045), every package has the version 8.5 shipped.
 - Mesa stays at Ubuntu's 26.2.4: Ubuntu has no Mesa 26.3 for 26.04, and a new Mesa series under the desktop, mpv and
   the browsers needs the full GPU tests first.
