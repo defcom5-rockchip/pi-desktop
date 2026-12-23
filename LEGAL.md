@@ -55,7 +55,7 @@ On 4.0 to 7.5 it stays unless you set a new one when the first boot asks; from 8
 yours or, after two empty answers, locks root when the setup is finished
 ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password) has the exceptions). From 7.0 each board
 makes its own SSH keys and self-signed certificate, and from 9.0 its own machine ID
-([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)).
+([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
 
 ## Licence of Plaid Pi's own work
 

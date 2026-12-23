@@ -845,13 +845,14 @@ console and the serial port, were read in Armbian's scripts and the login settin
 
 ---
 
-### SYS-7: Every board written from the same image has the same machine ID (up to 8.5)
+### SYS-7: Every board written from the same image has the same machine ID (8.0 and 8.5)
 
-**Status:** found 2026-12-21; fixed in 9.0 for boards set up from its image; a board set up from an earlier image
-keeps the shared ID · **Severity:** low (two boards can look like one) · **Affects:** the Orange Pi 5 Plus images up
-to 8.5 and the 6.0 image, as far as we can tell: found in the first 9.0 test build and in a test image built like 8.5
-(8.5 with kernel patch 0045), and confirmed on a board running that test image; the release images were not checked
-one by one, but they were built the same way
+**Status:** found 2026-12-21; fixed in 9.0 for boards set up from its image; a board set up from the 8.0 or 8.5
+image keeps the shared ID · **Severity:** low (two boards can look like one) · **Affects:** the 8.0 and 8.5 images
+(Orange Pi 5 Plus): their release images carry D-Bus's copy of the ID (checked 2026-12-23). Found in the first 9.0
+test build and in a test image built like 8.5 (8.5 with kernel patch 0045), and confirmed on a board running that
+test image. The 6.0 (Orange Pi 5B), 6.5, 7.0 and 7.5 release images were checked too: they ship without the copy, so
+each of their boards made its own ID. 4.0 to 5.5 were not checked
 
 Linux keeps a machine ID in `/etc/machine-id`: a random number made once for each installation, which systemd, D-Bus
 and some programs use to tell one installation from another. The Armbian build framework leaves that file empty in the
@@ -872,7 +873,7 @@ at its first boot. Checked on an Orange Pi 5 Plus with the 9.0 test image (2026-
 its own ID from the random generator and saved it to the card, and the D-Bus file is a link to it. On the 9.0 release
 image: [[PENDING: the release image first-boot check "own machine ID, made on this board"]].
 
-**On a board set up from an earlier image** the shared ID stays for now. A tested way to give such a board its own
+**On a board set up from the 8.0 or 8.5 image** the shared ID stays for now. A tested way to give such a board its own
 ID follows in an update.
 
 ---
@@ -1157,8 +1158,8 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   (not tried that way); for one run, VID-6 has the switch. 8.5 has the same mpv, but none of this was tried on an 8.5
   board; with 6.0.0 and 7.0.0 (measured), and by its source with 5.5.0, the script's 10-bit pictures flicker (above).
 - **Every board written from the same image had the same machine ID**
-  ([SYS-7](#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)): from 9.0 each board makes
-  its own at its first boot. **On a board set up from an earlier image:** see SYS-7.
+  ([SYS-7](#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)): from 9.0 each board makes
+  its own at its first boot. **On a board set up from the 8.0 or 8.5 image:** see SYS-7.
 - **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, both contained in 7.5.0; found after 8.5's release,
   while testing a user's report and in a review of the driver's code; measured on the 8.5-based test image, 2026-12-21
   and 2026-12-22). 10-bit video at a width that is not a multiple of 4, or at an odd height (YouTube's 480p HDR VP9

@@ -234,9 +234,9 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
 - **Fixes you would otherwise find yourself.** GUI password prompts hang on Ubuntu 26.04 with a 6.1 kernel
   (polkit's new helper wants Linux 6.5) — fixed. A large file copy could get the whole session killed by
   systemd-oomd — fixed. The first boot asks for a computer name instead of every board having the same name. From
-  9.0 every board also makes its own machine ID at its first boot; up to 8.5 every board written from one image had
-  the same one; a board set up from an earlier image keeps it for now, and a tested fix follows in an update
-  ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)).
+  9.0 every board also makes its own machine ID at its first boot; on 8.0 and 8.5 every board written from one image
+  had the same one; a board set up from either keeps it for now, and a tested fix follows in an update
+  ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
 - **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes);
   7.0: 1.34 GiB (1,437,802,726 bytes), with the firmware for chips its kernel has no driver for left out; 7.5: 1.34 GiB
   (1,435,668,868 bytes); 8.0: 1.35 GiB (1,446,108,735 bytes); 8.5: 1.35 GiB (1,453,505,142 bytes); 9.0:
@@ -327,7 +327,7 @@ On 4.0 to 7.5 it stays unless you set a new one when the first boot asks; from 8
 yours or, after two empty answers, locks root when the setup is finished
 ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password) has the exceptions). From 7.0 each board
 makes its own SSH keys and self-signed certificate, and from 9.0 its own machine ID
-([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-up-to-85)).
+([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
 
 Don't trust the image; audit the recipe.
 

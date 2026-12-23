@@ -58,10 +58,11 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
 - **Every board written from the same image had the same machine ID (SYS-7)** (found 2026-12-21). The build left
   `/etc/machine-id` empty, as it should, but a package installed later in the build made D-Bus's copy
   (`/var/lib/dbus/machine-id`), and at the first boot systemd took the ID from that copy: every board from one image
-  had the ID made on the build computer. The journal, D-Bus and some DHCP clients use it, so two such boards on one
+  had the ID made on the build computer. That was so for the 8.0 and 8.5 images; the 6.0, 6.5, 7.0 and 7.5 release
+  images ship without the copy (checked 2026-12-23). The journal, D-Bus and some DHCP clients use it, so two such boards on one
   network can be taken for the same client (which of these happen on Plaid Pi was not tested). The 9.0 image ships
   with an empty `/etc/machine-id` and no D-Bus copy. Checked on the test image: the board made its own ID
-  at the first boot. Boards set up from an earlier image keep the shared ID for now; a tested fix follows in an update
+  at the first boot. Boards set up from 8.0 or 8.5 keep the shared ID for now; a tested fix follows in an update
   (SYS-7).
 - **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, found after 8.5's release while testing a user's
   report and in a review of the driver's code; 7.5.0 contains both; measured on the 8.5-based test image, 2026-12-21
@@ -145,7 +146,7 @@ boot; after a restart: [[PENDING: restart check result]]. Watched by the maintai
   KDE's HDR setting is off on the image, so KDE shows HDR video tone-mapped to standard range (SDR); HDR output was not
   tried. `mpv --vo=gpu-next FILE`, or
   `mpv --script-opts=pidesktop_fastvo-enable=no FILE`, plays a file the way 8.5 did.
-- **Boards set up from 8.5 or earlier keep their shared machine ID (SYS-7)** for now; a tested way to give such a
+- **Boards set up from 8.0 or 8.5 keep their shared machine ID (SYS-7)** for now; a tested way to give such a
   board its own ID follows in an update.
 - **YouTube in mpv needs Deno**, which is not in the image: Pro Updates offers it, ticked, the first time its window
   opens.
