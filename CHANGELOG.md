@@ -1,5 +1,145 @@
 # Changelog
 
+## 9.0 — [[PENDING: release date]]
+
+The Orange Pi 5 Plus edition, **Plaid Pi Plus 9.0**: 8.5 with video driver 7.5.0, an mpv script that plays 4K and HDR
+video above 30 fps through KDE, *Play with mpv* in the right-click menu of Chrome and Chromium, the yt-dlp nightly with
+Pro Updates 2.0.0, kernel patch 0045, a machine ID of its own for every board, the firmware package pinned to the
+tested build, and Ubuntu's updates up to [[PENDING: date of the last Ubuntu updates in the release image]]. KDE Plasma 6.6 on
+Mesa's open Panfrost driver (still Ubuntu's 26.2.4) on the kernel's Panthor driver, Ubuntu 26.04 packages, kernel
+`6.1.191-vendor-rk35xx` (tag `pi-desktop-9.0`, the same commit as 8.5's; the recipe applies 42 patches, 0045 new). One
+image, `Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` ([[PENDING: image size in bytes and GiB]]). The Orange Pi 5B and 5
+stay on 6.0, whose image is being rebuilt.
+
+Checked: [[PENDING: the release image gate result, "N of N checks of the image file (date)"]]. Unless an item says otherwise,
+the board tests below ran on one of two test images: the 9.0 test image of 2026-12-22 ("the test image": 9.0 with
+driver 7.0.0 and without the mpv script; for the tests, 7.5.0's code and the script were loaded from a RAM disk), and,
+for Pro Updates, the yt-dlp nightly and *Play with mpv*, an 8.5-based one (8.5 with kernel patch 0045, those files
+added by hand, 2026-12-20 and 2026-12-21). Compared with the test image, the release image:
+[[PENDING: the release image provenance vs the test image: same kernel, device trees, modules, boot loader, firmware? what else differs]].
+The release image on an Orange Pi 5 Plus ([[PENDING: date]]): [[PENDING: first-boot check result]] on the very first
+boot; after a restart: [[PENDING: restart check result]].
+
+### Fixed
+- **10-bit video flickered in mpv's `--vo=dmabuf-wayland` output** (found 2026-12-22, after 8.5's release). Where the
+  picture moved, its right side and its bottom showed a later picture than the top left; still areas looked clean.
+  The driver copies each 10-bit picture into the buffer that mpv hands to KDE, and KDE's GPU could still be reading
+  the previous picture from it when the copy began. Video driver **rockchip-vaapi 7.5.0 Number Nine "Ticket to Ride"**
+  first waits until the GPU has finished reading, at most 40 ms per picture. Measured on the test image from the
+  picture on screen (clips that show their frame number in nine places, read about 185 times a second): with driver
+  7.0.0 a picture made of two frames in 24 to 40 % of the samples of a 10-bit VP9 HDR10 4K60 clip (16 to 37 % with
+  6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1; with 7.5.0 none. Watched by the maintainer on an
+  81-minute 10-bit VP9 HDR10 4K60 file: no flicker, where 7.0.0 had flickered the day before. mpv's default output
+  and Firefox were not affected; 8.5's driver, 5.5.0, makes the same copy (read in its source, not run). Details: the
+  driver's [7.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.5.0) and KNOWN-ISSUES,
+  Fixed in 9.0.
+- **mpv dropped close to half the frames of HDR and 4K60 video on the 5 Plus (VID-6, VID-9).** On Mesa's Panfrost
+  driver mpv's default renderer, `gpu-next`, takes 20 to 24 ms of GPU time to draw a frame of HDR video, and at 60
+  frames a second a frame has 16.7 ms; full screen, the size of the video does not matter. A new mpv script in the
+  KDE edition, `/etc/mpv/scripts/pidesktop-fastvo.lua`, plays 4K and HDR video above 30 fps with
+  `--vo=dmabuf-wayland` and mpv's decoder queue instead, so KDE draws the picture; everything else keeps `gpu-next`.
+  On 2026-12-21 (the 8.5-based test image with driver 6.0.0, 20 s runs of about 1,200 frames) a 10-bit HDR10 AV1 4K60
+  video dropped 7-9 frames with the script and 524-604 without, its VP9 version 1-8 and 487-558, the heaviest
+  stretch of an 8-bit AV1 4K60 video 5-10 and 545-588, and 10-bit HDR10 HEVC at 1080p60 full screen 7-8 and 519-556.
+  With 7.5.0's code (2026-12-23) a 10-bit HDR10 VP9 4K60 clip dropped 4 and 8 through that output, and 467 to 492
+  with `gpu-next`. The maintainer watched the script with 7.5.0's code on the 81-minute file: no flicker, no frame
+  dropped by the decoder and 11 by the output. The cost: KDE scales those videos and maps HDR to the screen, so mpv's
+  picture settings and Cinemosk's choices do not apply to them (24 fps films, DVDs and Blu-rays keep them).
+  `mpv --vo=gpu-next FILE` plays a file with mpv's own renderer; KNOWN-ISSUES VID-6 has the rest.
+- **Every board written from the same image had the same machine ID (SYS-7)** (found 2026-12-21). The build left
+  `/etc/machine-id` empty, as it should, but a package installed later in the build made D-Bus's copy
+  (`/var/lib/dbus/machine-id`), and at the first boot systemd took the ID from that copy: every board from one image
+  had the ID made on the build computer. The journal, D-Bus and some DHCP clients use it, so two such boards on one
+  network can be taken for the same client (which of these happen on Plaid Pi was not tested). The 9.0 image ships
+  with an empty `/etc/machine-id` and no D-Bus copy. Checked on the test image: the board made its own ID
+  at the first boot. Boards set up from an earlier image keep the shared ID (SYS-7).
+- **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, found after 8.5's release in a review of the
+  driver's code and while testing it; 7.5.0 contains both). 10-bit video at a width that is not a multiple of 4, or at
+  an odd height (YouTube's 480p HDR VP9 stream is 854×480), made the kernel log a line for every picture; such pictures
+  are now repacked on the CPU. VP9 pictures of odd width or height lost their last row of colour samples and the last
+  colour sample of each row. A 10-bit VP9 clip at 1434×806 ended FFmpeg with a segmentation fault in 13 of 30 runs
+  (now it plays to its end; its picture is still not right at that width). AV1 streams with order hints switched off,
+  which are rare, did not decode. The driver also checks what a program hands it before using it. And 6.0.0 checks
+  the RGA engine's 10-bit output against the CPU's before it trusts it: with an RGA library that lacks the engine's
+  10-bit mode, as some other systems have, 10-bit pictures were green and purple (the image's own library has the
+  mode). Details: the driver's
+  [6.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v6.0.0) and
+  [7.0.0](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v7.0.0) notes.
+
+### New
+- ***Play with mpv*** (1.5.0, Plaid Pi's own) in the right-click menu of Chrome and Chromium: *Play link with mpv* on a
+  link to a video (on YouTube, its thumbnail or title) and *Play page with mpv* on the page. The video opens in mpv's
+  own window; a video in a playlist brings the whole playlist (> and < go to the next and the previous video). An
+  extension and a small helper program (a native-messaging host) that hands mpv one http or https address, with
+  certificate checks on, and takes requests from that extension only. Both browsers are first-click installs on the
+  KDE image; once installed, each adds the extension by itself the next time it starts, without asking, and the
+  entries are there from then on. Chrome's Safety Check may list *Play with mpv* as not from the Chrome Web Store: it
+  is Plaid Pi's own, choose *Keep*. For Firefox the How-To recommends ff2mpv, which you install yourself; Plaid Pi
+  does not ship it (its licence adds a restriction on use). Checked on an Orange Pi 5 Plus with 1.5.0 on the 8.5-based
+  test image (2026-12-21): the maintainer played videos from both browsers' menus and went to the next video of a
+  YouTube playlist; the helper's own test passes its 33 cases. On the test image's first boot the files were in
+  place for both browsers and the helper started mpv for an https address only; the browsers were not started there.
+- **yt-dlp in the image, the nightly build** (`/usr/local/bin/yt-dlp`, 2026.12.18.232715, unmodified). mpv opens
+  YouTube links through it. YouTube changes break older yt-dlp releases every few weeks, so Pro Updates 2.0.0 (below)
+  keeps it current. The build checks it with Pro Updates' own code and pins: the release's checksum list must carry a
+  good signature from the yt-dlp signing key that Pro Updates pins, the file must match it, and its version must be
+  no older than Pro Updates' minimum; otherwise the image is not made. YouTube also needs Deno, which is not in the
+  image: Pro Updates offers it.
+
+### Changed
+- Video driver rockchip-vaapi 7.5.0 (was 5.5.0; 6.0.0 and 7.0.0 were in no image); the kernel rebuilt with patch 0045
+  (42 patches, the same source commit).
+- **Pro Updates 2.0.0** (was 1.5.0) has a section for two programs that live outside apt. The yt-dlp nightly: each
+  time the window opens it looks up the newest nightly, checks its signature and offers the update; it never goes
+  back to an older nightly. Deno, the JavaScript runtime yt-dlp needs for YouTube, at one pinned release (2.9.9, arm64,
+  by the checksums of its download and of the program): offered, ticked, the first time the window opens. Each install
+  downloads over https, checks the signature or the pins, runs the new program once as the `nobody` account to see
+  that it names its version, and only then replaces the old one; on any failure the old file stays. A newer Deno pin
+  comes with a newer Pro Updates, which on Plaid Pi comes with a new image. Checked on an Orange Pi 5 Plus with the
+  8.5-based test image (2026-12-20, a build from before the review rounds; the final package's own tests ran on the
+  board too): Pro Updates' helper installed Deno 2.9.9 and the yt-dlp nightly (signature good), a second pass
+  downloaded nothing, yt-dlp listed a YouTube video's formats through Deno, and mpv played that video's 2160p60 AV1
+  stream with 13 frames dropped in 56 s; the maintainer: "looks great". The window's own buttons for the two programs
+  were not pressed on a board; the helper they call was run there. On the test image's first boot
+  yt-dlp was first on the `PATH` and ran, and Deno was not installed yet.
+- **Kernel patch 0045** (`r8169`, the 5 Plus's Ethernet driver). When the driver resets its transmit ring it now frees
+  the packet of every entry that holds one; before, an entry with a length of 0 kept its packet across the reset, and
+  the packet was later counted twice (a kernel bug check) or leaked. No path in this kernel makes such an entry (one
+  did before upstream commit c71e3a5cffd5, which this kernel has), so in use nothing changes: it is a guard. On a test
+  build with that older fault put back and scatter-gather switched on, on the 5 Plus, the unpatched clean-up left
+  packets behind 9 times, used them again and counted 2 twice; with 0045, none (it freed 579 such packets). Mainline
+  Linux has the same clean-up code. On the 8.5-based test image (2026-12-20): 20 of 20 large NFS reads over a
+  2.5 Gbit/s link, no transmit timeout, no kernel warning.
+- **The firmware package is pinned.** The Armbian framework builds `armbian-firmware` from the newest commit of
+  Armbian's firmware repository on the day of the build, and the first 9.0 test build picked up newer commits by
+  itself that no card test had run with (new files for a Qualcomm Wi-Fi/Bluetooth card among them). From 9.0 the
+  build takes commit 316863bc of 2026-12-12, the one 8.5's package was built from: 9.0 has 8.5's firmware package.
+- **The KDE How-To** on the desktop has two new paragraphs: *Play with mpv* (with ff2mpv for Firefox and Deno for
+  YouTube), and 4K and HDR video through KDE's video path. The image notice (`/usr/share/doc/pi-desktop/copyright`)
+  lists the mpv script, yt-dlp and *Play with mpv*.
+- **Ubuntu's updates up to [[PENDING: date]]**, [[PENDING: N packages built from M source packages, from the release image's provenance vs 8.5]]:
+  among them curl, Samba's client libraries, Perl, Kerberos, `passwd`, libcaca, liberror-perl and the kernel headers
+  package [[PENDING: add the names the release image brings]]. Apart from these, the video driver, Pro Updates and the rebuilt
+  kernel (8.5's version number, now with 0045), every package has the version 8.5 shipped.
+- Mesa stays at Ubuntu's 26.2.4: Ubuntu has no Mesa 26.3 for 26.04, and a new Mesa series under the desktop, mpv and
+  the browsers needs the full GPU tests first.
+
+### Known
+- **What the mpv script costs (VID-6).** KDE draws 4K and HDR video above 30 fps: mpv's scaling filters, shaders,
+  debanding and tone-mapping settings, and Cinemosk's choices, do not apply to it, and the GPU has little to spare.
+  KDE with its HDR setting on was not tried. `mpv --vo=gpu-next FILE`, or
+  `mpv --script-opts=pidesktop_fastvo-enable=no FILE`, plays a file the way 8.5 did.
+- **Boards set up from 8.5 or earlier keep their shared machine ID (SYS-7)** for now; a tested way to give such a
+  board its own ID follows in an update.
+- **YouTube in mpv needs Deno**, which is not in the image: Pro Updates offers it, ticked, the first time its window
+  opens.
+- Cinemosk's *Open a film* still plays a copied DVD folder without its menu (APP-3); not fixed in 9.0. Use *Play a
+  DVD or Blu-ray folder* for copied discs.
+- Firefox still drops frames in the heaviest 4K60 AV1 scenes (VID-11); not measured again on 9.0.
+- As in 8.5: Pure Audio stopped once with the USB adapter on the USB-C port (AUD-4; a USB-A port has not been tried
+  yet); to start the 5 Plus after Shut down, switch its power off and on; Wi-Fi and Ethernet on the same network can
+  leave the wired port without routes (NET-3), seen once, under investigation.
+
 ## 8.5 — 2026-12-16
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 8.5**: 8.0 with video driver 5.5.0, mpv `0.42.0-1~pd6`, kernel patch
