@@ -20,7 +20,9 @@ notice, the How-To and the build manifest, and in 41 files that change with ever
 The release image on an Orange Pi 5 Plus (2026-12-24): 176 of 177 first-boot checks on the very first
 boot; the miss is the desktop coming up 0.2 s past the check's 30 s limit while the card was resized. After a restart:
 177 of 177, the desktop up in 15.2 s. Watched by the maintainer on the release image:
-[[PENDING: eye test of the release image]].
+plain mpv, full screen, on two 4K60 HDR files (VP9 and AV1, shown as SDR) and a heavy 8-bit 4K60 AV1 stretch, with no
+flicker; through mpv's own renderer (`--vo=gpu-next`) the VP9 file's colours looked as good.
+In short logged runs of the same files, mpv printed "zero-copy output" for each, and a 1080p 24 fps film stayed on mpv's renderer.
 
 ### Fixed
 - **10-bit video flickered in mpv's `--vo=dmabuf-wayland` output** (found 2026-12-22, after 8.5's release). Where the
