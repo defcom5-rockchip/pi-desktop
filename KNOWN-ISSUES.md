@@ -1007,6 +1007,36 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 
 ---
 
+### DSK-3: The terminal greeting shows "5.0" under its logo (6.0 to 9.0)
+
+**Status:** found 2026-12-24; fixed for the next images; one-time fix below · **Severity:** cosmetic · **Affects:** the
+6.0 (Orange Pi 5B) and 6.5 to 9.0 (Orange Pi 5 Plus) images, checked from the images; 4.5 to 5.5 not checked
+
+A new terminal, and the console during the first login, greets you with the tartan π logo and the system's details
+beside it. The logo file has "- 5 . 0 -" written in under PLAID PI, so every release since has shown 5.0 there; the
+release itself is named in the text beside the logo. In KDE's terminal the greeting's BASE line also says "Kubuntu
+26.04": fastfetch, which draws the greeting, guesses an Ubuntu flavour from the desktop. The images are built from
+Ubuntu 26.04 packages. The next images show only the edition's name under the logo (PLAID PI on the Orange Pi 5B and 5,
+PLAID PI PLUS on the 5 Plus), and BASE reads Ubuntu's version from `/etc/os-release`.
+
+**On a board already set up**, in a terminal (it asks for your password; open a new terminal afterwards):
+
+```
+sudo sed -i '/- 5 \. 0 -/d' /usr/share/pi-desktop/fastfetch/plaid.ans
+sudo sed -i 's/"height": 21,/"height": 20,/' /etc/fastfetch/config.jsonc
+```
+
+**On an Orange Pi 5 Plus**, this line then puts PLAID PI PLUS under the logo:
+
+```
+sudo sed -i 's/              PLAID PI/           PLAID PI PLUS/' /usr/share/pi-desktop/fastfetch/plaid.ans
+```
+
+Tested on an Orange Pi 5 Plus with the 8.5 image (2026-12-24). The logo file and that setting are the same in every
+image from 6.0 to 9.0 (compared byte for byte).
+
+---
+
 ### HW-2: Orange Pi 5 Plus — the board of the 6.5 image; what was not tested
 
 **Status:** supported from 6.5 (its own image, tested on one board) · **Severity:** informational
