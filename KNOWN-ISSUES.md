@@ -854,7 +854,7 @@ console and the serial port, were read in Armbian's scripts and the login settin
 ### SYS-7: Every board written from the same image has the same machine ID (8.0 and 8.5)
 
 **Status:** found 2026-12-21; fixed in 9.0 for boards set up from its image; a board set up from the 8.0 or 8.5
-image keeps the shared ID · **Severity:** low (two boards can look like one) · **Affects:** the 8.0 and 8.5 images
+image gets its own ID with the commands below (tested 2026-12-24) · **Severity:** low (two boards can look like one) · **Affects:** the 8.0 and 8.5 images
 (Orange Pi 5 Plus): their release images carry D-Bus's copy of the ID (checked 2026-12-23). Found in the first 9.0
 test build and in a test image built like 8.5 (8.5 with kernel patch 0045), and confirmed on a board running that
 test image. The 6.0 (Orange Pi 5B), 6.5, 7.0 and 7.5 release images were checked too: they ship without the copy, so
@@ -879,8 +879,30 @@ at its first boot. Checked on an Orange Pi 5 Plus with the 9.0 test image (2026-
 its own ID from the random generator and saved it to the card, and the D-Bus file is a link to it. On the 9.0 release image (2026-12-24): the board made its own ID at its first boot, the D-Bus file is a link to it,
 and it kept that ID after a restart.
 
-**On a board set up from the 8.0 or 8.5 image** the shared ID stays for now. A tested way to give such a board its own
-ID follows in an update.
+**On a board set up from the 8.0 or 8.5 image**, first check whether it has the shared ID, in a terminal:
+
+```
+grep -qx -e f9659a69e76ad9b6f29914bc6b18651f -e b51ef65ad8de6e782e27ce446b22c8e0 /etc/machine-id && echo "This board has the shared ID: give it its own (below)." || echo "This board has its own ID: nothing to do."
+```
+
+If it has, give it its own ID and restart straight away:
+
+```
+sudo sh -c 'rm -f /var/lib/dbus/machine-id /etc/machine-id /run/machine-id && systemd-machine-id-setup'
+sudo reboot
+```
+
+The first line removes the ID and its two copies and makes a new one from the random generator (it prints
+"Initializing machine ID from random generator."); the restart puts everything on the new ID. `/run/machine-id` must
+go too: until the board has restarted once after its first boot, systemd keeps the ID there and would write the shared
+one back. Running it again only makes another new ID. What changes: the logs from before stay on the card under the
+old ID, and `journalctl` shows those from the restart on; the old ones can still be read with
+`sudo journalctl -D /var/log/journal/` followed by the old ID (f9659a69e76ad9b6f29914bc6b18651f on 8.0,
+b51ef65ad8de6e782e27ce446b22c8e0 on 8.5). NetworkManager's automatic wired connection gets a new internal identity,
+so the board asks for its address afresh; that request names the board's network card (its MAC address), not the
+machine ID, and on our network the board got the same address. Tested on an Orange Pi 5 Plus with the 8.5 release
+image (2026-12-24): the new ID stayed after the restart, the board was not treated as a new installation, no service
+failed, and the desktop, Bluetooth and the network were fine.
 
 ---
 

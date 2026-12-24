@@ -237,7 +237,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   (polkit's new helper wants Linux 6.5) — fixed. A large file copy could get the whole session killed by
   systemd-oomd — fixed. The first boot asks for a computer name instead of every board having the same name. Every
   board also makes its own machine ID at its first boot (again from 9.0: on 8.0 and 8.5 every board written from one
-  image had the same one); a board set up from either keeps it for now, and a tested fix follows in an update
+  image had the same one); a board set up from either gets its own with two commands (tested 2026-12-24)
   ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
 - **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes);
   7.0: 1.34 GiB (1,437,802,726 bytes), with the firmware for chips its kernel has no driver for left out; 7.5: 1.34 GiB
