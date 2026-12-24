@@ -65,8 +65,7 @@ printed "zero-copy output" for each, and a 1080p 24 fps clip stayed on mpv's ren
   had the ID made on the build computer. That was so for the 8.0 and 8.5 images; the 6.0, 6.5, 7.0 and 7.5 release
   images ship without the copy (checked 2026-12-23). The journal, D-Bus and some DHCP clients use it, so two such
   boards on one network can be taken for the same client (which of these happen on Plaid Pi was not tested). The 9.0
-  image ships with an empty `/etc/machine-id` and no D-Bus copy. Checked on the test image: the board made its own ID
-  at the first boot. Boards set up from 8.0 or 8.5 keep the shared ID for now; a tested fix follows in an update
+  image ships with an empty `/etc/machine-id` and no D-Bus copy. Checked on the test image and on the release image (2026-12-24): the board made its own ID at the first boot. Boards set up from 8.0 or 8.5 keep the shared ID for now; a tested fix follows in an update
   (SYS-7).
 - **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, found after 8.5's release while testing a user's
   report and in a review of the driver's code; 7.5.0 contains both; measured on the 8.5-based test image, 2026-12-21

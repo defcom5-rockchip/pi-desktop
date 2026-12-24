@@ -876,8 +876,8 @@ the same 32 characters means the same ID.
 
 **Fixed in 9.0.** The image ships with an empty `/etc/machine-id` and no D-Bus copy, and each board makes its own ID
 at its first boot. Checked on an Orange Pi 5 Plus with the 9.0 test image (2026-12-22): at the first boot the board made
-its own ID from the random generator and saved it to the card, and the D-Bus file is a link to it. On the 9.0 release
-image (2026-12-24): the same at its first boot, and the board kept that ID after a restart.
+its own ID from the random generator and saved it to the card, and the D-Bus file is a link to it. On the 9.0 release image (2026-12-24): the board made its own ID at its first boot, the D-Bus file is a link to it,
+and it kept that ID after a restart.
 
 **On a board set up from the 8.0 or 8.5 image** the shared ID stays for now. A tested way to give such a board its own
 ID follows in an update.
