@@ -212,9 +212,10 @@ on the 9.0 test image, with 7.5.0's code and the script, on an 81-minute 10-bit 
 counted no frame dropped by the decoder and 11 by the output (how long it ran was not recorded), and the colours
 (shown as SDR) looked good to the maintainer (compared with plain `--vo=dmabuf-wayland`; whether against `gpu-next`
 side by side was not recorded). On the test images, 8-bit 4K60 video and 10-bit HEVC and AV1 through the script were measured (frame counts, and the
-flicker meter in [Fixed in 9.0](#fixed-in-90)), not watched. On the 9.0 release image (2026-12-24), plain mpv printed "zero-copy output" for two 4K60 HDR files (VP9 and
-AV1) and a heavy 8-bit 4K60 AV1 stretch, and the maintainer watched all three full screen: no flicker (10-bit HEVC was not watched). Through
-`gpu-next` the VP9 file's colours looked as good to the maintainer. A 1080p 24 fps film stayed on `gpu-next`.
+flicker meter in [Fixed in 9.0](#fixed-in-90)), not watched. On the 9.0 release image (2026-12-24) the maintainer watched two 4K60 HDR files (VP9 and AV1) in plain mpv, full
+screen: no flicker; a heavy 8-bit 4K60 AV1 stretch looked great (10-bit HEVC was not watched). Through `gpu-next` the
+VP9 file's colours looked as good to the maintainer as through the zero-copy output (one after the other). In short
+logged runs of the same files mpv printed "zero-copy output" for each, and a 1080p 24 fps clip stayed on `gpu-next`.
 
 What the script costs:
 

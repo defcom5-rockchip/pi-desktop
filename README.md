@@ -41,7 +41,8 @@ past the check's 30 s limit, and 171 of 171 after a restart); items marked 8.5 w
 the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says which. The 9.0 image was checked on the
 same board (2026-12-24: 176 of 177 first-boot checks on the very first boot, when resizing the card brought the desktop
 up 0.2 s past the check's 30 s limit, and 177 of 177 after a restart; watched by the maintainer on the release image:
-4K60 HDR (shown as SDR) and heavy 8-bit video in plain mpv, full screen, no flicker); items marked 9.0 were checked on that board, on the 9.0 image or on
+4K60 HDR video (shown as SDR) in plain mpv, full screen, with no flicker, and heavy 8-bit 4K60 video, which looked
+great); items marked 9.0 were checked on that board, on the 9.0 image or on
 a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for the tests, or 8.5 with kernel patch
 0045), and each says which.
 
@@ -89,7 +90,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   plays 4K and HDR video above 30 fps through KDE's video path instead (`--vo=dmabuf-wayland`). A 10-bit HDR10 AV1
   4K60 video dropped 7-9 of about 1,200 frames with it, against 524-604 without (2026-12-21, a test image with an
   earlier driver), and the maintainer watched an 81-minute 10-bit HDR10 VP9 4K60 file with it and 9.0's driver code on
-  the 9.0 test image: no flicker (2026-12-23); on the release image (2026-12-24) the maintainer also watched 10-bit HDR10 AV1 and heavy 8-bit AV1 4K60 video through it: no flicker; 10-bit HEVC through it was measured, not watched. The cost: KDE draws those videos: it scales them and, with its HDR setting off as on the image, shows HDR
+  the 9.0 test image: no flicker (2026-12-23); on the release image (2026-12-24) the maintainer also watched 10-bit HDR10 AV1 4K60 video through it, with no flicker, and a heavy 8-bit AV1 4K60 stretch, which looked great; 10-bit HEVC through it was measured, not watched. The cost: KDE draws those videos: it scales them and, with its HDR setting off as on the image, shows HDR
   video tone-mapped to standard range (SDR; HDR output was not tried), so mpv's picture settings and Cinemosk's
   choices do not apply to them; `mpv --vo=gpu-next` plays a file the old way ([KNOWN-ISSUES
   VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). Video driver 7.5.0 made it possible:

@@ -20,9 +20,10 @@ notice, the How-To and the build manifest, and in 41 files that change with ever
 The release image on an Orange Pi 5 Plus (2026-12-24): 176 of 177 first-boot checks on the very first
 boot; the miss is the desktop coming up 0.2 s past the check's 30 s limit while the card was resized. After a restart:
 177 of 177, the desktop up in 15.2 s. Watched by the maintainer on the release image:
-plain mpv, full screen, on two 4K60 HDR files (VP9 and AV1, shown as SDR) and a heavy 8-bit 4K60 AV1 stretch, with no
-flicker; through mpv's own renderer (`--vo=gpu-next`) the VP9 file's colours looked as good.
-In short logged runs of the same files, mpv printed "zero-copy output" for each, and a 1080p 24 fps film stayed on mpv's renderer.
+plain mpv, full screen, on two 4K60 HDR files (VP9 and AV1, shown as SDR), with no flicker, and on a heavy 8-bit
+4K60 AV1 stretch, which looked great; the VP9 file's colours through mpv's own renderer (`--vo=gpu-next`) looked as
+good as through the zero-copy output (watched one after the other). In short logged runs of the same files, mpv
+printed "zero-copy output" for each, and a 1080p 24 fps clip stayed on mpv's renderer.
 
 ### Fixed
 - **10-bit video flickered in mpv's `--vo=dmabuf-wayland` output** (found 2026-12-22, after 8.5's release). Where the
@@ -54,7 +55,7 @@ In short logged runs of the same files, mpv printed "zero-copy output" for each,
   script's decoder queue) a 10-bit HDR10 VP9 4K60 clip dropped 4 of about 1,200 frames at 60 Hz and 8 at 120 Hz, and
   467 to 492 with `gpu-next` (`gpu-next` on 7.0.0; its HDR pass costs the same with every driver). The maintainer
   watched the script with 7.5.0's code on the 81-minute file on the test image: no flicker; mpv counted no frame
-  dropped by the decoder and 11 by the output (how long it ran was not recorded). On the release image (2026-12-24) the maintainer also watched 10-bit HDR10 AV1 and heavy 8-bit AV1 4K60 video through the script: no flicker; 10-bit HEVC through it was measured, not watched. The cost: KDE draws those videos: it scales them and, with its
+  dropped by the decoder and 11 by the output (how long it ran was not recorded). On the release image (2026-12-24) the maintainer also watched 10-bit HDR10 AV1 4K60 video through the script, with no flicker, and a heavy 8-bit AV1 4K60 stretch, which looked great; 10-bit HEVC through it was measured, not watched. The cost: KDE draws those videos: it scales them and, with its
   HDR setting off as on the image, shows HDR video tone-mapped to standard range (SDR; HDR output was not tried), so
   mpv's picture settings and Cinemosk's choices do not apply to them (24 fps films, DVDs and Blu-rays keep them). `mpv
   --vo=gpu-next FILE` plays a file with mpv's own renderer; KNOWN-ISSUES VID-6 has the rest.
