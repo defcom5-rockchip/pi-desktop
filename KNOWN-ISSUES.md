@@ -4,8 +4,8 @@ Plaid Pi (formerly Pi-Desktop) is a niche distro with a single maintainer, runni
 This file exists on purpose. We'd rather tell you what's rough than let you find out.
 
 Current as of **Plaid Pi Plus 9.0** (the Orange Pi 5 Plus KDE image, 2026-12-24:
-[[PENDING: first-boot check result]] on the very first boot;
-[[PENDING: restart check result]] after a restart) and **Plaid Pi 6.0** (the
+176 of 177 first-boot checks on the very first boot, the desktop 0.2 s past the check's 30 s limit while the card was
+resized; 177 of 177 after a restart) and **Plaid Pi 6.0** (the
 Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 8.5, 8.0, 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept
 where they still apply. The 2.0.x
 sections further down are the retired line's history and stay as they were.
@@ -874,7 +874,7 @@ the same 32 characters means the same ID.
 **Fixed in 9.0.** The image ships with an empty `/etc/machine-id` and no D-Bus copy, and each board makes its own ID
 at its first boot. Checked on an Orange Pi 5 Plus with the 9.0 test image (2026-12-22): at the first boot the board made
 its own ID from the random generator and saved it to the card, and the D-Bus file is a link to it. On the 9.0 release
-image: [[PENDING: the release image first-boot check "own machine ID, made on this board"]].
+image (2026-12-24): the same at its first boot, and the board kept that ID after a restart.
 
 **On a board set up from the 8.0 or 8.5 image** the shared ID stays for now. A tested way to give such a board its own
 ID follows in an update.
@@ -994,8 +994,8 @@ also resizes the card and took 50 s to reach the desktop); on 7.5, 167 of 167 af
 first boot, 31 s to the login screen while the card was resized); on 8.0, 171 of 171 on the very first boot and 172 of
 172 after Pro Updates, the first-click apps and a restart, with 4K at 120 Hz and Bluetooth audio to a WiiM on the same
 AX210 card (by ear); on 8.5, 170 of 171 on the very first boot (the card resize brought the desktop up 2.3 s past the
-check's 30 s limit) and 171 of 171 after a restart; on 9.0, [[PENDING: first-boot check result]] on the very first
-boot and [[PENDING: restart check result]] after a restart.
+check's 30 s limit) and 171 of 171 after a restart; on 9.0, 176 of 177 on the very first
+boot (the card resize again, 0.2 s past the limit) and 177 of 177 after a restart.
 
 **The fan** (7.0). The fan table was tuned by ear and thermometer on one board with one small 2-pin 5 V fan, which may
 have a cable rubbing on it: that fan does not turn below about 60 of 255 and needs a push to start at 75, so the driver

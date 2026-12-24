@@ -17,8 +17,9 @@ nightly and *Play with mpv*, an 8.5-based one (8.5 with kernel patch 0045, those
 2026-12-21). Compared with the test image, the release image has the same kernel, device trees, kernel modules,
 initramfs, boot loader and firmware package, and differs in the video driver (7.5.0), the mpv script, the image
 notice, the How-To and the build manifest, and in 41 files that change with every build (time stamps, caches, logs).
-The release image on an Orange Pi 5 Plus ([[PENDING: date]]): [[PENDING: first-boot check result]] on the very first
-boot; after a restart: [[PENDING: restart check result]]. Watched by the maintainer on the release image:
+The release image on an Orange Pi 5 Plus (2026-12-24): 176 of 177 first-boot checks on the very first
+boot; the miss is the desktop coming up 0.2 s past the check's 30 s limit while the card was resized. After a restart:
+177 of 177, the desktop up in 15.2 s. Watched by the maintainer on the release image:
 [[PENDING: eye test of the release image]].
 
 ### Fixed

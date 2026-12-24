@@ -39,8 +39,8 @@ items marked 8.0 were checked on that board, and each says how. The 8.5 image wa
 (2026-12-16: 170 of 171 first-boot checks on the very first boot, when resizing the card brought the desktop up 2.3 s
 past the check's 30 s limit, and 171 of 171 after a restart); items marked 8.5 were checked on that board, on
 the 8.5 image or on a test image (8.0 with 8.5's kernel and mpv), and each says which. The 9.0 image was checked on the
-same board ([[PENDING: date]]: [[PENDING: first-boot check result]] on the very first boot,
-[[PENDING: restart check result]] after a restart; watched by the maintainer on the release image:
+same board (2026-12-24: 176 of 177 first-boot checks on the very first boot, when resizing the card brought the desktop
+up 0.2 s past the check's 30 s limit, and 177 of 177 after a restart; watched by the maintainer on the release image:
 [[PENDING: eye test of the release image]]); items marked 9.0 were checked on that board, on the 9.0 image or on
 a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for the tests, or 8.5 with kernel patch
 0045), and each says which.
@@ -271,7 +271,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
 ## Honest scope
 
 **Supported boards:** the **Orange Pi 5 Plus** (the 9.0 image, like 6.5, 7.0, 7.5, 8.0 and 8.5, is built for it
-[[PENDING: "and tested on it", once the release image has passed its first-boot and restart checks]]), the
+and tested on it), the
 **Orange Pi 5B**,
 which the 6.0 image is built for and tested on, and the original **Orange Pi 5**, which uses the 5B image: same chip, and the 5B's device tree is the 5's plus the eMMC and the
 Wi-Fi/Bluetooth module, minus the SPI flash. We have no Orange Pi 5 to test on, so the 5 is supported through
