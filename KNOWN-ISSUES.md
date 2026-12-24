@@ -211,9 +211,9 @@ settings; `gpu-next` on 7.0.0, its HDR pass costs the same with every driver). W
 on the 9.0 test image, with 7.5.0's code and the script, on an 81-minute 10-bit HDR10 VP9 4K60 file: no flicker; mpv
 counted no frame dropped by the decoder and 11 by the output (how long it ran was not recorded), and the colours
 (shown as SDR) looked good to the maintainer (compared with plain `--vo=dmabuf-wayland`; whether against `gpu-next`
-side by side was not recorded). 8-bit 4K60 video and 10-bit HEVC and AV1 through the script were measured (frame
-counts, and the flicker meter in [Fixed in 9.0](#fixed-in-90)), not watched. On the 9.0 release image (2026-12-24), plain mpv printed "zero-copy output" for two 4K60 HDR files (VP9 and
-AV1) and a heavy 8-bit 4K60 AV1 stretch, and the maintainer watched all three full screen: no flicker. Through
+side by side was not recorded). On the test images, 8-bit 4K60 video and 10-bit HEVC and AV1 through the script were measured (frame counts, and the
+flicker meter in [Fixed in 9.0](#fixed-in-90)), not watched. On the 9.0 release image (2026-12-24), plain mpv printed "zero-copy output" for two 4K60 HDR files (VP9 and
+AV1) and a heavy 8-bit 4K60 AV1 stretch, and the maintainer watched all three full screen: no flicker (10-bit HEVC was not watched). Through
 `gpu-next` the VP9 file's colours looked as good to the maintainer. A 1080p 24 fps film stayed on `gpu-next`.
 
 What the script costs:
@@ -1135,7 +1135,7 @@ We do not own a 5; if something is wrong there, report it and it will be looked 
   an 81-minute 10-bit VP9 HDR10 4K60 file (shown as SDR, KDE's HDR setting off): no flicker with plain
   `--vo=dmabuf-wayland` and 7.5.0's code loaded from a RAM disk (mpv counted 0 frames dropped by the decoder, 5 by the
   output; how long each test ran was not recorded), with the mpv script (0 and 11), and later with 7.5.0's own driver
-  file, where 7.0.0 had flickered the day before. 10-bit HEVC and AV1 were measured, not watched. 7.5.0 makes the copy
+  file, where 7.0.0 had flickered the day before. 10-bit HEVC was measured, not watched; 10-bit AV1 was measured, and watched on the release image (2026-12-24): no flicker. 7.5.0 makes the copy
   into Firefox's pictures wait too (a precaution: Firefox never showed a mixed picture). For Chrome's and Chromium's
   buffers (exported before their first decode) the driver keeps the earlier copy, without the wait: with 7.0.0 Chrome
   showed a mixed picture only in a few samples at a test clip's loop point (2 of 4 runs), and none in 7 runs on builds

@@ -35,7 +35,7 @@ In short logged runs of the same files, mpv printed "zero-copy output" for each,
   6.0.0), 18.5 % with 10-bit HEVC and 0.7 % with 10-bit AV1; with 7.5.0 none. Watched by the maintainer on the test
   image (2026-12-23), on an 81-minute 10-bit VP9 HDR10 4K60 file (shown as SDR, KDE's HDR setting off): no flicker
   with plain `--vo=dmabuf-wayland` and 7.5.0's code loaded from a RAM disk, nor with the mpv script, nor later with
-  7.5.0's own driver file, where 7.0.0 had flickered the day before. 10-bit HEVC and AV1 were measured, not watched.
+  7.5.0's own driver file, where 7.0.0 had flickered the day before. 10-bit HEVC was measured, not watched; 10-bit AV1 was measured, and watched on the release image (2026-12-24): no flicker.
   mpv's default output and Firefox were not affected; 8.0's and 8.5's drivers, 5.0.0 and 5.5.0, make the same copy
   (read in their source, not run). 7.5.0 makes the copy into Firefox's pictures wait too (a precaution: Firefox never
   showed a mixed picture); Chrome's and Chromium's keep 7.0.0's copy. Firefox 162, and Chrome 159 on the builds that
@@ -54,8 +54,7 @@ In short logged runs of the same files, mpv printed "zero-copy output" for each,
   script's decoder queue) a 10-bit HDR10 VP9 4K60 clip dropped 4 of about 1,200 frames at 60 Hz and 8 at 120 Hz, and
   467 to 492 with `gpu-next` (`gpu-next` on 7.0.0; its HDR pass costs the same with every driver). The maintainer
   watched the script with 7.5.0's code on the 81-minute file on the test image: no flicker; mpv counted no frame
-  dropped by the decoder and 11 by the output (how long it ran was not recorded). 8-bit 4K60 video and 10-bit HEVC and
-  AV1 through the script were measured, not watched. The cost: KDE draws those videos: it scales them and, with its
+  dropped by the decoder and 11 by the output (how long it ran was not recorded). On the release image (2026-12-24) the maintainer also watched 10-bit HDR10 AV1 and heavy 8-bit AV1 4K60 video through the script: no flicker; 10-bit HEVC through it was measured, not watched. The cost: KDE draws those videos: it scales them and, with its
   HDR setting off as on the image, shows HDR video tone-mapped to standard range (SDR; HDR output was not tried), so
   mpv's picture settings and Cinemosk's choices do not apply to them (24 fps films, DVDs and Blu-rays keep them). `mpv
   --vo=gpu-next FILE` plays a file with mpv's own renderer; KNOWN-ISSUES VID-6 has the rest.
