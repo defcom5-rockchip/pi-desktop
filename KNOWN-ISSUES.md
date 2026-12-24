@@ -3,7 +3,7 @@
 Plaid Pi (formerly Pi-Desktop) is a niche distro with a single maintainer, running on the Rockchip vendor 6.1 kernel.
 This file exists on purpose. We'd rather tell you what's rough than let you find out.
 
-Current as of **Plaid Pi Plus 9.0** (the Orange Pi 5 Plus KDE image, [[PENDING: release date]]:
+Current as of **Plaid Pi Plus 9.0** (the Orange Pi 5 Plus KDE image, 2026-12-24:
 [[PENDING: first-boot check result]] on the very first boot;
 [[PENDING: restart check result]] after a restart) and **Plaid Pi 6.0** (the
 Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 8.5, 8.0, 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept

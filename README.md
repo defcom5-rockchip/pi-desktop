@@ -10,7 +10,7 @@
 > picture that froze in Chrome and Chromium when YouTube switched a video's codec, and three GPU problems, 8.0
 > (2026-12-09) all but ended the flicker of demanding 4K60 AV1 scenes in Chrome, made the first boot lock root when
 > both root-password prompts are left empty and gave Pure Audio playlists, 8.5 (2026-12-16) kept Chrome 160 on the
-> video engine and stopped the 5 Plus's wired network from stalling, and 9.0 ([[PENDING: release date]]) lets mpv keep
+> video engine and stopped the 5 Plus's wired network from stalling, and 9.0 (2026-12-24) lets mpv keep
 > up with 4K and HDR video on the 5 Plus, adds *Play with mpv* to Chrome and Chromium and gives every board written
 > from it its own machine ID — see the [CHANGELOG](CHANGELOG.md).
 
@@ -242,7 +242,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
 - **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes);
   7.0: 1.34 GiB (1,437,802,726 bytes), with the firmware for chips its kernel has no driver for left out; 7.5: 1.34 GiB
   (1,435,668,868 bytes); 8.0: 1.35 GiB (1,446,108,735 bytes); 8.5: 1.35 GiB (1,453,505,142 bytes); 9.0:
-  [[PENDING: image size in GiB and bytes]]. Firefox, LibreOffice, GIMP,
+  1.36 GiB (1,458,991,752 bytes). Firefox, LibreOffice, GIMP,
   Inkscape, Thunderbird, VSCodium and Google Chrome sit in the app grid or the Application Launcher (Chrome and Firefox in
   the GNOME dock; Chrome, Chromium and Firefox in the KDE panel) as placeholders that download the real app from its own
   repository on the first click, then step aside; on the KDE image Chromium is one more such install. All seven
@@ -300,7 +300,7 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 ## Download
 
 **Plaid Pi Plus 9.0 for the Orange Pi 5 Plus** — [Releases](../../releases):
-`Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` ([[PENDING: compressed size in GiB]]; [[PENDING: written size in GiB]]
+`Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` (1.36 GiB; 6.61 GiB
 written; a 16 GB card or more) and its `.sha256`.
 **Plaid Pi 6.0 for the Orange Pi 5B and 5** — the image was withdrawn and is being rebuilt; the rebuilt image will be
 linked here. Verify the checksum, write the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`),

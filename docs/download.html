@@ -36,7 +36,7 @@
     <h2>What you need</h2>
     <ul>
       <li>An Orange Pi 5 Plus (the 9.0 image), an Orange Pi 5B or the original Orange Pi 5 (both use the 6.0 image, being rebuilt). The 5 Plus and the 5B are the boards the images are built for and tested on; the 5 is supported through <a href="https://github.com/defcom5-rockchip/pi-desktop/issues">issues</a> and the recipe (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us">HW-1</a>); what was not tested on the 5 Plus is in <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested">HW-2</a>.</li>
-      <li>A microSD card of 16 GB or more (the 9.0 image is about [[PENDING: written size in GiB]] uncompressed, the 6.0 image 6.50 GiB; both grow to fill the card on first boot), or the 5B's eMMC.</li>
+      <li>A microSD card of 16 GB or more (the 9.0 image is about 6.61 GiB uncompressed, the 6.0 image 6.50 GiB; both grow to fill the card on first boot), or the 5B's eMMC.</li>
       <li>An HDMI monitor, keyboard and mouse for the first boot. 120 Hz needs an HDMI 2.1 monitor and cable; 4K at 60 Hz works on any 4K HDMI monitor. On the 5 Plus, 4K at 120 Hz works only on the first HDMI output (<code>kscreen-doctor -o</code> names it HDMI-A-1): if 4K at 120 Hz is not offered, move the cable to the other HDMI output.</li>
       <li>A power supply rated for the board. A marginal phone charger browns out under load and looks exactly like a software crash.</li>
     </ul>
@@ -45,7 +45,7 @@
     <p>Each release ships the image and a <code>.sha256</code> file next to it. On Linux or macOS, in the folder you downloaded to:</p>
 <pre><code>sha256sum -c Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst.sha256
 # expected output: Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst: OK</code></pre>
-    <p>On Windows: <code>certutil -hashfile Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst SHA256</code> and compare with the contents of the <code>.sha256</code> file. The 9.0 image's checksum is <code>[[PENDING: sha256 of Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst]]</code>.</p>
+    <p>On Windows: <code>certutil -hashfile Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst SHA256</code> and compare with the contents of the <code>.sha256</code> file. The 9.0 image's checksum is <code>662f1490f83b4bb7215223a024834af808498c920340356fb6966474d2bc7ab4</code>.</p>
 
     <h2>2. Write the image</h2>
     <p>Writing the image erases the card or eMMC completely. Pick one method.</p>
