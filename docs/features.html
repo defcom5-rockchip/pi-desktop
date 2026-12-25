@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plaid Pi — every feature on one page</title>
-<meta name="description" content="Everything Plaid Pi does, on one page: Pure Audio, 4K at 120 Hz, hardware video in Chromium, Chrome, Firefox and mpv with measured numbers, films and discs, audio, networking, apps, storage, privacy and updates, for the Orange Pi 5 Plus (9.0) and the Orange Pi 5B and 5 (6.0, image being rebuilt). Each item says which image has it and since which release.">
+<meta name="description" content="Everything Plaid Pi does, on one page: Pure Audio, 4K at 120 Hz, hardware video in Chromium, Chrome, Firefox and mpv with measured numbers, films and discs, audio, networking, apps, storage, privacy and updates, for the Orange Pi 5 Plus (9.0) and the Orange Pi 5B and 5 (9.0 with KDE Plasma; 6.0 was GNOME). Each item says which image has it and since which release.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="img/pi-desktop.svg" type="image/svg+xml">
 </head>
@@ -28,11 +28,12 @@
   <div class="wrap">
     <h1>Every feature, on one page</h1>
     <p class="lede">What Plaid Pi does, which image does it, and since which release.</p>
-    <p>Each item is marked <span class="tag plus">5 Plus</span> for Plaid Pi Plus 9.0, <span class="tag b">5B and 5</span> for Plaid Pi 6.0, or <span class="tag both">Both</span>, then <span class="since">since 6.5</span>: the release that first had it. The Orange Pi 5 Plus got its first image with 6.5, so on that board nothing is older than 6.5.</p>
+    <p>Each item is marked <span class="tag plus">5 Plus</span> for Plaid Pi Plus 9.0, <span class="tag b">5B and 5</span> for Plaid Pi 6.0, the last GNOME image for those boards, or <span class="tag both">Both</span>, then <span class="since">since 6.5</span>: the release that first had it. The Orange Pi 5 Plus got its first image with 6.5, so on that board nothing is older than 6.5.</p>
+    <p class="note"><strong>Orange Pi 5B and 5 from Plaid Pi 9.0 ([[REL_DATE]]):</strong> their image is now the 5 Plus's 9.0 built for the 5B, with KDE Plasma. So for a 5B on 9.0 read the items marked <span class="tag plus">5 Plus</span> or <span class="tag both">Both</span>, except the <a href="#plus">5 Plus extras</a>; items marked <span class="tag b">5B and 5</span> that are about GNOME or Arm's Mali driver (the Plaid look on GNOME, the screensaver) belong to 6.0, while the 5B's own Wi-Fi, Bluetooth and eMMC items are about the board, its kernel and its helpers, which the 9.0 image also has. The tags were not redone item by item: most <span class="tag plus">5 Plus</span> items were tested on a 5 Plus only. What was checked on a 5B with 9.0, and what was not, is in <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested">HW-3</a>; the measurements behind the change are in the <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/CHANGELOG.md">CHANGELOG</a>. New in the 5B's 9.0 image, and coming to the 5 Plus with its next release: Spectacle, KDE's screenshot tool, on PrtScn (in the image; the key was not pressed on the board).</p>
     <p>Where an item has code behind it, a <strong>Source</strong> line links to the files at the release's tag: the <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-9.0">9.0 recipe</a> and <a href="https://github.com/defcom5-rockchip/rockchip-vaapi/tree/v7.5.0">video driver 7.5.0</a>, or the <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-6.0">6.0 recipe</a> for items on the 5B and 5 alone. Items on both images link to the 9.0 files; the 6.0 recipe has the 5B's versions, which differ in places. The tags keep the files as they were when the images were built: the 6.0 tag with the old credit and licence statements, the 8.0, 8.5 and 9.0 tags with the corrected ones. Links into other projects go to a fixed tag or commit, and fixes sent to other projects link to the pull request or the commit there.</p>
 
     <ul class="toc">
-      <li><a href="#images">The two images</a></li>
+      <li><a href="#images">The images</a></li>
       <li><a href="#pure-audio">Pure Audio</a></li>
       <li><a href="#display">Display and desktop</a></li>
       <li><a href="#video">Hardware video</a></li>
@@ -51,19 +52,19 @@
 
     <p class="note navy">Everything here was tested on one board of each kind, and each number says where it comes from. What is rough is in <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md">KNOWN-ISSUES</a>; what changed in each release is in the <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
 
-    <h2 id="images">The two images</h2>
+    <h2 id="images">The images</h2>
     <div class="table"><table>
-      <tr><th></th><th>Plaid Pi Plus 9.0</th><th>Plaid Pi 6.0</th></tr>
-      <tr><td>Board</td><td>Orange Pi 5 Plus (RK3588)</td><td>Orange Pi 5B, and the Orange Pi 5 (RK3588S)</td></tr>
-      <tr><td>Desktop</td><td>KDE Plasma 6.6</td><td>GNOME 50</td></tr>
-      <tr><td>GPU driver</td><td>Mesa's open Panfrost driver on the kernel's Panthor driver</td><td>Arm's Mali driver</td></tr>
-      <tr><td>Base</td><td colspan="2">Ubuntu 26.04 packages, built with the Armbian build framework</td></tr>
-      <tr><td>Kernel</td><td>Rockchip vendor 6.1.191, plus 42 patches (27 are Plaid Pi's)</td><td>Rockchip vendor 6.1.189, plus 16 patches (13 are Plaid Pi's)</td></tr>
-      <tr><td>Released</td><td>2026-12-24</td><td>2026-10-26</td></tr>
-      <tr><td>Download</td><td>1.36 GiB</td><td>1.39 GiB</td></tr>
-      <tr><td>First-boot checks passed</td><td>176 of 177 on the very first boot, on one board (resizing the card brought the desktop up 0.2 s past the check's 30 s limit); 177 of 177 after a restart</td><td>152 of 152, on one board</td></tr>
-      <tr class="srcrow"><td>Source</td><td><a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-9.0">9.0 recipe</a> · <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-9.0/userpatches/kernel/rk35xx-vendor-6.1">42 kernel patches</a> (27 ours; 15 are other people's, named in each file) · <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/blob/inputs-9.0/kernel-config/config-6.1.191-vendor-rk35xx">kernel config</a></td><td><a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-6.0">6.0 recipe</a> · <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-6.0/userpatches/kernel/rk35xx-vendor-6.1">16 kernel patches</a> (13 ours; 3 are other people's, named in each file) · <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/blob/inputs-6.0/kernel-config/config-6.1.189-vendor-rk35xx">kernel config</a></td></tr>
-      <tr><td>Get it</td><td><a href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v9.0.0">Release 9.0</a></td><td>Being rebuilt (the image was withdrawn)</td></tr>
+      <tr><th></th><th>Plaid Pi Plus 9.0</th><th>Plaid Pi 9.0 (5B and 5)</th><th>Plaid Pi 6.0</th></tr>
+      <tr><td>Board</td><td>Orange Pi 5 Plus (RK3588)</td><td>Orange Pi 5B, and the Orange Pi 5 (RK3588S)</td><td>Orange Pi 5B, and the Orange Pi 5 (RK3588S)</td></tr>
+      <tr><td>Desktop</td><td>KDE Plasma 6.6</td><td>KDE Plasma 6.6</td><td>GNOME 50</td></tr>
+      <tr><td>GPU driver</td><td>Mesa's open Panfrost driver on the kernel's Panthor driver</td><td>The same</td><td>Arm's Mali driver</td></tr>
+      <tr><td>Base</td><td colspan="3">Ubuntu 26.04 packages, built with the Armbian build framework</td></tr>
+      <tr><td>Kernel</td><td>Rockchip vendor 6.1.191, plus 42 patches (27 are Plaid Pi's)</td><td>The same kernel</td><td>Rockchip vendor 6.1.189, plus 16 patches (13 are Plaid Pi's)</td></tr>
+      <tr><td>Released</td><td>2026-12-24</td><td>[[REL_DATE]]</td><td>2026-10-26</td></tr>
+      <tr><td>Download</td><td>1.36 GiB</td><td>[[IMG_GIB]] GiB</td><td>1.39 GiB</td></tr>
+      <tr><td>First-boot checks passed</td><td>176 of 177 on the very first boot, on one board (resizing the card brought the desktop up 0.2 s past the check's 30 s limit); 177 of 177 after a restart</td><td>180 of 181 on the very first boot, on one board (resizing the card brought the desktop up 46.6 s into the start, past the check's 30 s limit); not counted again after a restart</td><td>152 of 152, on one board</td></tr>
+      <tr class="srcrow"><td>Source</td><td><a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-9.0">9.0 recipe</a> · <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-9.0/userpatches/kernel/rk35xx-vendor-6.1">42 kernel patches</a> (27 ours; 15 are other people's, named in each file) · <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/blob/inputs-9.0/kernel-config/config-6.1.191-vendor-rk35xx">kernel config</a></td><td><a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-9.0-5b">9.0 recipe for the 5B</a> (branch <code>orangepi5b-9.0</code>) · the same 42 kernel patches and kernel config</td><td><a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-6.0">6.0 recipe</a> · <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/tree/inputs-6.0/userpatches/kernel/rk35xx-vendor-6.1">16 kernel patches</a> (13 ours; 3 are other people's, named in each file) · <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/blob/inputs-6.0/kernel-config/config-6.1.189-vendor-rk35xx">kernel config</a></td></tr>
+      <tr><td>Get it</td><td><a href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v9.0.0">Release 9.0</a></td><td><a href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v9.0.0-5b">Release 9.0 for the 5B and 5</a></td><td>Withdrawn</td></tr>
     </table></div>
     <p>The Orange Pi 5 (not the B) runs the 5B image, listed as supported since 5.5. Nobody here has one to test on, so it is supported through issues and reports (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us">HW-1</a>).</p>
 
@@ -229,7 +230,9 @@
       <li><strong>Suspend is disabled.</strong> <span class="src">Source: <a href="https://github.com/defcom5-rockchip/pi-desktop-recipe/blob/inputs-9.0/userpatches/customize-image.sh#L613-L616">customize-image.sh, lines 613–616</a>.</span></li>
       <li><strong>The 5 Plus's power button does not wake it:</strong> after Shut down, switch its power off and on.</li>
       <li><strong>Not tested on the 5 Plus:</strong> the HDMI input, the USB-C display output, installing to eMMC, and Orange Pi's Broadcom Wi-Fi card. Its second HDMI output works up to 4K at 60 Hz (120 Hz only up to 2560×1440); 4K at 120 Hz needs the first (HDMI-A-1).</li>
-      <li><strong>HDR looks pale</strong> with GNOME's HDR switch on, on the one monitor we have, and that is the monitor (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#dsp-2-hdr-looks-pale--on-the-monitor-we-have-it-is-the-monitor">DSP-2</a>); on the 5 Plus image KDE's HDR setting is off, so HDR video is shown tone-mapped to SDR.</li>
+      <li><strong>Chrome and Chromium drop frames of 10-bit HDR video at 4K60 on the 5B's 9.0 image:</strong> 5 to 15&nbsp;% with the screen at 60 Hz, 7 to 19&nbsp;% at 120 Hz, measured on one 5B (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#vid-13-chrome-and-chromium-drop-frames-of-10-bit-hdr-4k60-video-on-the-kde-image-90-measured-on-the-orange-pi-5b">VID-13</a>; the 5 Plus was not measured). <em>Play with mpv</em> plays such a video in mpv, which dropped none in the same test. Firefox drops most frames of heavy 4K60 AV1 there (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#vid-11-firefox-drops-frames-in-the-heaviest-4k60-av1-scenes-80">VID-11</a>).</li>
+      <li><strong>Not tested on a 5B with 9.0:</strong> the original Orange Pi 5, installing to the eMMC, DisplayPort, joining a Wi-Fi network, Cinemosk and discs, HDR output (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested">HW-3</a>).</li>
+      <li><strong>HDR looks pale</strong> with GNOME's HDR switch on, on the one monitor we have, and that is the monitor (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#dsp-2-hdr-looks-pale--on-the-monitor-we-have-it-is-the-monitor">DSP-2</a>); on the KDE images (the 5 Plus's, and the 5B's from 9.0) KDE's HDR setting is off, so HDR video is shown tone-mapped to SDR; HDR output was not tried.</li>
       <li><strong>A passive HDMI-to-DisplayPort adapter cannot work,</strong> on any computer (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#dsp-1-two-display-outputs-a-passive-hdmi-to-displayport-adapter-cannot-work">DSP-1</a>).</li>
       <li><strong>No guaranteed support period.</strong> One maintainer, a vendor 6.1 kernel, best effort, and no commercial product behind it.</li>
     </ul>

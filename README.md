@@ -1,7 +1,7 @@
 # Plaid Pi (formerly Pi-Desktop)
 ### The Orange Pi 5, 5B and 5 Plus, as a desktop computer.
 
-**Plaid Pi Plus 9.0** (Orange Pi 5 Plus) · **Plaid Pi 6.0** (Orange Pi 5B and 5; image being rebuilt) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
+**Plaid Pi Plus 9.0** (Orange Pi 5 Plus) · **Plaid Pi 9.0** (Orange Pi 5B and 5; KDE Plasma, [[REL_DATE]]) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
 [Privacy](PRIVACY.md) · [Legal](LEGAL.md) · [Security](SECURITY.md) · [Website](https://defcom5-rockchip.github.io/pi-desktop/)
 
 > The 2.0.x line on `ubuntu-rockchip` was retired at v2.0.2 (2026-09-23); 4.0 was its successor on a new base; 5.0
@@ -12,16 +12,21 @@
 > both root-password prompts are left empty and gave Pure Audio playlists, 8.5 (2026-12-16) kept Chrome 160 on the
 > video engine and stopped the 5 Plus's wired network from stalling, and 9.0 (2026-12-24) lets mpv keep
 > up with 4K and HDR video on the 5 Plus, adds *Play with mpv* to Chrome and Chromium and gives every board written
-> from it its own machine ID — see the [CHANGELOG](CHANGELOG.md).
+> from it its own machine ID. Plaid Pi 9.0 for the Orange Pi 5B and 5 ([[REL_DATE]]) is that 9.0 built for the 5B, which
+> moves the 5B's image from GNOME to KDE Plasma — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor
 kernel merged with upstream stable Linux, plus kernel patches (Plaid Pi's own, Armbian's and, in 9.0, backported
 upstream fixes): **Plaid Pi Plus 9.0** for the Orange Pi 5 Plus (RK3588; KDE Plasma 6.6 on Mesa's open Panfrost driver
-on the kernel's Panthor driver, kernel 6.1.191) and **Plaid Pi 6.0** for the Orange Pi 5B and Orange Pi 5 (RK3588S;
-GNOME 50 on Arm's Mali driver, kernel 6.1.189; its image is being rebuilt). Not affiliated with or endorsed by
+on the kernel's Panthor driver, kernel 6.1.191) and **Plaid Pi 9.0** for the Orange Pi 5B and Orange Pi 5 (RK3588S;
+the same desktop, GPU drivers and kernel, built for the 5B; up to 6.0 the 5B's image was GNOME 50 on Arm's Mali
+driver with kernel 6.1.189, and 6.0's image was withdrawn). On this page "9.0" without a board means Plaid Pi Plus
+9.0 on the Orange Pi 5 Plus; the other is called the 5B's 9.0 image. Not affiliated with or endorsed by
 Canonical or Armbian. Not a Raspberry Pi product.
 
 ![The 6.0 GNOME image. Plaid Pi on a 32-inch 4K monitor at 120 Hz: tartan-canopied penguins parachuting over a dusk horizon under the Plaid top bar; the dock auto-hides until the pointer reaches the bottom edge.](docs/img/desktop.png)
+
+*The picture shows the 6.0 GNOME image. From 9.0 the Orange Pi 5B and 5 have KDE Plasma, as the 5 Plus has.*
 
 ## What it is
 
@@ -44,8 +49,36 @@ up 0.2 s past the check's 30 s limit, and 177 of 177 after a restart; watched by
 4K60 HDR video (shown as SDR) in plain mpv, full screen, with no flicker, and heavy 8-bit 4K60 video, which looked
 great); items marked 9.0 were checked on that board, on the 9.0 image or on
 a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for the tests, or 8.5 with kernel patch
-0045), and each says which.
+0045), and each says which. Plaid Pi 9.0 for the Orange Pi 5B and 5 was checked on an Orange Pi 5B (2026-12-25: 180
+of 180 checks of the image file, and 180 of 181 first-boot checks on the very first boot, when resizing the card
+brought the desktop up 46.6 s into the start, past the check's 30 s limit; the release image was not restarted for a
+second count). Most of its board tests ran earlier the same day on a test image built from the same recipe except
+for one Pure Audio script (the fix in [AUD-5](KNOWN-ISSUES.md#aud-5-after-pure-audio-cpu-cores-6-and-7-lose-their-speed-tuning-until-a-restart-70-to-90-on-the-5-plus)); the first item below and
+[KNOWN-ISSUES HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested) say what was checked on which, and what was not.
 
+- **The Orange Pi 5B and 5 move to KDE Plasma (Plaid Pi 9.0 for those boards, [[REL_DATE]]).** The 5B's image is now the
+  5 Plus's 9.0 built for the 5B: KDE Plasma 6.6 on Mesa's open Panfrost driver and the kernel's Panthor driver, the
+  same kernel, video driver 7.5.0, the mpv script, *Play with mpv*, Pro Updates 2.0.0, Pure Audio and Cinemosk. Up to
+  6.0 it was GNOME on Arm's Mali driver. It is a new image: writing it erases the card, there is no upgrade in place,
+  and a board that stays on 6.0 keeps GNOME. Why the change: measured on one Orange Pi 5B on 2026-12-25, a GNOME test
+  build of the 9.0 recipe against the KDE test image, with the same board, screen, video driver, browsers and mpv
+  (60 s per run of 4K60 streams, in mpv or in hls.js in a browser window; the counts are the players' own, and the
+  maintainer watched the runs). mpv as each image ships it dropped 29.5 %, 31.9 % and 33.9 % of the frames of 10-bit
+  HDR HEVC, VP9 and AV1 on GNOME and none on KDE, and 17 % against 2 frames of a heavy 8-bit AV1 stretch
+  ([VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). Firefox 162 dropped 57 % of 10-bit VP9 on
+  GNOME and 4.9 % on KDE. The KDE image had the desktop up 14.7 s into its second start (the GNOME build's check
+  read 20.0 s; systemd's count, the kernel's own 5 s not included). What got worse: Chromium 156 and Chrome 159 drop 5 to
+  15 % of the frames of 10-bit HDR 4K60 video on KDE with the screen at 60 Hz (7 to 19 % at 120 Hz), about 1 % on
+  GNOME; *Play with mpv* plays such a video in mpv instead
+  ([VID-13](KNOWN-ISSUES.md#vid-13-chrome-and-chromium-drop-frames-of-10-bit-hdr-4k60-video-on-the-kde-image-90-measured-on-the-orange-pi-5b)).
+  Firefox's 4K60 AV1 is as bad on KDE as on GNOME
+  ([VID-11](KNOWN-ISSUES.md#vid-11-firefox-drops-frames-in-the-heaviest-4k60-av1-scenes-80)). KDE's HDR setting is off on the image, so HDR
+  video is shown tone-mapped to SDR; HDR output was not tried. Also checked on the 5B (2026-12-25): the Wi-Fi radio
+  switched off and on seven times with no restart needed, Bluetooth music to a streamer without stutter (by ear),
+  Pure Audio's first run on a 5B at 24-bit/192 kHz with the page showing BIT-PERFECT, 40 screen off-and-on cycles at
+  4K 120 Hz, and *Play with mpv* from Chrome. Not tried with this image: the Orange Pi 5, installing to the eMMC,
+  DisplayPort, joining a Wi-Fi network, Cinemosk and discs
+  ([HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)).
 - **Pure Audio (new in 7.0): the 5 Plus as a quiet music player for a USB DAC that you run from a phone.** The Pure
   Audio menu entry (or `pure-audio on`) closes the desktop, with no restart, and mpv plays your music straight to a
   USB DAC: no PipeWire, no volume control on the board, no resampling when the DAC takes the file's rate, gapless,
@@ -136,7 +169,8 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   On the 5 Plus, 4K at 120 Hz needs the first HDMI output (`kscreen-doctor -o` lists it as HDMI-A-1); if 3840×2160 at
   120 Hz is not offered, move the cable to the other HDMI output. The second output (HDMI-A-2) runs on a display channel
   that stops at 4K at 60 Hz, so there 120 Hz is offered only up to 2560×1440 (both outputs' limits checked on our board,
-  2026-12-03).
+  2026-12-03). On the 5B's 9.0 test image KDE picked 4K at 120 Hz by itself, and the screen came back at 4K 120 Hz
+  after each of 40 off-and-on cycles (2026-12-25).
 - **A flicker-free desktop and browser.** On the 6.0 image the GPU's proprietary user-space driver instead of Mesa
   panfork, on the 6.5, 7.0, 7.5, 8.0, 8.5 and 9.0 images Mesa's open Panfrost driver on the kernel's Panthor driver, and AFBC
   scanout rejected in the kernel (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is
@@ -201,8 +235,9 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
   4K60 VP9 runs 44 % faster for 10-bit and 29 % for 8-bit than on one core.
 - **Full-screen video capable.** 4K video decoded on the video engine — H.264, HEVC, VP9 and AV1, 8- and 10-bit — and
   drawn zero-copy by mpv, full screen on a 4K monitor at 120 Hz; on the GNOME image the screensaver already loops a
-  film full screen. 10-bit 4K at 60 fps uses most of the GPU on the 5B, and 4K60 10-bit AV1 drops most frames in mpv
-  there ([VID-9](KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv)). On the 5 Plus mpv's default
+  film full screen. On the 5B's GNOME images (up to 6.0) 10-bit 4K at 60 fps uses most of the GPU, and 4K60 10-bit AV1
+  drops most frames in mpv ([VID-9](KNOWN-ISSUES.md#vid-9-av1-at-4k60-10-bit-drops-most-frames-in-mpv)); the 5B's 9.0
+  image plays them through KDE, as the 5 Plus's does (the first item above). On the 5 Plus mpv's default
   renderer drops close to half the frames of HDR video at 60 fps; from 9.0 an mpv script plays 4K and HDR video above
   30 fps through KDE instead (HDR shown as SDR; above, and [KNOWN-ISSUES
   VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). What we got wrong: up to 8.5 this item
@@ -242,7 +277,7 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
 - **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes);
   7.0: 1.34 GiB (1,437,802,726 bytes), with the firmware for chips its kernel has no driver for left out; 7.5: 1.34 GiB
   (1,435,668,868 bytes); 8.0: 1.35 GiB (1,446,108,735 bytes); 8.5: 1.35 GiB (1,453,505,142 bytes); 9.0:
-  1.36 GiB (1,458,991,752 bytes). Firefox, LibreOffice, GIMP,
+  1.36 GiB (1,458,991,752 bytes); the 5B's 9.0: [[IMG_GIB]] GiB ([[IMG_BYTES]] bytes). Firefox, LibreOffice, GIMP,
   Inkscape, Thunderbird, VSCodium and Google Chrome sit in the app grid or the Application Launcher (Chrome and Firefox in
   the GNOME dock; Chrome, Chromium and Firefox in the KDE panel) as placeholders that download the real app from its own
   repository on the first click, then step aside; on the KDE image Chromium is one more such install. All seven
@@ -273,21 +308,27 @@ a test image (9.0 with driver 7.0.0, 7.5.0's code and the mpv script loaded for 
 **Supported boards:** the **Orange Pi 5 Plus** (the 9.0 image, like 6.5, 7.0, 7.5, 8.0 and 8.5, is built for it
 and tested on it), the
 **Orange Pi 5B**,
-which the 6.0 image is built for and tested on, and the original **Orange Pi 5**, which uses the 5B image: same chip, and the 5B's device tree is the 5's plus the eMMC and the
+which Plaid Pi 9.0 (KDE Plasma; GNOME up to 6.0) is built for and tested on, and the original **Orange Pi 5**, which uses the 5B image: same chip, and the 5B's device tree is the 5's plus the eMMC and the
 Wi-Fi/Bluetooth module, minus the SPI flash. We have no Orange Pi 5 to test on, so the 5 is supported through
 [issues](../../issues), pull requests to the [recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe) and [Discussions](../../discussions); readers
 reported that the earlier 2.0.x image boots on it, and nobody has reported 4.0 or later on a 5 yet (see [KNOWN-ISSUES HW-1](KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us)).
 **Orange Pi 5 Plus:** its own image from 6.5 (KDE Plasma; the full RK3588, two 2.5 GbE ports), tested on one board here;
 [KNOWN-ISSUES HW-2](KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested) lists what was not tested (installing to eMMC, the Broadcom Wi-Fi module).
+**Orange Pi 5B on 9.0:** [KNOWN-ISSUES HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested) lists what was and
+was not tested on a 5B with the KDE image.
 
 One maintainer, a vendor 6.1 kernel, best effort. It ships a [KNOWN-ISSUES](KNOWN-ISSUES.md) file on purpose —
 we'd rather tell you what's rough than let you find out. Suspend is disabled. 10-bit video is hardware-decoded in
 Chromium, Chrome and mpv, and in Firefox (on the GNOME image through our launcher library; VID-5, VID-7); AV1 in Chromium
 can show a rare stale frame mid-stream; on 7.5, in the most demanding 4K60 AV1 scenes, Chrome and Chromium can flicker
 in the lower part of the picture ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75), fixed in 8.0; Firefox is not affected).
+On the 5B's 9.0 image Chrome and Chromium drop 5 to 19 % of the frames of 10-bit HDR 4K60 video
+([VID-13](KNOWN-ISSUES.md#vid-13-chrome-and-chromium-drop-frames-of-10-bit-hdr-4k60-video-on-the-kde-image-90-measured-on-the-orange-pi-5b); the 5 Plus was not
+measured), and Firefox drops frames in heavy 4K60 AV1 scenes on both boards, most of them in the 5B's test
+([VID-11](KNOWN-ISSUES.md#vid-11-firefox-drops-frames-in-the-heaviest-4k60-av1-scenes-80)).
 With GNOME's HDR switch on, HDR on the maintainer's monitor stays pale, and that is the monitor
-([DSP-2](KNOWN-ISSUES.md#dsp-2-hdr-looks-pale--on-the-monitor-we-have-it-is-the-monitor)); on the 5 Plus image KDE's HDR
-setting is off, so HDR video is shown tone-mapped to SDR. The Orange Pi 5B and 5 have two display outputs,
+([DSP-2](KNOWN-ISSUES.md#dsp-2-hdr-looks-pale--on-the-monitor-we-have-it-is-the-monitor)); on the KDE images (the 5 Plus's, and the 5B's from 9.0) KDE's HDR
+setting is off, so HDR video is shown tone-mapped to SDR; HDR output was not tried. The Orange Pi 5B and 5 have two display outputs,
 HDMI 2.1 and DisplayPort over USB-C, nothing else (the 5 Plus adds a second HDMI output, which stops at 4K at 60 Hz, and an HDMI input, untested here:
 HW-2); a passive HDMI-to-DisplayPort adapter cannot work on any computer
 ([DSP-1](KNOWN-ISSUES.md#dsp-1-two-display-outputs-a-passive-hdmi-to-displayport-adapter-cannot-work)).
@@ -302,8 +343,11 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 **Plaid Pi Plus 9.0 for the Orange Pi 5 Plus** — [Releases](../../releases):
 `Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` (1.36 GiB; 6.61 GiB
 written; a 16 GB card or more) and its `.sha256`.
-**Plaid Pi 6.0 for the Orange Pi 5B and 5** — the image was withdrawn and is being rebuilt; the rebuilt image will be
-linked here. Verify the checksum, write the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`),
+**Plaid Pi 9.0 for the Orange Pi 5B and 5** — [release v9.0.0-5b](../../releases/tag/v9.0.0-5b):
+`Plaid-Pi-9.0-orangepi5b.img.zst` ([[IMG_GIB]] GiB; 6.62 GiB
+written; a 16 GB card or more) and its `.sha256`. KDE Plasma; it replaces 6.0 (GNOME), whose image was withdrawn, and
+it is a new image: no upgrade in place. On the Releases page the 5 Plus's 9.0 is the one marked Latest.
+Verify the checksum, write the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`),
 boot. The first boot grows the filesystem to the card, then asks (in a text console) for a root password, then a user,
 a password and a computer name. Type both passwords: an empty answer is accepted
 ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). If the setup stops before the desktop
@@ -312,7 +356,7 @@ screen already shows a `root@` prompt, type `exit` first) and it starts again; n
 question ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Step by step on the [download
 page](https://defcom5-rockchip.github.io/pi-desktop/download.html).
 
-**Installing to eMMC? Read [EMMC-INSTALL.md](EMMC-INSTALL.md) first** (written for the 5B's onboard eMMC; untested on the 5 Plus). Copying a root filesystem onto eMMC does
+**Installing to eMMC? Read [EMMC-INSTALL.md](EMMC-INSTALL.md) first** (written for the 5B's onboard eMMC with the images up to 6.0; not yet tried with the 5B's 9.0 image; untested on the 5 Plus). Copying a root filesystem onto eMMC does
 *not* install a bootloader — the guide covers the correct install, wiping a factory-Android eMMC, and maskrom
 recovery.
 
@@ -337,7 +381,8 @@ Don't trust the image; audit the recipe.
 
 - **Recipe** — the Armbian `userpatches/` layer: build config, customize script, overlay (every service, rule
   and script), kernel patches, package build scripts:
-  [defcom5-rockchip/pi-desktop-recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe).
+  [defcom5-rockchip/pi-desktop-recipe](https://github.com/defcom5-rockchip/pi-desktop-recipe). The 5B's 9.0 is built
+  from its branch `orangepi5b-9.0`, with the build inputs in its `inputs-9.0-5b` release.
 - **Kernel** — Armbian's `rk-6.1-rkr7.2` at commit `44bbd021` merged with upstream stable v6.1.191 (9.0: tag
   `pi-desktop-9.0`, the same commit as 8.5's `pi-desktop-8.5`, 8.0's `pi-desktop-8.0`, 7.5's `pi-desktop-7.5`, 7.0's
   `pi-desktop-7.0` and 6.5's `pi-desktop-6.5`; the recipe's patches applied at build time; from 8.0 the kernel is built with `vgem`,

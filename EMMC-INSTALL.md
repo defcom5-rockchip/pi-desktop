@@ -1,7 +1,9 @@
 # Installing to eMMC on the Orange Pi 5B — and cleaning it first
 
-> **The Orange Pi 5B and 5 image (Plaid Pi 6.0, `Plaid-Pi-6.0-orangepi5b.img.zst` in the commands below) was withdrawn and is
-> being rebuilt.** The steps are for when it is back.
+> **Orange Pi 5B from Plaid Pi 9.0:** the image is `Plaid-Pi-9.0-orangepi5b.img.zst` (KDE Plasma; 6.0's GNOME image was
+> withdrawn). This guide and `flash-emmc.sh` were written with the 5B's images up to 6.0. Installing the 9.0 image to the
+> eMMC has not been tried yet ([KNOWN-ISSUES HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)):
+> nothing in the steps is about the desktop, but treat them as untested with 9.0.
 
 > **Orange Pi 5 Plus (Plaid Pi Plus 6.5 to 9.0):** this guide and `flash-emmc.sh` were written for the 5B's onboard eMMC and
 > have not been run on a 5 Plus. The test board boots from microSD; its eMMC module is found (HS400 Enhanced Strobe, 233 GiB)
@@ -78,7 +80,7 @@ occasion. It can be removed again afterwards.)
 ### A2 — the exact release image (a clean copy, nothing carried over)
 
 ```sh
-zstd -dc Plaid-Pi-6.0-orangepi5b.img.zst | sudo dd of=/dev/mmcblk0 bs=4M status=progress conv=fsync
+zstd -dc Plaid-Pi-9.0-orangepi5b.img.zst | sudo dd of=/dev/mmcblk0 bs=4M status=progress conv=fsync
 sync
 ```
 
@@ -134,8 +136,8 @@ On a Linux PC (Windows: Rockchip's RKDevTool does the same steps with the same l
 4. Load the loader into the board's RAM: `sudo rkdeveloptool db rk3588_loader_v*.bin`.
 5. Write the image to the eMMC (decompress it first) and restart:
    ```sh
-   zstd -d Plaid-Pi-6.0-orangepi5b.img.zst
-   sudo rkdeveloptool wl 0 Plaid-Pi-6.0-orangepi5b.img
+   zstd -d Plaid-Pi-9.0-orangepi5b.img.zst
+   sudo rkdeveloptool wl 0 Plaid-Pi-9.0-orangepi5b.img
    sudo rkdeveloptool rd
    ```
    For a clean slate first (Method B's reasons), run `sudo rkdeveloptool ef` before `wl`; it erases the whole eMMC

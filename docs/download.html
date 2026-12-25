@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plaid Pi — download and install</title>
-<meta name="description" content="Download Plaid Pi Plus 9.0 for the Orange Pi 5 Plus, verify the checksum, write it to a microSD card or eMMC, and what the first boot does. The image for the Orange Pi 5B and 5 is being rebuilt.">
+<meta name="description" content="Download Plaid Pi Plus 9.0 for the Orange Pi 5 Plus or Plaid Pi 9.0 for the Orange Pi 5B and 5, verify the checksum, write it to a microSD card or eMMC, and what the first boot does.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="img/pi-desktop.svg" type="image/svg+xml">
 </head>
@@ -27,16 +27,16 @@
 <main>
   <div class="wrap">
     <h1>Download and install</h1>
-    <p class="lede">Plaid Pi is the new name of Pi-Desktop. <strong>Plaid Pi Plus 9.0</strong> for the <strong>Orange Pi 5 Plus</strong>: <code>Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst</code>, KDE Plasma, with one checksum file next to it.</p>
+    <p class="lede">Plaid Pi is the new name of Pi-Desktop. <strong>Plaid Pi Plus 9.0</strong> for the <strong>Orange Pi 5 Plus</strong>: <code>Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst</code>, KDE Plasma, with one checksum file next to it. <strong>Plaid Pi 9.0</strong> for the <strong>Orange Pi 5B and 5</strong>: <code>Plaid-Pi-9.0-orangepi5b.img.zst</code>, KDE Plasma too, with its checksum file.</p>
 
-    <p><a class="btn" href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v9.0.0">Plaid Pi Plus 9.0 (Orange Pi 5 Plus) on GitHub</a></p>
+    <p><a class="btn" href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v9.0.0">Plaid Pi Plus 9.0 (Orange Pi 5 Plus) on GitHub</a> <a class="btn" href="https://github.com/defcom5-rockchip/pi-desktop/releases/tag/v9.0.0-5b">Plaid Pi 9.0 (Orange Pi 5B and 5) on GitHub</a></p>
 
-    <p class="note"><strong>Orange Pi 5B and 5:</strong> their image, Plaid Pi 6.0 (GNOME), was withdrawn and is being rebuilt. The rebuilt image will be linked here; the steps below should apply to it too.</p>
+    <p class="note"><strong>Orange Pi 5B and 5:</strong> Plaid Pi 9.0 ([[REL_DATE]]) replaces 6.0 (GNOME), whose image was withdrawn. It is KDE Plasma, the 5 Plus's 9.0 built for the 5B, and a new image: writing it erases the card, and there is no upgrade in place (a board that stays on 6.0 keeps GNOME). On GitHub's Releases page the 5 Plus's 9.0 is the one marked Latest; the 5B's is <code>v9.0.0-5b</code>. The steps below use the 5 Plus's file name: for the 5B and 5, put <code>Plaid-Pi-9.0-orangepi5b.img.zst</code> in its place. What was and was not tested on a 5B with it: <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested">HW-3</a>.</p>
 
     <h2>What you need</h2>
     <ul>
-      <li>An Orange Pi 5 Plus (the 9.0 image), an Orange Pi 5B or the original Orange Pi 5 (both use the 6.0 image, being rebuilt). The 5 Plus and the 5B are the boards the images are built for and tested on; the 5 is supported through <a href="https://github.com/defcom5-rockchip/pi-desktop/issues">issues</a> and the recipe (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us">HW-1</a>); what was not tested on the 5 Plus is in <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested">HW-2</a>.</li>
-      <li>A microSD card of 16 GB or more (the 9.0 image is about 6.61 GiB uncompressed, the 6.0 image 6.50 GiB; both grow to fill the card on first boot), or the 5B's eMMC.</li>
+      <li>An Orange Pi 5 Plus (Plaid Pi Plus 9.0), an Orange Pi 5B or the original Orange Pi 5 (both use Plaid Pi 9.0's 5B image). The 5 Plus and the 5B are the boards the images are built for and tested on; the 5 is supported through <a href="https://github.com/defcom5-rockchip/pi-desktop/issues">issues</a> and the recipe (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us">HW-1</a>); what was not tested on the 5 Plus is in <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-2-orange-pi-5-plus--the-board-of-the-65-image-what-was-not-tested">HW-2</a>.</li>
+      <li>A microSD card of 16 GB or more (the 5 Plus's 9.0 image is about 6.61 GiB uncompressed, the 5B's 6.62 GiB; both grow to fill the card on first boot), or the 5B's eMMC.</li>
       <li>An HDMI monitor, keyboard and mouse for the first boot. 120 Hz needs an HDMI 2.1 monitor and cable; 4K at 60 Hz works on any 4K HDMI monitor. On the 5 Plus, 4K at 120 Hz works only on the first HDMI output (<code>kscreen-doctor -o</code> names it HDMI-A-1): if 4K at 120 Hz is not offered, move the cable to the other HDMI output.</li>
       <li>A power supply rated for the board. A marginal phone charger browns out under load and looks exactly like a software crash.</li>
     </ul>
@@ -45,7 +45,7 @@
     <p>Each release ships the image and a <code>.sha256</code> file next to it. On Linux or macOS, in the folder you downloaded to:</p>
 <pre><code>sha256sum -c Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst.sha256
 # expected output: Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst: OK</code></pre>
-    <p>On Windows: <code>certutil -hashfile Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst SHA256</code> and compare with the contents of the <code>.sha256</code> file. The 9.0 image's checksum is <code>662f1490f83b4bb7215223a024834af808498c920340356fb6966474d2bc7ab4</code>.</p>
+    <p>On Windows: <code>certutil -hashfile Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst SHA256</code> and compare with the contents of the <code>.sha256</code> file. The 9.0 image's checksum is <code>662f1490f83b4bb7215223a024834af808498c920340356fb6966474d2bc7ab4</code>. The 5B and 5 image, <code>Plaid-Pi-9.0-orangepi5b.img.zst</code> ([[IMG_BYTES]] bytes), has <code>[[IMG_SHA256]]</code>.</p>
 
     <h2>2. Write the image</h2>
     <p>Writing the image erases the card or eMMC completely. Pick one method.</p>
@@ -73,14 +73,14 @@ sync</code></pre>
       <li>After the setup you get the login screen, at this and every later boot (on 4.0 the setup session logged you in once without asking). On the 7.0, 7.5, 8.0, 8.5 and 9.0 images the account you created has two guides in its Documents folder: <em>Pure Audio Guide.pdf</em> and <em>Playing DVDs and Blu-rays.pdf</em> (on 8.5 and 9.0 the Pure Audio guide is the 8.0 one, with playlists and one more troubleshooting row; 8.0's image has the 7.0 guide).</li>
       <li>On an HDMI 2.1 monitor, 120 Hz is in <strong>Settings ▸ Displays ▸ Refresh Rate</strong> (9.0, KDE: <strong>System Settings ▸ Display &amp; Monitor</strong>). <em>Plaid Pi How-To.txt</em> on the desktop explains screen scaling at 120 Hz, how to get Google Chrome, and the apps that install on first click.</li>
       <li>Firefox, LibreOffice, GIMP, Inkscape, Thunderbird, VSCodium and Google Chrome are in the app grid (6.0) or the Application Launcher (9.0, where Chromium is one more) as placeholders; the first click downloads the real app from its own repository (you will be asked for your password).</li>
-      <li>On 9.0, once installed, Chrome and Chromium add <em>Play with mpv</em> to their right-click menu by themselves when they start (Chrome's Safety Check may list it as not from the Chrome Web Store: it is Plaid Pi's own, choose <em>Keep</em>). The browsers were tried with it on an 8.5-based test image; on the 9.0 test image only its files were checked. YouTube in mpv needs Deno, which is not in the image: before you play YouTube in mpv, open Pro Updates once and install Deno, which it offers, ticked.</li>
+      <li>On 9.0, once installed, Chrome and Chromium add <em>Play with mpv</em> to their right-click menu by themselves when they start (Chrome's Safety Check may list it as not from the Chrome Web Store: it is Plaid Pi's own, choose <em>Keep</em>). The browsers were tried with it on an 8.5-based test image; on the 9.0 test image only its files were checked; on the 5B's 9.0 test image the maintainer played a video from Chrome with it (2026-12-25). YouTube in mpv needs Deno, which is not in the image: before you play YouTube in mpv, open Pro Updates once and install Deno, which it offers, ticked.</li>
     </ol>
     <div class="note">
-      <strong>Wi-Fi during setup:</strong> on 6.0 the wizard can join a Wi-Fi network for the time-zone lookup (9.0 does no lookup). WPA3 and WPA2/WPA3 networks work on both images (the 5B's AP6275P needed kernel patch 0006, which Armbian merged on 2026-10-21; the 5 Plus test board uses an Intel AX210).
+      <strong>Wi-Fi during setup:</strong> on 6.0 the wizard can join a Wi-Fi network for the time-zone lookup (9.0 does no lookup). WPA3 and WPA2/WPA3 networks work on both images (the 5B's AP6275P needed kernel patch 0006, which Armbian merged on 2026-10-21; the 5 Plus test board uses an Intel AX210). On the 5B's 9.0 image the Wi-Fi radio was switched off and on and scanned (18 or 19 networks each time); joining a network was not tried with that image.
     </div>
 
     <h2>4. Installing to eMMC</h2>
-    <p><strong>Orange Pi 5B only, for now:</strong> the guide and the helper were written for the 5B's onboard eMMC and have not been run on a 5 Plus (on the test board the eMMC module is found, and kernel patch 0029, in the image since 7.0, sets its pins, but nothing has been installed to it yet: HW-2).</p>
+    <p><strong>Orange Pi 5B only, for now:</strong> the guide and the helper were written for the 5B's onboard eMMC and have not been run on a 5 Plus (on the test board the eMMC module is found, and kernel patch 0029, in the image since 7.0, sets its pins, but nothing has been installed to it yet: HW-2). Installing the 5B's 9.0 image to its eMMC has not been tried yet either (<a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested">HW-3</a>); the guide was written with the 5B's earlier images.</p>
     <p>The 5B's onboard eMMC is faster and more reliable than any microSD, and it is also where most "I installed it and the board misbehaves" reports come from: on RK3588 the bootloader and the operating system can come from different places, and copying a root filesystem onto the eMMC does <em>not</em> install a bootloader. Write the <strong>whole image</strong> to the eMMC, from a running Plaid Pi on a microSD, and read <a href="https://github.com/defcom5-rockchip/pi-desktop/blob/main/EMMC-INSTALL.md">EMMC-INSTALL.md</a> first — it covers identifying the right device, wiping a factory-Android eMMC, and maskrom recovery.</p>
 
     <h2>Something wrong?</h2>
