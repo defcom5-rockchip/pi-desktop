@@ -1287,7 +1287,7 @@ AUD-5's fix):
 - The video measurements in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom),
   [VID-11](#vid-11-firefox-drops-frames-in-the-heaviest-4k60-av1-scenes-80) and
   [VID-13](#vid-13-chrome-and-chromium-drop-frames-of-10-bit-hdr-4k60-video-on-the-kde-image-90-measured-on-the-orange-pi-5b);
-  the maintainer watched those runs.
+  the maintainer watched the KDE runs.
 - The desktop up 14.7 s into its second start (systemd's count; the kernel's own 5 s is not included), and 4K at
   120 Hz picked by KDE itself on the HDMI 2.1 test monitor.
 - The screen switched off and on through KDE 40 times at 4K 120 Hz: the mode read back over SSH was right every time
@@ -1314,6 +1314,7 @@ AUD-5's fix):
 - Spectacle on PrtScn, new in this image: the package and its shortcut are there (image and first-boot checks); the
   key was not pressed on the board.
 - Sound over HDMI and the 3.5 mm jack, Netflix and Prime Video.
+- Bluetooth music with Wi-Fi joined: the Bluetooth test ran on Ethernet with Wi-Fi off.
 
 The 5B's Ethernet port is the chip's own network controller, not the Realtek card of the 5 Plus, so kernel patches
 0044 and 0045 (the `r8169` driver) are in the kernel but do not concern it. The USB fixes (0030–0037) are in the same

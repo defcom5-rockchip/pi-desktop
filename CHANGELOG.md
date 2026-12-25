@@ -14,7 +14,7 @@ the one marked Latest. In this entry "9.0" is this image; the 5 Plus's is called
 
 Checked on one Orange Pi 5B (2026-12-25): 180 of 180 checks of the image file; on the release image, 180 of 181
 first-boot checks on the very first boot (the miss: the desktop was up 46.6 s into the start, past the check's 30 s
-limit, while the card was resized; the release image was not restarted for a second count), and Pure Audio as below.
+limit, while the card was resized; the release image was not restarted for a second count), and Pure Audio and the Wi-Fi join as below.
 The other board tests ran earlier the same day on "the test image", built from the same recipe except for Pure
 Audio's `tune` script (the fix below). The video figures come from "the GNOME test build" (the same recipe built with
 GNOME 50 on Arm's Mali driver, the screen at 4K 60 Hz) and the test image (the screen at 4K 120 Hz, KDE's own pick),

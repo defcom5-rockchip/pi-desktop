@@ -67,7 +67,7 @@ for one Pure Audio script (the fix in [AUD-5](KNOWN-ISSUES.md#aud-5-after-pure-a
   and 33.9 % of the frames of 10-bit HDR HEVC, VP9 and AV1 on GNOME and none on KDE, and 17 % against 2 frames of a
   heavy 8-bit AV1 stretch
   ([VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). Firefox 162 dropped 57 % of 10-bit VP9 on
-  GNOME and 4.9 % on KDE. The KDE image had the desktop up 14.7 s into its second start (the GNOME build's check
+  GNOME and 4.9 % on KDE. The KDE test image had the desktop up 14.7 s into its second start (the GNOME build's check
   read 20.0 s; systemd's count, the kernel's own 5 s not included). What got worse: Chromium 156 and Chrome 159 drop 5 to
   15 % of the frames of 10-bit HDR 4K60 video on KDE with the screen at 60 Hz, 7 to 19 % at 120 Hz (KDE's own pick on
   a 120 Hz screen), against 0.3 to 1.1 % on the GNOME build (about 7 % in one of its two AV1 rounds). mpv plays such
@@ -351,7 +351,7 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 
 ## Download
 
-**Plaid Pi Plus 9.0 for the Orange Pi 5 Plus** — [Releases](../../releases):
+**Plaid Pi Plus 9.0 for the Orange Pi 5 Plus** — [its release page](../../releases/tag/v9.0.0):
 `Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` (1.36 GiB; 6.61 GiB
 written; a 16 GB card or more) and its `.sha256`.
 **Plaid Pi 9.0 for the Orange Pi 5B and 5** — [release v9.0.0-5b](../../releases/tag/v9.0.0-5b):
