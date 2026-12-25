@@ -5,10 +5,15 @@ This file exists on purpose. We'd rather tell you what's rough than let you find
 
 Current as of **Plaid Pi Plus 9.0** (the Orange Pi 5 Plus KDE image, 2026-12-24:
 176 of 177 first-boot checks on the very first boot, the desktop 0.2 s past the check's 30 s limit while the card was
-resized; 177 of 177 after a restart) and **Plaid Pi 6.0** (the
-Orange Pi 5B GNOME image, 2026-10-26: 152 of 152), with the 8.5, 8.0, 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 findings kept
-where they still apply. The 2.0.x
+resized; 177 of 177 after a restart) and **Plaid Pi 9.0 for the Orange Pi 5B and 5** (the 5B's KDE image, 2026-12-25:
+180 of 181 first-boot checks on the very first boot, the desktop past the check's 30 s limit while the card was
+resized; [HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested) has what was and was not tested),
+with the findings of **Plaid Pi 6.0** (the last Orange Pi 5B GNOME image, 2026-10-26: 152 of 152; withdrawn) and of
+8.5, 8.0, 7.5, 7.0, 6.5, 5.5, 5.0 and 4.0 kept where they still apply. The 2.0.x
 sections further down are the retired line's history and stay as they were.
+
+In this file "9.0" without a board means Plaid Pi Plus 9.0 on the Orange Pi 5 Plus; the image for the Orange Pi 5B
+and 5 is called the 5B's 9.0 image.
 
 ---
 
@@ -16,7 +21,11 @@ sections further down are the retired line's history and stay as they were.
 
 Each entry applies to 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5 and 9.0 unless its status line says otherwise;
 GNOME-only entries (the dock, GDM, Settings, the screensaver service) do not apply to the 6.5, 7.0, 7.5, 8.0, 8.5 and
-9.0 KDE images. Problems that 9.0 fixes are listed under [Fixed in 9.0](#fixed-in-90), those that 8.5 fixes under
+9.0 KDE images. The 5B's 9.0 image is a KDE image on the Panthor driver too: GNOME-only entries and entries about
+Arm's Mali driver (VID-7, DSP-3, PWR-2 and DSK-1 among them) describe the 5B's images up to 6.0. Entries about the
+KDE images were found on the 5 Plus; expect them on the 5B's 9.0 image as well, unless they are about the 5 Plus's
+own hardware. Few were checked again on a 5B: [HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)
+says which. Problems that 9.0 fixes are listed under [Fixed in 9.0](#fixed-in-90), those that 8.5 fixes under
 [Fixed in 8.5](#fixed-in-85), those that 8.0 fixes under
 [Fixed in 8.0](#fixed-in-80), those that 7.5 fixes under
 [Fixed in 7.5](#fixed-in-75), those that 7.0 fixes under [Fixed in 7.0](#fixed-in-70), those that 6.5 fixes under
@@ -120,8 +129,10 @@ Chromium and Chrome both played a 10-bit HDR VP9 4K60 file on the video engine w
 on the 5 Plus on 2026-12-09 (8.0), 2026-12-21 (the 8.5-based test image: 8.5 with kernel patch 0045) and 2026-12-22
 and 2026-12-23 (the 9.0 test image: 9.0 with driver 7.0.0, 7.5.0's code and the script loaded for the tests), below;
 on the 5 Plus worked around from 9.0, whose mpv script plays 4K and HDR video above 30 fps through the
-desktop · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B images. On the 5
-Plus, mpv's default renderer (`gpu-next`) with HDR video above 30 fps at 4K, or at any size full screen, and with
+desktop, and on the 5B from its 9.0 image, which has the same script (measured 2026-12-25, at the end of this
+entry) · **Severity:** performance · **Affects:** 10-bit 4K video at 50-60 fps in mpv on the 5B's GNOME images (up
+to 6.0). On the KDE images (the 5 Plus's, and the 5B's from 9.0; the wording below says 5 Plus, where it was
+measured), mpv's default renderer (`gpu-next`) with HDR video above 30 fps at 4K, or at any size full screen, and with
 the heaviest 4K60 scenes. Up to 8.5 that renderer is the default; on 9.0 it draws those videos only when it is chosen
 (`--vo=gpu-next`, or `vo=gpu-next` in mpv.conf), when the script is switched off, when hardware decoding is off or
 does not start, or outside a KDE Wayland session. On 4.0 (Orange Pi 5B), mpv plays 10-bit through copy-back, which
@@ -248,6 +259,28 @@ file says `hwdec=vaapi` (10-bit near-black, VID-7) and has no `gpu-api=opengl` (
 rendering). Fix it by setting `hwdec=vaapi-copy` and adding `gpu-api=opengl` and `video-sync=audio`, or reinstall
 Plaid Pi's mpv package from the release.
 
+**The Orange Pi 5B on its 9.0 image, measured 2026-12-25.** One 5B with the same screen, video driver (7.5.0) and mpv
+(`0.42.0-1~pd6`) under two test builds of the 9.0 recipe: a GNOME one (Arm's Mali driver, the screen at 4K 60 Hz) and
+the KDE test image (4K 120 Hz, KDE's own pick; HW-3 says how it differs from the release image). mpv played HLS copies
+of 4K60 clips full screen, 60 s measured after 20 s to settle; frames dropped out of about 3,600, mpv's own counter
+added up second by second:
+
+| Clip, 4K60 | GNOME build, mpv's renderer (its default) | KDE image as shipped (the script) | KDE image, mpv's renderer chosen (`--vo=gpu-next`): screen at 120 Hz / 60 Hz |
+|---|---|---|---|
+| 10-bit HDR10 HEVC | 1,062 (29.5 %) | 0 | 1,358 / 1,384 |
+| 10-bit HDR10 VP9 | 1,149 (31.9 %) | 0 | 1,433 / 1,400 |
+| 10-bit HDR10 AV1 | 1,220 (33.9 %) | 0 | 1,565 / 1,500 |
+| 8-bit AV1, a heavy stretch | 611 (17 %) | 2 | 281 / 40 |
+| 8-bit H.264 | 32 (0.9 %) | 0 | 2 / not run |
+
+So on the 5B too the gain is the script's path through KDE, not the GPU driver: mpv's own renderer drops more HDR
+frames on Mesa's Panfrost driver than on the Mali driver. With the script mpv's processes used 53 to 59 % of one CPU
+core. A 1080p60 stream and a 24 fps HDR film stayed on mpv's renderer on the KDE image, as the script intends (13 and
+1 frames dropped). The maintainer watched the runs on the screen; the counts are mpv's. During the HEVC clip on the
+GNOME build the GPU ran at its top clock at 93 to 100 % load. That build dropped far more than 6.0 did (above: 2 and 1
+of about 1,200 frames of 10-bit HDR10 HEVC 4K60). The two were not compared like for like (6.0: files, 20 s, the
+screen at 120 Hz, driver 3.5.0, mpv 0.41), and why they differ is not known.
+
 ---
 
 ### VID-7: Zero-copy 10-bit video draws near-black on the Mali driver
@@ -340,12 +373,13 @@ plays correctly, it is one of the remaining cases. Browsers have no such switch;
 
 ### VID-9: AV1 at 4K60 10-bit drops most frames in mpv
 
-**Status:** open on the Orange Pi 5B (6.0) and on the 5 Plus up to 8.5; on the 5 Plus worked around from 9.0 by the
-mpv script in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom) · measured 2026-10-24 on the 6.0 test
+**Status:** open on the Orange Pi 5B's GNOME images (6.0) and on the 5 Plus up to 8.5; worked around by the mpv script
+in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom) on the 5 Plus from 9.0 and on the 5B from its 9.0
+image (2026-12-25, the 5B's 9.0 test image: none of about 3,600 frames of a 10-bit HDR10 AV1 4K60 clip dropped) · measured 2026-10-24 on the 6.0 test
 image (Orange Pi 5B, Mali driver, mpv `+pd2` binaries = `+pd3`'s, MPP `+pd35`, rockchip-vaapi 3.5.0), 2026-12-09 on
 8.0 (Orange Pi 5 Plus, Mesa's Panfrost driver, mpv `0.42.0-1~pd4`, MPP `+pd36`, rockchip-vaapi 5.0.0), 2026-12-10 with
 8.5's mpv and 2026-12-21 with the script · **Severity:** performance · **Affects:** 10-bit AV1 at 4K and 50-60 fps in
-mpv: on the 5B images, on the 5 Plus up to 8.5, and on 9.0 with mpv's default renderer when it draws the video
+mpv: on the 5B's GNOME images, on the 5 Plus up to 8.5, and on 9.0 (either board) with mpv's default renderer when it draws the video
 (VID-6's Affects line lists when); on 7.5 a user measured about the same as on 8.0; other releases were not measured.
 
 **On 6.0 (Orange Pi 5B, Mali driver):** a 20 s 4K60 10-bit AV1 test clip (SVT-AV1, with film grain, tagged HDR10)
@@ -467,7 +501,9 @@ start). Chromium takes the same path in the driver but was not measured. Details
 ### VID-11: Firefox drops frames in the heaviest 4K60 AV1 scenes (8.0)
 
 **Status:** open · measured 2026-12-09 on the 8.0 release image (Firefox 162, Mesa 26.2.4, rockchip-vaapi 5.0.0, MPP
-`+pd36`); not measured again on the 8.5 or 9.0 image (with driver 5.5.0 a shorter 4K60 AV1 run dropped about as many
+`+pd36`), and on an Orange Pi 5B on 2026-12-25 (the 5B's 9.0 test image and a GNOME test build, driver 7.5.0; last
+paragraph: heavy scenes drop about 70 % there, and a 10-bit 4K60 AV1 picture froze); not measured again on the 5
+Plus's 8.5 or 9.0 image (with driver 5.5.0 a shorter 4K60 AV1 run dropped about as many
 frames as with 5.0.0: the driver's [5.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0)) ·
 **Severity:** performance · **Affects:** Firefox playing 4K60 AV1; earlier releases were not measured on
 the same video. Chrome is not affected (Chromium was not measured).
@@ -483,6 +519,17 @@ fewer there (0.9–1.0 % over the whole stretch, most of them in its heaviest 13
 seconds dropped nothing. VP9 4K60 in Firefox dropped 1.2 % over three minutes, nearly all in the first two minutes;
 HEVC Main 10 4K30 dropped 1.1 %. Meanwhile Chrome plays the heaviest 4K60 AV1 videos better (on 8.0 only until
 Chrome 160: VID-12, fixed in 8.5).
+
+**On an Orange Pi 5B, 2026-12-25** (Firefox 162.0.2, driver 7.5.0; hls.js 1.7.5 in a kiosk window with a fresh profile
+for each run, local HLS copies of 4K60 clips, 60 s measured after 20 s; the counts are the page's own). A heavy 8-bit
+AV1 stretch dropped 69 % of its frames on the 5B's 9.0 test image (KDE, the screen at 120 Hz; 71 % at 60 Hz) and 72 and
+73 % in two rounds on a GNOME test build of the same recipe (Arm's Mali driver). A 10-bit HDR10 AV1 clip dropped
+99.7 % on both: on the GNOME build Firefox's own counters showed 54 pictures presented while its decoder went on to
+4,295, a frozen picture; the KDE runs gave the same 99.7 % (their presented count was not read). Every run decoded on
+the video engine. These are one-minute runs of hard scenes, so their percentages do not compare with the five-minute
+test's 20.6 %. Other codecs in the same runs: 10-bit HDR10 VP9 4K60 dropped 58 and 57 % on the GNOME build and 4.9 %
+on the KDE image (2.2 % at 60 Hz); 10-bit HDR10 HEVC 4K60 2.7 and 5.0 % against 2.6 % (1.8 %); 8-bit H.264 4K60 2.0
+and 2.7 % against 1.9 %. Chrome and Chromium on the same clips: [VID-13](#vid-13-chrome-and-chromium-drop-frames-of-10-bit-hdr-4k60-video-on-the-kde-image-90-measured-on-the-orange-pi-5b).
 
 ---
 
@@ -502,6 +549,40 @@ in hardware and dropped 3 to 11 of about 7,500 frames in two minutes (2026-12-16
 image's own driver binary; the driver's
 [5.5.0 notes](https://github.com/defcom5-rockchip/rockchip-vaapi/releases/tag/v5.5.0) list what was and was not
 tested). Chromium 160 takes the same path but has not been tried.
+
+---
+
+### VID-13: Chrome and Chromium drop frames of 10-bit HDR 4K60 video on the KDE image (9.0, measured on the Orange Pi 5B)
+
+**Status:** open · measured 2026-12-25 on an Orange Pi 5B with the 5B's 9.0 test image (Chromium 156, Chrome 159,
+video driver 7.5.0, Mesa 26.2.4 on the Panthor driver, KWin 6.6.7); the Orange Pi 5 Plus's 9.0 has the same desktop,
+GPU drivers and video driver and was not measured with this test · **Severity:** performance · **Affects:** 10-bit
+HDR video at 4K and 60 fps in Chrome and Chromium on the 5B's 9.0 image; 8-bit 4K60 video came out about the same as
+on GNOME, and a 24 fps HDR film dropped nothing
+
+The test: hls.js 1.7.5 playing local HLS copies of 4K clips in a kiosk window, full screen, with a fresh profile for
+each run; 60 s measured after 20 s to settle; the dropped frames are the page's own count
+(`getVideoPlaybackQuality()`). The same board, screen, video driver and browser versions ran two test builds of the
+9.0 recipe: a GNOME one (Arm's Mali driver, the screen at 4K 60 Hz, two rounds) and the KDE test image (4K 120 Hz,
+KDE's own pick, one round, and one round at 60 Hz of the clips that differed). Frames dropped, in %:
+
+| Clip | Chromium, GNOME | Chromium, KDE 120 Hz | Chromium, KDE 60 Hz | Chrome, GNOME | Chrome, KDE 120 Hz | Chrome, KDE 60 Hz |
+|---|---|---|---|---|---|---|
+| 10-bit HDR10 HEVC 4K60 | 0.9, 0.3 | 6.6 | 5.1 | 0.8, 0.4 | 7.2 | 5.4 |
+| 10-bit HDR10 VP9 4K60 | 0.8, 0.3 | 15.0 | 12.6 | 0.9, 0.4 | 15.4 | 13.1 |
+| 10-bit HDR10 AV1 4K60 | 0.9, 7.0 | 18.6 | 14.6 | 1.1, 6.2 | 18.1 | 14.9 |
+| 8-bit AV1 4K60, a heavy stretch | 2.0, 2.9 | 3.7 | 2.6 | 2.3, 2.6 | 4.3 | 2.9 |
+| 8-bit H.264 4K60 | 7.7, 0.3 | 0 | not run | 0.5, 0.6 | 0 | not run |
+| 10-bit HDR10 AV1 film, 3840×1600 at 24 fps | 0, 0 | 0 | not run | 0.2, 0 | 0 | not run |
+
+Every run decoded on the video engine. In the 10-bit runs on KDE the GPU sat near its top clock (973 of 1,000 MHz on
+average), so the likely cost is the browser's own drawing of HDR video on Mesa's Panfrost driver; that was not taken
+apart. The 120 Hz screen explains only a little of it. The maintainer watched the runs; the counts are the browsers'.
+
+**Workaround:** play such a video in mpv: right-click it and choose *Play link with mpv* or *Play page with mpv*. On
+the same test image mpv, as the image ships it, dropped none of about 3,600 frames of each 10-bit clip
+([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). The maintainer played a video from Chrome with *Play with
+mpv* on that image (2026-12-25).
 
 ---
 
@@ -702,7 +783,8 @@ After it, PipeWire runs at its configured FIFO 88 and Chrome's audio thread at R
 
 ### AUD-3: Pure Audio — what to know (7.0)
 
-**Status:** as designed, or understood · **Severity:** informational · **Affects:** Pure Audio on the 5 Plus
+**Status:** as designed, or understood · **Severity:** informational · **Affects:** Pure Audio on the 5 Plus (from
+7.0), and on the 5B from its 9.0 image, where it first ran on 2026-12-25 ([HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested))
 
 - **What BIT-PERFECT covers.** The badge is green when nothing on the board changes the samples: the player's settings,
   the format and rate the DAC was opened with, and the DAC's own volume and mute. It cannot see the USB link, the adapter,
@@ -761,6 +843,46 @@ did not prevent it.
 
 **If it happens:** unplug the adapter, wait five seconds and plug it back in. The Pure Audio guide of 8.5 and 9.0 has
 this step in its troubleshooting table.
+
+---
+
+### AUD-5: After Pure Audio, CPU cores 6 and 7 lose their speed tuning until a restart (7.0 to 9.0 on the 5 Plus)
+
+**Status:** open on Plaid Pi Plus 7.0 to 9.0 ([issue #11](https://github.com/defcom5-rockchip/pi-desktop/issues/11)); fixed in the 5B's 9.0 image; the 5 Plus gets
+the fix with its next release · found 2026-12-25 on an Orange Pi 5B test image · **Severity:** performance, until the
+next restart · **Affects:** the Orange Pi 5 Plus images 7.0 to 9.0, once Pure Audio has been used since the last
+restart (the 5B's images up to 6.0 have no Pure Audio)
+
+While Pure Audio plays, it sets CPU cores 6 and 7 (`PA_CPU=7` in `/etc/default/pure-audio`) to the "performance"
+governor, which keeps them at full speed. Back on the desktop it sets them to "ondemand" again, which changes their
+speed with the load. Linux starts "ondemand" again with its own default settings, so the tuning Armbian applies at
+boot is gone from cores 6 and 7 until a restart:
+
+| Setting on cores 6-7 | Armbian's tuning | After leaving Pure Audio |
+|---|---|---|
+| `io_is_busy` | 1 | 0 |
+| `up_threshold` | 25 | 95 |
+| `sampling_down_factor` | 10 | 1 |
+| `sampling_rate` | 200000 | 10000 |
+
+With Armbian's tuning a core goes to full speed at 25 % load and stays there for about 2 seconds; with the defaults it
+waits for 95 % load and drops back sooner. Cores 6 and 7 are two of the four fast cores, so video on the desktop may
+drop more frames; how many was not measured. Pure Audio's own playback is not affected: while it plays, the two cores
+run at full speed. The values were read on an Orange Pi 5B test image after its first Pure Audio session; the 5 Plus
+images have the same script (read in the recipe, not read off a 5 Plus).
+
+**Check:** `cat /sys/devices/system/cpu/cpufreq/policy6/ondemand/up_threshold` prints 25 when all is well and 95 when
+the board is affected.
+
+**Workaround:** after using Pure Audio, restart the board with Restart on the Pure Audio phone page. It comes back to
+the desktop with the tuning in place, also on a board that is set to start in Pure Audio (read in Pure Audio's code,
+not tried).
+
+**The fix:** Pure Audio saves the governor's own settings before it changes the governor and writes them back when you
+leave. Checked on an Orange Pi 5B with the 5B's 9.0 release image (2026-12-25): after a Pure Audio session at
+24-bit/192 kHz, cores 6 and 7 read 1 / 25 / 10 / 200000 again. A board that is already set up keeps its Pure Audio,
+because Pure Audio is installed at the first login; the step that updates it will be posted in issue #11 when the
+Plaid Pi Plus release with the fix is out.
 
 ---
 
@@ -1034,7 +1156,8 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 
 ### DSK-3: The terminal greeting shows "5.0" under its logo (6.0 to 9.0)
 
-**Status:** found 2026-12-24; fixed for the next images; one-time fix below · **Severity:** cosmetic · **Affects:** the
+**Status:** found 2026-12-24; fixed in the 5B's 9.0 image, the first one built since (its image and first-boot checks
+of the greeting pass, 2026-12-25; nobody compared it by eye), and for the 5 Plus's next image; one-time fix below · **Severity:** cosmetic · **Affects:** the
 6.0 (Orange Pi 5B) and 6.5 to 9.0 (Orange Pi 5 Plus) images, checked from the images, and 5.5, whose recipe has the
 same logo file (its image was not checked); on 5.0 the "5.0" is right; 4.0 is not affected (its logo says
 "- P L A I D -")
@@ -1130,7 +1253,66 @@ Not tested:
   firmware (only the MT7961 files that MT7921 cards use), and **Intel BE200**, because this 6.1 kernel's Intel Wi-Fi driver
   predates it. Intel AX200 and AX210 have their Wi-Fi and Bluetooth firmware in the image; the AX210 is the card tested.
 
-The Orange Pi 5B and the original 5 use the 6.0 image, which was withdrawn and is being rebuilt; the rebuilt image will be linked from the download page.
+The Orange Pi 5B and the original 5 have their own image: Plaid Pi 9.0 (KDE Plasma too; GNOME up to 6.0, whose image was
+withdrawn). [HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested) has what was tested on a 5B with it.
+
+---
+
+### HW-3: Orange Pi 5B and 5 on 9.0 — KDE Plasma; what was and was not tested
+
+**Status:** the 5B's image from 9.0 ([[REL_DATE]]), tested on one Orange Pi 5B on 2026-12-25 · **Severity:** informational
+
+Plaid Pi 9.0 for the Orange Pi 5B and 5 is the 5 Plus's 9.0 recipe built for the 5B: KDE Plasma 6.6 on Mesa's Panfrost
+driver and the kernel's Panthor driver, where the 5B's images up to 6.0 were GNOME on Arm's Mali driver. The kernel
+image in it is byte for byte the 5 Plus 9.0's. It is a new image: writing it erases the card, and a board that stays
+on 6.0 keeps GNOME. Most of what it contains was tested on the 5 Plus, in the releases 6.5 to 9.0. On a 5B:
+
+**Checked on the release image:**
+
+- 180 of 180 checks of the image file; 180 of 181 first-boot checks on the very first boot (the desktop was up 46.6 s
+  into the start, past the check's 30 s limit, while the card was resized; no second start was timed on this image).
+- Pure Audio from NFS shares to a USB-to-optical adapter at 24-bit/192 kHz: BIT-PERFECT on the phone page, played from
+  memory, no missed-packet or underrun line in the kernel log, and the CPU tuning back afterwards
+  ([AUD-5](#aud-5-after-pure-audio-cpu-cores-6-and-7-lose-their-speed-tuning-until-a-restart-70-to-90-on-the-5-plus)).
+
+**Checked on the test image** (built earlier the same day from the same recipe, except for Pure Audio's `tune` script:
+AUD-5's fix):
+
+- The video measurements in [VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom),
+  [VID-11](#vid-11-firefox-drops-frames-in-the-heaviest-4k60-av1-scenes-80) and
+  [VID-13](#vid-13-chrome-and-chromium-drop-frames-of-10-bit-hdr-4k60-video-on-the-kde-image-90-measured-on-the-orange-pi-5b);
+  the maintainer watched those runs.
+- The desktop up 14.7 s into its second start (systemd's count; the kernel's own 5 s is not included), and 4K at
+  120 Hz picked by KDE itself on the HDMI 2.1 test monitor.
+- The screen switched off and on through KDE 40 times at 4K 120 Hz: the picture came back at 4K 120 Hz every time,
+  and KWin's memory grew by 3.1 MB over the first 20 and by 4 kB over the next 20.
+- Wi-Fi (the onboard AP6275P): the radio switched off and on four times through NetworkManager and three times with
+  airplane mode (rfkill); each time it was back within 2 s and found 18 or 19 networks on 2.4 and 5 GHz, with no
+  restart needed.
+- Bluetooth: a scan, pairing with a streamer from the desktop, and music to it over A2DP with the SBC-XQ codec,
+  without stutter by the maintainer's ear (Ethernet connected, Wi-Fi off). Switched off and on, Bluetooth came back
+  by itself in 15 to 17 s.
+- Pure Audio's first run on a 5B: 24-bit/96 kHz and 24-bit/192 kHz files, BIT-PERFECT on the page, track changes
+  without trouble by ear, and back to the desktop with the page's Desktop button.
+- The first-click installs: Chrome, Chromium, Firefox, LibreOffice, VSCodium, Thunderbird, GIMP, Inkscape and the
+  disc-support packages installed. The three browsers were then used in the tests; the others were not opened in a test.
+- *Play with mpv* from Chrome's right-click menu (the maintainer, one video).
+
+**Not tested on a 5B with this image:**
+
+- The original Orange Pi 5 ([HW-1](#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us)).
+- Installing this image to the 5B's eMMC. [EMMC-INSTALL.md](EMMC-INSTALL.md) was written with the 5B's earlier images.
+- The DisplayPort output over USB-C.
+- Joining a Wi-Fi network, WPA3 included: only the radio switch and the scan were checked.
+- Cinemosk, DVDs and Blu-rays.
+- HDR output. KDE's HDR setting is off on the image, so HDR video is shown tone-mapped to SDR.
+- Spectacle on PrtScn, new in this image: the package and its shortcut are there (image and first-boot checks); the
+  key was not pressed on the board.
+- Sound over HDMI and the 3.5 mm jack, Netflix and Prime Video.
+
+The 5B's Ethernet port is the chip's own network controller, not the Realtek card of the 5 Plus, so kernel patches
+0044 and 0045 (the `r8169` driver) are in the kernel but do not concern it. The USB fixes (0030–0037) are in the same
+kernel.
 
 ---
 
@@ -1183,8 +1365,8 @@ USB 2.0 port. A wired mouse in the USB 2.0 ports was not tried.
 
 **Status:** supported through issues, pull requests to the recipe and Discussions; not tested here · **Severity:** informational
 
-The 6.0 image is built for the Orange Pi 5B. Readers reported (CNX Software comments, 2026) that the 2.0.x image boots on
-the original Orange Pi 5; nothing from 4.0 on (4.0–6.0) has been reported yet, and since 4.0 the bootloader differs
+The 5B's images (9.0 with KDE Plasma; 4.0 to 6.0 with GNOME) are built for the Orange Pi 5B. Readers reported (CNX Software comments, 2026) that the 2.0.x image boots on
+the original Orange Pi 5; nothing from 4.0 on (4.0–6.0, or the 5B's 9.0 image) has been reported yet, and since 4.0 the bootloader differs
 (Armbian's vendor U-Boot built for the 5B). That it should work fits: same SoC, and the 5B's device tree is the 5's plus the eMMC and the Wi-Fi/Bluetooth
 module, minus the SPI flash, so display, video, audio, USB and the 5's M.2 NVMe slot are set up identically.
 Supported means: nothing here is tested on a 5; reports from owners in [issues](../../issues), pull requests to the
