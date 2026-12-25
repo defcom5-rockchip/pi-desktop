@@ -1,5 +1,95 @@
 # Changelog
 
+## 9.0 for the Orange Pi 5B and 5 — [[REL_DATE]]
+
+The Orange Pi 5B and 5 edition, **Plaid Pi 9.0**: the 5 Plus's 9.0 (the next entry) built for the 5B. The 5B's image
+moves from GNOME 50 on Arm's Mali driver (6.0, 2026-10-26, withdrawn) to KDE Plasma 6.6 on Mesa's open Panfrost
+driver (Ubuntu's 26.2.4) on the kernel's Panthor driver. Ubuntu 26.04 packages, kernel `6.1.191-vendor-rk35xx` (tag
+`pi-desktop-9.0`; the kernel image in the file is byte for byte the 5 Plus 9.0's), video driver rockchip-vaapi 7.5.0,
+mpv `0.42.0-1~pd6` with the mpv script, Pro Updates 2.0.0, *Play with mpv*, the yt-dlp nightly, Pure Audio and
+Cinemosk. One image, `Plaid-Pi-9.0-orangepi5b.img.zst` ([[IMG_BYTES]] bytes, [[IMG_GIB]] GiB), release tag
+`v9.0.0-5b`; the Orange Pi 5 uses it too and is not tested here (HW-1). It is a new image: writing it erases the card,
+there is no upgrade in place, and a board that stays on 6.0 keeps GNOME. On the Releases page the 5 Plus's 9.0 stays
+the one marked Latest. In this entry "9.0" is this image; the 5 Plus's is called the 5 Plus's 9.0.
+
+Checked on one Orange Pi 5B (2026-12-25): 180 of 180 checks of the image file; on the release image, 180 of 181
+first-boot checks on the very first boot (the miss: the desktop was up 46.6 s into the start, past the check's 30 s
+limit, while the card was resized; the release image was not restarted for a second count), and Pure Audio as below.
+The other board tests ran earlier the same day on "the test image", built from the same recipe except for Pure
+Audio's `tune` script (the fix below). The video figures come from "the GNOME test build" (the same recipe built with
+GNOME 50 on Arm's Mali driver, the screen at 4K 60 Hz) and the test image (the screen at 4K 120 Hz, KDE's own pick),
+on the same board, screen, video driver, browsers and mpv: 60 s measured after 20 s to settle, HLS copies of 4K60
+clips played by mpv or by hls.js 1.7.5 in a kiosk window with a fresh profile. The maintainer watched those runs; the
+counts are the players' own. KNOWN-ISSUES HW-3 lists what was and was not tested on a 5B.
+
+### Since 6.0, for the Orange Pi 5B and 5
+- **KDE Plasma on the Panthor GPU driver, where 6.0 had GNOME on Arm's Mali driver.** The Plaid look on Plasma, Dolphin
+  with the Network Drive and disc menus, SDDM as the login screen, Plasma's own power management in place of the
+  GNOME image's screensaver. KDE picked 4K at 120 Hz by itself on the test monitor; the screen switched off and on 40
+  times through KDE and came back at 4K 120 Hz every time, with KWin's memory flat after the first 20 (the test
+  image). The test image had the desktop up 14.7 s into its second start; the GNOME test build's check read 20.0 s
+  (which start that was is not on record; systemd's count, the kernel's own 5 s not included).
+- **mpv plays 4K60 and HDR video without dropping frames (VID-6, VID-9).** The KDE edition's mpv script plays 4K and
+  HDR video above 30 fps through KDE's video path. On the test image mpv dropped none of about 3,600 frames of 10-bit
+  HDR10 HEVC, VP9 and AV1 4K60 clips and 2 of a heavy 8-bit AV1 stretch; mpv's default renderer on the GNOME test
+  build dropped 29.5 %, 31.9 %, 33.9 % and 17 % of them. The gain is the script's path through KDE, not the GPU
+  driver: with mpv's own renderer chosen (`--vo=gpu-next`) the test image dropped 38 to 43 % of the 10-bit clips. What
+  the script costs is in VID-6: KDE draws those videos, and with its HDR setting off, as on the image, it shows HDR
+  video tone-mapped to SDR. HDR output was not tried.
+- **Firefox plays 10-bit VP9 at 4K60.** Firefox 162 dropped 58 and 57 % of a 10-bit HDR10 VP9 4K60 clip on the GNOME
+  test build and 4.9 % on the test image (2.2 % with the screen at 60 Hz); 10-bit HEVC 2.7 and 5.0 % against 2.6 %.
+  On the KDE image Firefox needs no helper library for 8-bit video (the GNOME images load one).
+- **What the 5 Plus's releases added from 6.5 to 9.0,** where it is not about the 5 Plus's own hardware; each is
+  described under its release below, and was tested on the 5 Plus unless this entry says otherwise. Pure Audio with
+  playlists, and its guide; Cinemosk, DVD and Blu-ray folders and discs with their menus; *Play with mpv* in Chrome
+  and Chromium; the yt-dlp nightly, kept current by Pro Updates 2.0.0; video driver 7.5.0 (6.0 had 4.0.0): the AV1
+  write fence for Chrome and Chromium with the kernel's `vgem` module loaded at boot, hardware video kept in Chrome
+  160 and later, and the fixes of 6.0.0 to 7.5.0; MPP `+pd36`; mpv 0.42; PipeWire 1.6.12; GStreamer 1.28.9; kernel
+  6.1.191 with the recipe's 42 patches (6.0: 6.1.189 with 16), the USB audio recovery fixes (0030–0037) and the GPU
+  fixes (0041–0043) among them; the first boot locking root when both root-password prompts are left empty; a
+  machine ID of its own for each board; the firmware package pinned and trimmed; Chromium as a first-click install.
+  Not for the 5B: the 5 Plus's boot firmware, fan table and eMMC pins, and kernel patches 0044 and 0045, which are in
+  the kernel but concern the 5 Plus's Realtek network card (the 5B's port is the chip's own controller).
+- **Checked on the 5B's own hardware.** Wi-Fi (AP6275P): the radio switched off and on seven times, four through
+  NetworkManager and three with airplane mode, back within 2 s each time with 18 or 19 networks found and no restart
+  needed; joining a network was not tried. Bluetooth: pairing and music to a streamer over A2DP (SBC-XQ), without
+  stutter by the maintainer's ear; off and on, it came back by itself in 15 to 17 s. Pure Audio ran on a 5B for the
+  first time: 24-bit/96 kHz and 24-bit/192 kHz to a USB-to-optical adapter, BIT-PERFECT on the phone page, from
+  memory, with no missed-packet or underrun line in the kernel log (the test image, and 24-bit/192 kHz again on the
+  release image). The maintainer played a video from Chrome with *Play with mpv* (the test image).
+
+### New in this image (not in the 5 Plus's 9.0)
+- **Pure Audio gives cores 6 and 7 their speed tuning back (AUD-5,
+  [issue #11](https://github.com/defcom5-rockchip/pi-desktop/issues/11)).** Found on the test image after the 5B's
+  first Pure Audio session: leaving Pure Audio switched the two cores' governor back by name only, and Linux restarted
+  it with its defaults (`up_threshold` 95 instead of Armbian's 25, and three more settings) until the next restart.
+  Pure Audio now saves the governor's own settings and writes them back. On the release image, after a session at
+  24-bit/192 kHz, cores 6 and 7 read 1 / 25 / 10 / 200000 again. The 5 Plus's 7.0 to 9.0 have the fault; the fix comes
+  with the 5 Plus's next release.
+- **Spectacle, KDE's screenshot tool, on PrtScn** (and Super+Shift+S), with a section in the KDE How-To. The package
+  and its shortcut are in the image (image and first-boot checks); the key was not pressed on the board.
+- **The terminal greeting no longer shows "5.0" under its logo, nor "Kubuntu" (DSK-3).** The image's and the board's
+  checks of the greeting pass; nobody compared it by eye.
+- Ubuntu's updates up to 2026-12-25.
+
+### Known
+- **Chrome and Chromium drop frames of 10-bit HDR 4K60 video on KDE (VID-13).** Chromium 156 dropped 5.1 %, 12.6 % and
+  14.6 % of 10-bit HDR10 HEVC, VP9 and AV1 4K60 clips with the screen at 60 Hz (6.6 %, 15.0 % and 18.6 % at 120 Hz),
+  against 0.3 to 0.9 % on the GNOME test build (7.0 % in one of two AV1 rounds); Chrome 159 the same within a point.
+  8-bit 4K60 video came out about the same on both, and a 24 fps HDR film dropped nothing. Play such a video in mpv
+  instead: *Play link with mpv* in the right-click menu. The 5 Plus's 9.0 was not measured with this test.
+- **Firefox still drops most frames of heavy 4K60 AV1 (VID-11).** A heavy 8-bit AV1 4K60 stretch: 69 % on the test
+  image, 72 and 73 % on the GNOME test build. A 10-bit HDR10 AV1 4K60 clip: 99.7 % on both, a frozen picture by the
+  page's counters on the GNOME build.
+- **HDR output was not tried.** KDE's HDR setting is off on the image, so HDR video is shown tone-mapped to SDR.
+- **Not tested on a 5B with this image (HW-3):** the original Orange Pi 5, installing to the eMMC, DisplayPort,
+  joining a Wi-Fi network, Cinemosk and discs.
+- **YouTube in mpv needs Deno**, which is not in the image: Pro Updates offers it, ticked, the first time its window
+  opens.
+- As in the 5 Plus's 9.0: what the mpv script costs (VID-6); Cinemosk's *Open a film* plays a copied DVD folder
+  without its menu (APP-3); the first boot accepts an empty password for your own account (SYS-6); in Pure Audio,
+  Select all at the top of a share picks nothing, so open an album first (AUD-3).
+
 ## 9.0 — 2026-12-24
 
 The Orange Pi 5 Plus edition, **Plaid Pi Plus 9.0**: 8.5 with video driver 7.5.0, an mpv script that plays 4K and HDR
