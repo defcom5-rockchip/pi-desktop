@@ -329,9 +329,9 @@ published with the source. Everything else is a userspace layer applied through 
 creates yours. The image is built with Armbian's default root password, 1234. On 4.0 to 7.5 it stays unless you set a
 new one when the first boot asks; from 8.0 the first boot replaces it with yours or, after two empty answers, locks
 root when the setup is finished ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password) has the
-exceptions). From 7.0 each board makes its own SSH keys and self-signed certificate, and its own machine ID (except on
-8.0 and 8.5:
-[SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
+exceptions). From 7.0 each board makes its own SSH keys and self-signed certificate. Each board of 6.0 to 9.0 makes
+its own machine ID, except on 8.0 and 8.5
+([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
 
 Don't trust the image; audit the recipe.
 
