@@ -853,12 +853,13 @@ console and the serial port, were read in Armbian's scripts and the login settin
 
 ### SYS-7: Every board written from the same image has the same machine ID (8.0 and 8.5)
 
-**Status:** found 2026-12-21; fixed in 9.0 for boards set up from its image; a board set up from the 8.0 or 8.5
-image gets its own ID with the commands below (tested 2026-12-24) · **Severity:** low (two boards can look like one) · **Affects:** the 8.0 and 8.5 images
-(Orange Pi 5 Plus): their release images carry D-Bus's copy of the ID (checked 2026-12-23). Found in the first 9.0
-test build and in a test image built like 8.5 (8.5 with kernel patch 0045), and confirmed on a board running that
-test image. The 6.0 (Orange Pi 5B), 6.5, 7.0 and 7.5 release images were checked too: they ship without the copy, so
-each of their boards makes its own at its first boot (read from the images). 4.0 to 5.5 were not checked
+**Status:** found 2026-12-21; fixed in 9.0 for boards set up from its image; a board set up from the 8.0 or 8.5 image
+gets its own ID with the commands below (tested on an 8.5 board, 2026-12-24) · **Severity:** low (two boards can look
+like one) · **Affects:** the 8.0 and 8.5 images (Orange Pi 5 Plus): their release images carry D-Bus's copy of the ID
+(checked 2026-12-23). Found in the first 9.0 test build and in a test image built like 8.5 (8.5 with kernel patch
+0045), and confirmed on a board running that test image. The 6.0 (Orange Pi 5B), 6.5, 7.0 and 7.5 release images were
+checked too: they ship without the copy, so each of their boards makes its own at its first boot (read from the
+images). 4.0 to 5.5 were not checked
 
 Linux keeps a machine ID in `/etc/machine-id`: a random number made once for each installation, which systemd, D-Bus
 and some programs use to tell one installation from another. The Armbian build framework leaves that file empty in the
@@ -870,9 +871,10 @@ has its own).
 
 What uses it: the system journal (its files are named after it), D-Bus, and network software that derives a DHCP
 client identity from it (DHCPv6, and in some setups DHCP for IPv4), so two such boards on one network can be taken for
-the same client; some applications also use it to tell devices apart. Which of these happen on Plaid Pi was not
-tested. The ID is not sent to the maintainer. To see whether two boards share one, run `cat /etc/machine-id` on each:
-the same 32 characters means the same ID.
+the same client; some applications also use it to tell devices apart. On Plaid Pi, NetworkManager's IPv4 DHCP request
+on a wired connection names the network card (its MAC address), not the machine ID (checked on an 8.5 board,
+2026-12-24); Wi-Fi, DHCPv6 and the rest were not tested. The ID is not sent to the maintainer. To see whether two
+boards share one, run `cat /etc/machine-id` on each: the same 32 characters means the same ID.
 
 **Fixed in 9.0.** The image ships with an empty `/etc/machine-id` and no D-Bus copy, and each board makes its own ID
 at its first boot. Checked on an Orange Pi 5 Plus with the 9.0 test image (2026-12-22): at the first boot the board made
@@ -882,10 +884,12 @@ and it kept that ID after a restart.
 **On a board set up from the 8.0 or 8.5 image**, first check whether it has the shared ID, in a terminal:
 
 ```
-grep -qx -e f9659a69e76ad9b6f29914bc6b18651f -e b51ef65ad8de6e782e27ce446b22c8e0 /etc/machine-id && echo "This board has the shared ID: give it its own (below)." || echo "This board has its own ID: nothing to do."
+if grep -qx -e f9659a69e76ad9b6f29914bc6b18651f -e b51ef65ad8de6e782e27ce446b22c8e0 /etc/machine-id; then echo "This board has the shared ID: give it its own (below)."; elif [ -s /etc/machine-id ]; then echo "This board's ID is not one of the shared ones: nothing to do."; else echo "This board has no machine ID: give it one (below)."; fi
 ```
 
-If it has, give it its own ID and restart straight away:
+If it has, give it its own ID and restart straight away. Save your work first, and run the two lines one at a time:
+the second restarts the board; run it only if the first printed "Initializing machine ID from random generator."
+(if it did not, ask in the project's issues instead).
 
 ```
 sudo sh -c 'rm -f /var/lib/dbus/machine-id /etc/machine-id /run/machine-id && systemd-machine-id-setup'
@@ -897,12 +901,13 @@ The first line removes the ID and its two copies and makes a new one from the ra
 go too: until the board has restarted once after its first boot, systemd keeps the ID there and would write the shared
 one back. Running it again only makes another new ID. What changes: the logs from before stay on the card under the
 old ID, and `journalctl` shows those from the restart on; the old ones can still be read with
-`sudo journalctl -D /var/log/journal/` followed by the old ID (f9659a69e76ad9b6f29914bc6b18651f on 8.0,
-b51ef65ad8de6e782e27ce446b22c8e0 on 8.5). NetworkManager's automatic wired connection gets a new internal identity,
-so the board asks for its address afresh; that request names the board's network card (its MAC address), not the
-machine ID, and on our network the board got the same address. Tested on an Orange Pi 5 Plus with the 8.5 release
-image (2026-12-24): the new ID stayed after the restart, the board was not treated as a new installation, no service
-failed, and the desktop, Bluetooth and the network were fine.
+`sudo journalctl -D /var/log/journal/f9659a69e76ad9b6f29914bc6b18651f` (8.0) or
+`sudo journalctl -D /var/log/journal/b51ef65ad8de6e782e27ce446b22c8e0` (8.5). NetworkManager's automatic wired
+connection gets a new internal identity, so the board asks for its address afresh; that request names the board's
+network card (its MAC address), not the machine ID, and on our wired network the board got the same address. Tested on
+an Orange Pi 5 Plus with the 8.5 release image (2026-12-24), in its first boot and again after a restart: the new ID
+stayed after the restart, the board was not treated as a new installation, no service failed, the desktop came up,
+Bluetooth was on and the board kept its address.
 
 ---
 
@@ -1010,10 +1015,11 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 ### DSK-3: The terminal greeting shows "5.0" under its logo (6.0 to 9.0)
 
 **Status:** found 2026-12-24; fixed for the next images; one-time fix below · **Severity:** cosmetic · **Affects:** the
-6.0 (Orange Pi 5B) and 6.5 to 9.0 (Orange Pi 5 Plus) images, checked from the images; 4.5 to 5.5 not checked
+6.0 (Orange Pi 5B) and 6.5 to 9.0 (Orange Pi 5 Plus) images, checked from the images; 4.0 is not affected (its logo
+says "- P L A I D -"); 5.0 and 5.5 not checked
 
 A new terminal, and the console during the first login, greets you with the tartan π logo and the system's details
-beside it. The logo file has "- 5 . 0 -" written in under PLAID PI, so every release since has shown 5.0 there; the
+beside it. The logo file has "- 5 . 0 -" written in under PLAID PI, so every image from 6.0 to 9.0 shows 5.0 there; the
 release itself is named in the text beside the logo. In KDE's terminal the greeting's BASE line also says "Kubuntu
 26.04": fastfetch, which draws the greeting, guesses an Ubuntu flavour from the desktop. The images are built from
 Ubuntu 26.04 packages. The next images show only the edition's name under the logo (PLAID PI on the Orange Pi 5B and 5,
@@ -1032,8 +1038,15 @@ sudo sed -i 's/"height": 21,/"height": 20,/' /etc/fastfetch/config.jsonc
 sudo sed -i 's/              PLAID PI/           PLAID PI PLUS/' /usr/share/pi-desktop/fastfetch/plaid.ans
 ```
 
-Tested on an Orange Pi 5 Plus with the 8.5 image (2026-12-24). The logo file and that setting are the same in every
-image from 6.0 to 9.0 (compared byte for byte).
+This line makes the BASE line say Ubuntu instead of Kubuntu:
+
+```
+sudo sed -i 's/"format": "{name} {version-id}/"format": "Ubuntu {version-id}/' /etc/fastfetch/config.jsonc
+```
+
+Tested on an Orange Pi 5 Plus with the 8.5 image (2026-12-24); running them again changes nothing. The logo file is the
+same in every image from 6.0 to 9.0 (compared byte for byte), and each image's greeting settings have the two lines
+these commands change, once each.
 
 ---
 

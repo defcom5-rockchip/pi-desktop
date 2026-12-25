@@ -64,9 +64,11 @@ printed "zero-copy output" for each, and a 1080p 24 fps clip stayed on mpv's ren
   (`/var/lib/dbus/machine-id`), and at the first boot systemd took the ID from that copy: every board from one image
   had the ID made on the build computer. That was so for the 8.0 and 8.5 images; the 6.0, 6.5, 7.0 and 7.5 release
   images ship without the copy (checked 2026-12-23). The journal, D-Bus and some DHCP clients use it, so two such
-  boards on one network can be taken for the same client (which of these happen on Plaid Pi was not tested). The 9.0
-  image ships with an empty `/etc/machine-id` and no D-Bus copy. Checked on the test image and on the release image (2026-12-24): the board made its own ID at the first boot. Boards set up from 8.0 or 8.5 keep the shared ID until it is changed: two commands in SYS-7
-  (added after the release, 2026-12-24).
+  boards on one network can be taken for the same client (an IPv4 DHCP request on a wired connection names the
+  network card instead, checked on an 8.5 board on 2026-12-24; the rest was not tested). The 9.0 image ships with an
+  empty `/etc/machine-id` and no D-Bus copy. Checked on the test image and on the release image (2026-12-24): the board
+  made its own ID at the first boot. Boards set up from 8.0 or 8.5 keep the shared ID until it is changed: two commands
+  in SYS-7 (added after the release, 2026-12-24).
 - **Rarer faults in the video driver** (drivers 6.0.0 and 7.0.0, found after 8.5's release while testing a user's
   report and in a review of the driver's code; 7.5.0 contains both; measured on the 8.5-based test image, 2026-12-21
   and 2026-12-22). 10-bit video at a width that is not a multiple of 4 (YouTube's 480p HDR VP9 stream is 854×480), or
@@ -150,6 +152,8 @@ printed "zero-copy output" for each, and a 1080p 24 fps clip stayed on mpv's ren
   `mpv --script-opts=pidesktop_fastvo-enable=no FILE`, plays a file with mpv's own renderer, as 8.5 did.
 - **Boards set up from 8.0 or 8.5 keep their shared machine ID (SYS-7)** until it is changed; two commands give such
   a board its own (added after the release, 2026-12-24).
+- **The terminal greeting shows "5.0" under its logo, and "Kubuntu" in KDE's terminal (DSK-3)**: cosmetic; a one-time
+  fix is in KNOWN-ISSUES (added after the release, 2026-12-24).
 - **YouTube in mpv needs Deno**, which is not in the image: Pro Updates offers it, ticked, the first time its window
   opens.
 - Cinemosk's *Open a film* still plays a copied DVD folder without its menu (APP-3); not fixed in 9.0. Use *Play a

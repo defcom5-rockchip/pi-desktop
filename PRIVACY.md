@@ -42,11 +42,12 @@ Updates' source; their traffic was not recorded.
   local mount table and probes each mount with a local `stat`; the dock (Dhruva) contacts nothing unless you switch
   its music pill on (see the table). 9.0's mpv script for 4K and HDR video contacts nothing either.
 - **The machine ID (9.0).** Each board makes its own `/etc/machine-id` at its first boot; on 8.0 and 8.5 every board
-  written from one image had the same one; a board set up from either gets its own with two commands, tested 2026-12-24
-  ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)).
-  Plaid Pi sends it nowhere. Network software can derive a DHCP client identity from it, which your router would then
-  see. For IPv4 it does not: the board's DHCP request names its network card (its MAC address; checked 2026-12-24).
-  DHCPv6 was not tested.
+  written from one image had the same one; a board set up from either gets its own with two commands, tested on an 8.5
+  board, 2026-12-24
+  ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)). Plaid Pi
+  sends it nowhere. Network software can derive a DHCP client identity from it, which your router would then see. On
+  Plaid Pi, NetworkManager's IPv4 DHCP request on a wired connection names the network card (its MAC address) instead
+  (checked on an 8.5 board, 2026-12-24); Wi-Fi and DHCPv6 were not tested.
 - **Not installed:** `popularity-contest`, `ubuntu-report`, the Ubuntu Pro client, `snapd`, Armbian's
   `armbian-config`. Ubuntu's message-of-the-day news fetch (`motd-news`) is disabled. Armbian's daily
   `armbian-apt-updates` job only simulates an upgrade locally, and Armbian's `armbian-quotes` cron job (a quote of the
