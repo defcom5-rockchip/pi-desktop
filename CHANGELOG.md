@@ -7,7 +7,7 @@ moves from GNOME 50 on Arm's Mali driver (6.0, 2026-10-26, withdrawn) to KDE Pla
 driver (Ubuntu's 26.2.4) on the kernel's Panthor driver. Ubuntu 26.04 packages, kernel `6.1.191-vendor-rk35xx` (tag
 `pi-desktop-9.0`; the kernel image in the file is byte for byte the 5 Plus 9.0's), video driver rockchip-vaapi 7.5.0,
 mpv `0.42.0-1~pd6` with the mpv script, Pro Updates 2.0.0, *Play with mpv*, the yt-dlp nightly, Pure Audio and
-Cinemosk. One image, `Plaid-Pi-9.0-orangepi5b.img.zst` ([[IMG_BYTES]] bytes, [[IMG_GIB]] GiB), release tag
+Cinemosk. One image, `Plaid-Pi-9.0-orangepi5b.img.zst` (1,462,478,463 bytes, 1.36 GiB), release tag
 `v9.0.0-5b`; the Orange Pi 5 uses it too and is not tested here (HW-1). It is a new image: writing it erases the card,
 there is no upgrade in place, and a board that stays on 6.0 keeps GNOME. On the Releases page the 5 Plus's 9.0 stays
 the one marked Latest. In this entry "9.0" is this image; the 5 Plus's is called the 5 Plus's 9.0.

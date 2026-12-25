@@ -45,7 +45,7 @@
     <p>Each release ships the image and a <code>.sha256</code> file next to it. On Linux or macOS, in the folder you downloaded to:</p>
 <pre><code>sha256sum -c Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst.sha256
 # expected output: Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst: OK</code></pre>
-    <p>On Windows: <code>certutil -hashfile Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst SHA256</code> and compare with the contents of the <code>.sha256</code> file. The 9.0 image's checksum is <code>662f1490f83b4bb7215223a024834af808498c920340356fb6966474d2bc7ab4</code>. The 5B and 5 image, <code>Plaid-Pi-9.0-orangepi5b.img.zst</code> ([[IMG_BYTES]] bytes), has <code>[[IMG_SHA256]]</code>.</p>
+    <p>On Windows: <code>certutil -hashfile Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst SHA256</code> and compare with the contents of the <code>.sha256</code> file. The 9.0 image's checksum is <code>662f1490f83b4bb7215223a024834af808498c920340356fb6966474d2bc7ab4</code>. The 5B and 5 image, <code>Plaid-Pi-9.0-orangepi5b.img.zst</code> (1,462,478,463 bytes), has <code>6380fd13a61fc6753ddfdf669885fc3081d59506f9b1e95e1336d1c4c445c6a8</code>.</p>
 
     <h2>2. Write the image</h2>
     <p>Writing the image erases the card or eMMC completely. Pick one method.</p>

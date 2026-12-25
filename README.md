@@ -277,7 +277,7 @@ for one Pure Audio script (the fix in [AUD-5](KNOWN-ISSUES.md#aud-5-after-pure-a
 - **A small image; apps on first click.** 6.0: 1.39 GiB compressed (1,496,576,700 bytes); 6.5: 1.48 GiB (1,590,814,467 bytes);
   7.0: 1.34 GiB (1,437,802,726 bytes), with the firmware for chips its kernel has no driver for left out; 7.5: 1.34 GiB
   (1,435,668,868 bytes); 8.0: 1.35 GiB (1,446,108,735 bytes); 8.5: 1.35 GiB (1,453,505,142 bytes); 9.0:
-  1.36 GiB (1,458,991,752 bytes); the 5B's 9.0: [[IMG_GIB]] GiB ([[IMG_BYTES]] bytes). Firefox, LibreOffice, GIMP,
+  1.36 GiB (1,458,991,752 bytes); the 5B's 9.0: 1.36 GiB (1,462,478,463 bytes). Firefox, LibreOffice, GIMP,
   Inkscape, Thunderbird, VSCodium and Google Chrome sit in the app grid or the Application Launcher (Chrome and Firefox in
   the GNOME dock; Chrome, Chromium and Firefox in the KDE panel) as placeholders that download the real app from its own
   repository on the first click, then step aside; on the KDE image Chromium is one more such install. All seven
@@ -344,7 +344,7 @@ and no commercial product behind this. [SECURITY.md](SECURITY.md) says how to re
 `Plaid-Pi-Plus-9.0-orangepi5-plus.img.zst` (1.36 GiB; 6.61 GiB
 written; a 16 GB card or more) and its `.sha256`.
 **Plaid Pi 9.0 for the Orange Pi 5B and 5** — [release v9.0.0-5b](../../releases/tag/v9.0.0-5b):
-`Plaid-Pi-9.0-orangepi5b.img.zst` ([[IMG_GIB]] GiB; 6.62 GiB
+`Plaid-Pi-9.0-orangepi5b.img.zst` (1.36 GiB; 6.62 GiB
 written; a 16 GB card or more) and its `.sha256`. KDE Plasma; it replaces 6.0 (GNOME), whose image was withdrawn, and
 it is a new image: no upgrade in place. On the Releases page the 5 Plus's 9.0 is the one marked Latest.
 Verify the checksum, write the image to a microSD card or the eMMC (GNOME Disks, balenaEtcher or `dd`),
