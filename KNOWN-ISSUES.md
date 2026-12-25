@@ -274,13 +274,14 @@ added up second by second:
 | 8-bit AV1, a heavy stretch | 611 (17 %) | 2 | 281 / 40 |
 | 8-bit H.264 | 32 (0.9 %) | 0 | 2 / not run |
 
-So on the 5B too the gain is the script's path through KDE, not the GPU driver: mpv's own renderer drops more HDR
-frames on Mesa's Panfrost driver than on the Mali driver. With the script mpv's processes used 53 to 59 % of one CPU
-core. A 1080p60 stream and a 24 fps HDR film stayed on mpv's renderer on the KDE image, as the script intends (13 and
-1 frames dropped). The maintainer watched the runs on the screen; the counts are mpv's. During the HEVC clip on the
-GNOME build the GPU ran at its top clock at 93 to 100 % load. That build dropped far more than 6.0 did (above: 2 and 1
-of about 1,200 frames of 10-bit HDR10 HEVC 4K60). The two were not compared like for like (6.0: files, 20 s, the
-screen at 120 Hz, driver 3.5.0, mpv 0.41), and why they differ is not known.
+So on the 5B too the gain for HDR video is the script's path through KDE, not the GPU driver: mpv's own renderer
+drops more HDR frames on Mesa's Panfrost driver than on the Mali driver (and fewer of the 8-bit clips). With the
+script mpv's processes used 53 to 59 % of one CPU core. A 1080p60 stream and a 24 fps HDR film stayed on mpv's
+renderer on the KDE image, as the script intends (13 and 1 frames dropped). The maintainer watched the KDE runs on
+the screen, the GNOME runs ran unattended; the counts are mpv's. During the HEVC clip on the GNOME build the GPU ran
+at its top clock at 93 to 100 % load. That build dropped far more than 6.0 did on 10-bit HDR HEVC and VP9 (above: 1
+to 8 of about 1,200 frames; AV1 was already poor on 6.0: VID-9). The two were not compared like for like (6.0: files,
+20 s, the screen at 120 Hz, driver 3.5.0, mpv 0.41), and why they differ is not known.
 
 ---
 
@@ -576,9 +577,10 @@ KDE's own pick, one round, and one round at 60 Hz of the clips that differed). F
 | 8-bit H.264 4K60 | 7.7, 0.3 | 0 | not run | 0.5, 0.6 | 0 | not run |
 | 10-bit HDR10 AV1 film, 3840×1600 at 24 fps | 0, 0 | 0 | not run | 0.2, 0 | 0 | not run |
 
-Every run decoded on the video engine. In the 10-bit runs on KDE the GPU sat near its top clock (973 of 1,000 MHz on
-average), so the likely cost is the browser's own drawing of HDR video on Mesa's Panfrost driver; that was not taken
-apart. The 120 Hz screen explains only a little of it. The maintainer watched the runs; the counts are the browsers'.
+Every run decoded on the video engine. In the 10-bit runs the GPU sat near its top clock on both builds (about 973
+of 1,000 MHz on average on KDE, 976 to 1,000 on the GNOME build), so the clock alone does not explain the drops; the
+cause was not taken apart. The 120 Hz screen explains only a little of it. The maintainer watched the KDE runs, the
+GNOME runs ran unattended; the counts are the browsers'.
 
 **Workaround:** mpv plays such video without the drops: *Play link with mpv* on a link to it, or `mpv` with the
 stream's address (how the test ran). On the same test image mpv, as the image ships it, dropped none of about 3,600
@@ -1293,9 +1295,9 @@ AUD-5's fix):
 - Wi-Fi (the onboard AP6275P): the radio switched off and on four times through NetworkManager and three times with
   airplane mode (rfkill); each time it was back within 2 s and found 18 or 19 networks on 2.4 and 5 GHz, with no
   restart needed. No network was joined on this image.
-- Bluetooth: a scan, pairing with a streamer from the desktop, and music to it over A2DP with the SBC-XQ codec,
-  without stutter by the maintainer's ear (Ethernet connected, Wi-Fi off). Switched off and on, Bluetooth came back
-  by itself in 15 to 17 s.
+- Bluetooth: a scan, pairing with a streamer from the desktop, and music to it over A2DP, without stutter (the
+  maintainer, by ear; the image prefers the SBC-XQ codec, and the codec in use was not read; Ethernet connected,
+  Wi-Fi off). Switched off and on, Bluetooth came back by itself in 15 to 17 s.
 - Pure Audio's first run on a 5B: 24-bit/96 kHz and 24-bit/192 kHz files, the phone page showed BIT-PERFECT, track
   changes without trouble by ear, and back to the desktop with the page's Desktop button.
 - The first-click installs: Chrome, Chromium, Firefox, LibreOffice, VSCodium, Thunderbird, GIMP, Inkscape and the

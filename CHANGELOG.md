@@ -19,8 +19,9 @@ The other board tests ran earlier the same day on "the test image", built from t
 Audio's `tune` script (the fix below). The video figures come from "the GNOME test build" (the same recipe built with
 GNOME 50 on Arm's Mali driver, the screen at 4K 60 Hz) and the test image (the screen at 4K 120 Hz, KDE's own pick),
 on the same board, screen, video driver, browsers and mpv: 60 s measured after 20 s to settle, HLS copies of 4K60
-clips played by mpv or by hls.js 1.7.5 in a kiosk window with a fresh profile. The maintainer watched those runs; the
-counts are the players' own. KNOWN-ISSUES HW-3 lists what was and was not tested on a 5B.
+clips played by mpv or by hls.js 1.7.5 in a kiosk window with a fresh profile. The maintainer watched the KDE runs,
+the GNOME runs ran unattended; the counts are the players' own. KNOWN-ISSUES HW-3 lists what was and was not tested
+on a 5B.
 
 ### Since 6.0, for the Orange Pi 5B and 5
 - **KDE Plasma on the Panthor GPU driver, where 6.0 had GNOME on Arm's Mali driver.** The Plaid look on Plasma,
@@ -33,10 +34,11 @@ counts are the players' own. KNOWN-ISSUES HW-3 lists what was and was not tested
 - **mpv plays 4K60 and HDR video without dropping frames (VID-6, VID-9).** The KDE edition's mpv script plays 4K and
   HDR video above 30 fps through KDE's video path. On the test image mpv dropped none of about 3,600 frames of 10-bit
   HDR10 HEVC, VP9 and AV1 4K60 clips and 2 of a heavy 8-bit AV1 stretch; mpv's default renderer on the GNOME test
-  build dropped 29.5 %, 31.9 %, 33.9 % and 17 % of them. The gain is the script's path through KDE, not the GPU
-  driver: with mpv's own renderer chosen (`--vo=gpu-next`) the test image dropped 38 to 43 % of the 10-bit clips. What
-  the script costs is in VID-6: KDE draws those videos, and with its HDR setting off, as on the image, it shows HDR
-  video tone-mapped to SDR. HDR output was not tried.
+  build dropped 29.5 %, 31.9 %, 33.9 % and 17 % of them. For HDR video the gain is the script's path through KDE, not
+  the GPU driver: with mpv's own renderer chosen (`--vo=gpu-next`) the test image dropped 38 to 43 % of the 10-bit
+  clips (of the heavy 8-bit AV1 stretch it dropped fewer than the GNOME test build: VID-6). What the script costs is
+  in VID-6: KDE draws those videos, and with its HDR setting off, as on the image, it shows HDR video tone-mapped to
+  SDR. HDR output was not tried.
 - **Firefox plays 10-bit VP9 at 4K60.** Firefox 162 dropped 58 and 57 % of a 10-bit HDR10 VP9 4K60 clip on the GNOME
   test build and 4.9 % on the test image (2.2 % with the screen at 60 Hz); 10-bit HEVC 2.7 and 5.0 % against 2.6 %.
   On the KDE image Firefox needs no helper library for 8-bit video (the GNOME images load one).
@@ -53,14 +55,15 @@ counts are the players' own. KNOWN-ISSUES HW-3 lists what was and was not tested
   the kernel but concern the 5 Plus's Realtek network card (the 5B's port is the chip's own controller).
 - **Checked on the 5B's own hardware.** Wi-Fi (AP6275P): on the release image it joined a network that offers WPA2 and
   WPA3, with WPA3 on 5 GHz, at a link rate of about 1 Gbit/s and with no packet loss to the router; switched off and
-  on twice, it rejoined within 5 s each time. On the test image the radio switched off and on seven times, four
-  through NetworkManager and three with airplane mode, back within 2 s each time with 18 or 19 networks found and no
-  restart needed (no network was joined on that image). Bluetooth: pairing and music to a streamer over A2DP (SBC-XQ),
-  without stutter by the maintainer's ear; off and on, it came back by itself in 15 to 17 s. Pure Audio ran on a 5B
-  for the first time: 24-bit/96 kHz and 24-bit/192 kHz to a USB-to-optical adapter; the phone page showed BIT-PERFECT,
-  from memory, with no missed-packet or underrun line in the kernel log (the test image, and 24-bit/192 kHz again on
-  the release image). The maintainer played one video from Chrome with *Play with mpv* (the test image); a page with
-  an hls.js player was not tried.
+  on twice, it rejoined within 5 s each time. On the test image the radio switched off and on seven times over SSH,
+  four with NetworkManager's Wi-Fi switch and three with the radio kill switch (rfkill), back within 2 s each time
+  with 18 or 19 networks found and no restart needed (no network was joined on that image). Bluetooth: pairing and
+  music to a streamer over A2DP, without stutter (the maintainer, by ear; the image prefers the SBC-XQ codec, and the
+  codec in use was not read); off and on, it came back by itself in 15 to 17 s. Pure Audio ran on a 5B for the first
+  time: 24-bit/96 kHz and 24-bit/192 kHz to a USB-to-optical adapter; the phone page showed BIT-PERFECT, from memory,
+  with no missed-packet or underrun line in the kernel log (the test image, and 24-bit/192 kHz again on the release
+  image). The maintainer played one video from Chrome with *Play with mpv* (the test image); a page with an hls.js
+  player was not tried.
 
 ### New in this image (not in the 5 Plus's 9.0)
 - **Pure Audio gives cores 6 and 7 their speed tuning back (AUD-5,

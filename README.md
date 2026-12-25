@@ -63,8 +63,9 @@ for one Pure Audio script (the fix in [AUD-5](KNOWN-ISSUES.md#aud-5-after-pure-a
   and a board that stays on 6.0 keeps GNOME. Why the change: measured on one Orange Pi 5B on 2026-12-25, a GNOME test
   build of the 9.0 recipe against the KDE test image, with the same board, screen, video driver, browsers and mpv
   (60 s per run of 4K60 streams, in mpv or in hls.js in a browser window; the counts are the players' own, and the
-  maintainer watched the runs). mpv as each image ships it dropped 29.5 %, 31.9 % and 33.9 % of the frames of 10-bit
-  HDR HEVC, VP9 and AV1 on GNOME and none on KDE, and 17 % against 2 frames of a heavy 8-bit AV1 stretch
+  maintainer watched the KDE runs, the GNOME runs ran unattended). mpv as each image ships it dropped 29.5 %, 31.9 %
+  and 33.9 % of the frames of 10-bit HDR HEVC, VP9 and AV1 on GNOME and none on KDE, and 17 % against 2 frames of a
+  heavy 8-bit AV1 stretch
   ([VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). Firefox 162 dropped 57 % of 10-bit VP9 on
   GNOME and 4.9 % on KDE. The KDE image had the desktop up 14.7 s into its second start (the GNOME build's check
   read 20.0 s; systemd's count, the kernel's own 5 s not included). What got worse: Chromium 156 and Chrome 159 drop 5 to
