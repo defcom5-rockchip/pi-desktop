@@ -890,7 +890,7 @@ if grep -qsx -e f9659a69e76ad9b6f29914bc6b18651f -e b51ef65ad8de6e782e27ce446b22
 ```
 
 If it printed "has the shared ID" or "has no machine ID", save your work, then run this line (`sudo` asks for your
-password, which does not show as you type it):
+password):
 
 ```
 sudo sh -c 'rm -f /var/lib/dbus/machine-id /etc/machine-id /run/machine-id && systemd-machine-id-setup'
@@ -906,7 +906,7 @@ If it printed anything else, do not restart or switch off the board, and ask in 
 [issues](https://github.com/defcom5-rockchip/pi-desktop/issues) first: systemd treats a start without
 `/etc/machine-id` as a first boot and redoes some of its first-boot set-up (`man machine-id`).
 
-The first line removes the ID and its two copies and makes a new one from the random generator; the restart puts
+The `sudo sh -c` line removes the ID and its two copies and makes a new one from the random generator; the restart puts
 everything on the new ID. `/run/machine-id` must go too: until the board has restarted once after its first boot,
 systemd keeps the ID there and would write the shared one back. Running the line again only makes another new ID.
 
@@ -921,13 +921,13 @@ What changes:
   our wired network the board got the same IPv4 address. IPv6 addresses were not checked.
 - Programs that use the machine ID to tell devices apart may take the board for a new one (not tested).
 
-Tested on an Orange Pi 5 Plus with the 8.5 release image (2026-12-24), during its first boot, before it had ever
-restarted (when `/run/machine-id` matters): after the restart the new ID stayed, the first-boot set-up did not run
-again, no service failed, the desktop came up, Bluetooth was on and the board kept its IPv4 address. Running the line
-again on the same board after that restart made another new ID, which stayed after the next restart. The usual case, a
-board that still has the shared ID and has restarted since its first boot, was run in a virtual machine of the 8.5
-image (2026-12-24), which had no `/run/machine-id` (the line was run without that name): the new ID stayed after the
-restart, and that boot was not a first boot.
+Tested on an Orange Pi 5 Plus with the 8.5 release image (2026-12-24). First during its first boot, before it had
+ever restarted (when `/run/machine-id` matters): after the restart the new ID stayed, the first-boot set-up did not run
+again, no service failed, the desktop came up, Bluetooth was on and the board kept its IPv4 address. Then again on the
+same board after that restart, the usual case (after a restart there is no `/run/machine-id`): it made another new ID,
+which stayed after the next restart. A virtual machine of the 8.5 image also ran it, in its first boot and with the
+shared ID (2026-12-24; it had no `/run/machine-id`, and the line was run without that name): the new ID stayed after
+the restart, and that boot was not a first boot.
 
 ---
 
@@ -1046,8 +1046,8 @@ release itself is named in the text beside the logo. In KDE's terminal the greet
 Ubuntu 26.04 packages. The next images show only the edition's name under the logo (PLAID PI on the Orange Pi 5B and 5,
 PLAID PI PLUS on the 5 Plus), and BASE reads Ubuntu's version from `/etc/os-release`.
 
-**On a board set up from 5.5 to 9.0**, in a terminal (`sudo` asks for your password, which does not show as you type
-it; open a new terminal afterwards):
+**On a board set up from 5.5 to 9.0**, in a terminal (`sudo` asks for your password; open a new terminal
+afterwards):
 
 ```
 sudo sed -i '/- 5 \. 0 -/d' /usr/share/pi-desktop/fastfetch/plaid.ans
