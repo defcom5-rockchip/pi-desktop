@@ -46,8 +46,8 @@ Updates' source; their traffic was not recorded.
   board, 2026-12-24
   ([SYS-7](KNOWN-ISSUES.md#sys-7-every-board-written-from-the-same-image-has-the-same-machine-id-80-and-85)). Plaid Pi
   sends it nowhere. Network software can derive a DHCP client identity from it, which your router would then see. On
-  Plaid Pi, NetworkManager's IPv4 DHCP request on a wired connection names the network card (its MAC address) instead
-  (checked on an 8.5 board, 2026-12-24); Wi-Fi and DHCPv6 were not tested.
+  the 8.5 image, NetworkManager's IPv4 DHCP request on its automatic wired connection names the network card (its MAC
+  address) instead (checked on one board, 2026-12-24); Wi-Fi, IPv6, DHCPv6 and the other releases were not tested.
 - **Not installed:** `popularity-contest`, `ubuntu-report`, the Ubuntu Pro client, `snapd`, Armbian's
   `armbian-config`. Ubuntu's message-of-the-day news fetch (`motd-news`) is disabled. Armbian's daily
   `armbian-apt-updates` job only simulates an upgrade locally, and Armbian's `armbian-quotes` cron job (a quote of the

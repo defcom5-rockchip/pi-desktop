@@ -871,43 +871,63 @@ has its own).
 
 What uses it: the system journal (its files are named after it), D-Bus, and network software that derives a DHCP
 client identity from it (DHCPv6, and in some setups DHCP for IPv4), so two such boards on one network can be taken for
-the same client; some applications also use it to tell devices apart. On Plaid Pi, NetworkManager's IPv4 DHCP request
-on a wired connection names the network card (its MAC address), not the machine ID (checked on an 8.5 board,
-2026-12-24); Wi-Fi, DHCPv6 and the rest were not tested. The ID is not sent to the maintainer. To see whether two
-boards share one, run `cat /etc/machine-id` on each: the same 32 characters means the same ID.
+the same client; some applications also use it to tell devices apart. On the 8.5 image, NetworkManager's IPv4 DHCP
+request on its automatic wired connection names the network card (its MAC address), not the machine ID (checked on
+one board, 2026-12-24); Wi-Fi, IPv6, DHCPv6 and the other releases were not tested. The ID is not sent to the
+maintainer. To see whether two boards share one, run `cat /etc/machine-id` on each: the same 32 characters means the
+same ID.
 
 **Fixed in 9.0.** The image ships with an empty `/etc/machine-id` and no D-Bus copy, and each board makes its own ID
 at its first boot. Checked on an Orange Pi 5 Plus with the 9.0 test image (2026-12-22): at the first boot the board made
-its own ID from the random generator and saved it to the card, and the D-Bus file is a link to it. On the 9.0 release image (2026-12-24): the board made its own ID at its first boot, the D-Bus file is a link to it,
-and it kept that ID after a restart.
+its own ID from the random generator and saved it to the card, and the D-Bus file is a link to it. On the 9.0 release
+image (2026-12-24): the board made its own ID at its first boot, the D-Bus file is a link to it, and it kept that ID
+after a restart.
 
 **On a board set up from the 8.0 or 8.5 image**, first check whether it has the shared ID, in a terminal:
 
 ```
-if grep -qx -e f9659a69e76ad9b6f29914bc6b18651f -e b51ef65ad8de6e782e27ce446b22c8e0 /etc/machine-id; then echo "This board has the shared ID: give it its own (below)."; elif [ -s /etc/machine-id ]; then echo "This board's ID is not one of the shared ones: nothing to do."; else echo "This board has no machine ID: give it one (below)."; fi
+if grep -qsx -e f9659a69e76ad9b6f29914bc6b18651f -e b51ef65ad8de6e782e27ce446b22c8e0 /etc/machine-id; then echo "This board has the shared ID: give it its own (below)."; elif [ -s /etc/machine-id ]; then echo "This board's ID is not the shared 8.0 or 8.5 one: nothing to change for this issue."; else echo "This board has no machine ID: give it one (below)."; fi
 ```
 
-If it has, give it its own ID and restart straight away. Save your work first, and run the two lines one at a time:
-the second restarts the board; run it only if the first printed "Initializing machine ID from random generator."
-(if it did not, ask in the project's issues instead).
+If it printed "has the shared ID" or "has no machine ID", save your work, then run this line (`sudo` asks for your
+password, which does not show as you type it):
 
 ```
 sudo sh -c 'rm -f /var/lib/dbus/machine-id /etc/machine-id /run/machine-id && systemd-machine-id-setup'
+```
+
+If it printed "Initializing machine ID from random generator.", restart the board straight away:
+
+```
 sudo reboot
 ```
 
-The first line removes the ID and its two copies and makes a new one from the random generator (it prints
-"Initializing machine ID from random generator."); the restart puts everything on the new ID. `/run/machine-id` must
-go too: until the board has restarted once after its first boot, systemd keeps the ID there and would write the shared
-one back. Running it again only makes another new ID. What changes: the logs from before stay on the card under the
-old ID, and `journalctl` shows those from the restart on; the old ones can still be read with
-`sudo journalctl -D /var/log/journal/f9659a69e76ad9b6f29914bc6b18651f` (8.0) or
-`sudo journalctl -D /var/log/journal/b51ef65ad8de6e782e27ce446b22c8e0` (8.5). NetworkManager's automatic wired
-connection gets a new internal identity, so the board asks for its address afresh; that request names the board's
-network card (its MAC address), not the machine ID, and on our wired network the board got the same address. Tested on
-an Orange Pi 5 Plus with the 8.5 release image (2026-12-24), in its first boot and again after a restart: the new ID
-stayed after the restart, the board was not treated as a new installation, no service failed, the desktop came up,
-Bluetooth was on and the board kept its address.
+If it printed anything else, do not restart or switch off the board, and ask in the project's
+[issues](https://github.com/defcom5-rockchip/pi-desktop/issues) first: systemd treats a start without
+`/etc/machine-id` as a first boot and redoes some of its first-boot set-up (`man machine-id`).
+
+The first line removes the ID and its two copies and makes a new one from the random generator; the restart puts
+everything on the new ID. `/run/machine-id` must go too: until the board has restarted once after its first boot,
+systemd keeps the ID there and would write the shared one back. Running the line again only makes another new ID.
+
+What changes:
+
+- The logs from before stay on the card, in a folder named after the old ID (`ls /var/log/journal` shows one folder
+  per ID). `journalctl` shows those from the restart on; the old ones can still be read with
+  `sudo journalctl -D /var/log/journal/f9659a69e76ad9b6f29914bc6b18651f` (8.0) or
+  `sudo journalctl -D /var/log/journal/b51ef65ad8de6e782e27ce446b22c8e0` (8.5).
+- NetworkManager's automatic wired connection gets a new UUID (it is made from the machine ID), so the board asks for
+  its address afresh. That IPv4 request names the board's network card (its MAC address), not the machine ID, and on
+  our wired network the board got the same IPv4 address. IPv6 addresses were not checked.
+- Programs that use the machine ID to tell devices apart may take the board for a new one (not tested).
+
+Tested on an Orange Pi 5 Plus with the 8.5 release image (2026-12-24), during its first boot, before it had ever
+restarted (when `/run/machine-id` matters): after the restart the new ID stayed, the first-boot set-up did not run
+again, no service failed, the desktop came up, Bluetooth was on and the board kept its IPv4 address. Running the line
+again on the same board after that restart made another new ID, which stayed after the next restart. The usual case, a
+board that still has the shared ID and has restarted since its first boot, was run in a virtual machine of the 8.5
+image (2026-12-24), which had no `/run/machine-id` (the line was run without that name): the new ID stayed after the
+restart, and that boot was not a first boot.
 
 ---
 
@@ -1015,8 +1035,9 @@ sudo ln -sfn pi-desktop.svg /usr/share/pixmaps/ubuntu-logo.svg
 ### DSK-3: The terminal greeting shows "5.0" under its logo (6.0 to 9.0)
 
 **Status:** found 2026-12-24; fixed for the next images; one-time fix below · **Severity:** cosmetic · **Affects:** the
-6.0 (Orange Pi 5B) and 6.5 to 9.0 (Orange Pi 5 Plus) images, checked from the images; 4.0 is not affected (its logo
-says "- P L A I D -"); 5.0 and 5.5 not checked
+6.0 (Orange Pi 5B) and 6.5 to 9.0 (Orange Pi 5 Plus) images, checked from the images, and 5.5, whose recipe has the
+same logo file (its image was not checked); on 5.0 the "5.0" is right; 4.0 is not affected (its logo says
+"- P L A I D -")
 
 A new terminal, and the console during the first login, greets you with the tartan π logo and the system's details
 beside it. The logo file has "- 5 . 0 -" written in under PLAID PI, so every image from 6.0 to 9.0 shows 5.0 there; the
@@ -1025,7 +1046,8 @@ release itself is named in the text beside the logo. In KDE's terminal the greet
 Ubuntu 26.04 packages. The next images show only the edition's name under the logo (PLAID PI on the Orange Pi 5B and 5,
 PLAID PI PLUS on the 5 Plus), and BASE reads Ubuntu's version from `/etc/os-release`.
 
-**On a board already set up**, in a terminal (it asks for your password; open a new terminal afterwards):
+**On a board set up from 5.5 to 9.0**, in a terminal (`sudo` asks for your password, which does not show as you type
+it; open a new terminal afterwards):
 
 ```
 sudo sed -i '/- 5 \. 0 -/d' /usr/share/pi-desktop/fastfetch/plaid.ans
@@ -1038,15 +1060,15 @@ sudo sed -i 's/"height": 21,/"height": 20,/' /etc/fastfetch/config.jsonc
 sudo sed -i 's/              PLAID PI/           PLAID PI PLUS/' /usr/share/pi-desktop/fastfetch/plaid.ans
 ```
 
-This line makes the BASE line say Ubuntu instead of Kubuntu:
+This line makes the BASE line say Ubuntu (KDE's terminal showed Kubuntu):
 
 ```
 sudo sed -i 's/"format": "{name} {version-id}/"format": "Ubuntu {version-id}/' /etc/fastfetch/config.jsonc
 ```
 
-Tested on an Orange Pi 5 Plus with the 8.5 image (2026-12-24); running them again changes nothing. The logo file is the
-same in every image from 6.0 to 9.0 (compared byte for byte), and each image's greeting settings have the two lines
-these commands change, once each.
+Tested on an Orange Pi 5 Plus with the 8.5 image (2026-12-24 and 2026-12-25; the BASE line in KDE's terminal and over
+SSH); running them again changes nothing. The logo file is the same in every image from 6.0 to 9.0 (compared byte for
+byte), and each image's greeting settings have the two lines these commands change, once each.
 
 ---
 
