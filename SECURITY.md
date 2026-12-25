@@ -112,7 +112,7 @@ builds installed on first click), and in yt-dlp and Deno (upstream builds, unmod
   the board can become root; there is no login over the network with it. Type a password, or run `passwd` afterwards
   ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)).
 - **No firewall is switched on.** The Orange Pi 5 Plus images (6.5 on) include `ufw`, switched off, and Plasma's
-  settings page for it; the 5B image has no `ufw`. rpcbind (port 111) is off by default; it starts on demand when you mount
+  settings page for it, and so does Plaid Pi 9.0 for the Orange Pi 5B and 5 (KDE); the 5B's 6.0 image (GNOME) had no `ufw`. rpcbind (port 111) is off by default; it starts on demand when you mount
   an NFSv3 share.
 - ***Play with mpv*** (9.0): the helper takes messages from Plaid Pi's extension only (the browser checks the
   extension's ID against the host's registration), reads one message of at most 64 KiB and accepts only an address
