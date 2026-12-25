@@ -84,12 +84,13 @@ zstd -dc Plaid-Pi-9.0-orangepi5b.img.zst | sudo dd of=/dev/mmcblk0 bs=4M status=
 sync
 ```
 
-This writes bootloader, kernel and root filesystem exactly as released; the first boot on the eMMC runs the
-setup wizard again. The `flash-emmc.sh` script published with each release does the same with guard rails:
-put it in the folder with the image and its `.sha256` file and run `sudo bash flash-emmc.sh`. It refuses the
-device you are running from, checks the image's SHA-256 first, asks for a typed confirmation and reads the eMMC
-back to verify the write. (The copy published with 4.0 also asked for a second checksum file that was never
-uploaded; use the copy from 5.0 or later.)
+This writes bootloader, kernel and root filesystem exactly as released; the first boot on the eMMC runs the setup
+wizard again. The `flash-emmc.sh` script published with each release does the same with guard rails: put it in the
+folder with the image and its `.sha256` file and run `sudo bash flash-emmc.sh`. Keep only the image you mean to write
+in that folder: the script takes the first `Plaid-Pi-*.img.zst` it finds and shows its name before it asks. It refuses
+the device you are running from, checks the image's SHA-256 first, asks for a typed confirmation and reads the eMMC
+back to verify the write. (The copy published with 4.0 also asked for a second checksum file that was never uploaded;
+use the copy from 5.0 or later.)
 
 **From a PC instead:** put the board in **maskrom mode** (hold MASKROM while applying power, USB-C to the
 PC) and write the image with Rockchip's `rkdeveloptool` or the RKDevTool GUI. Use this when the board won't

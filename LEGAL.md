@@ -159,7 +159,8 @@ Corrected in December 2026. Until then:
   recipe does not have.
 - The firmware row said "Each file under its vendor's redistribution terms" and that Armbian's firmware package ships
   no licence texts. From 5.0 on it ships some, and none for the files the row names. The row also named a Mali
-  firmware file as in use on the 5B; the 5B's kernel driver for the Mali GPU has its firmware built in.
+  firmware file as in use on the 5B; on the 5B's GNOME images the kernel driver for the Mali GPU has its firmware
+  built in.
 - The boot-binaries row pointed at rockchip-linux/rkbin for the terms of both pairs of boot blobs. Armbian's pair
   comes with a different Rockchip licence text.
 - The recipe's `inputs-7.0` and `inputs-7.5` releases carried an older Rockchip licence text, the one Armbian's rkbin

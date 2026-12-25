@@ -23,12 +23,13 @@ clips played by mpv or by hls.js 1.7.5 in a kiosk window with a fresh profile. T
 counts are the players' own. KNOWN-ISSUES HW-3 lists what was and was not tested on a 5B.
 
 ### Since 6.0, for the Orange Pi 5B and 5
-- **KDE Plasma on the Panthor GPU driver, where 6.0 had GNOME on Arm's Mali driver.** The Plaid look on Plasma, Dolphin
-  with the Network Drive and disc menus, SDDM as the login screen, Plasma's own power management in place of the
-  GNOME image's screensaver. KDE picked 4K at 120 Hz by itself on the test monitor; the screen switched off and on 40
-  times through KDE and came back at 4K 120 Hz every time, with KWin's memory flat after the first 20 (the test
-  image). The test image had the desktop up 14.7 s into its second start; the GNOME test build's check read 20.0 s
-  (which start that was is not on record; systemd's count, the kernel's own 5 s not included).
+- **KDE Plasma on the Panthor GPU driver, where 6.0 had GNOME on Arm's Mali driver.** The Plaid look on Plasma,
+  Dolphin with the Network Drive and disc menus, SDDM as the login screen, Plasma's own power management in place of
+  the GNOME image's screensaver. KDE picked 4K at 120 Hz by itself on the test monitor; the screen switched off and on
+  40 times through KDE at 4K 120 Hz: the mode read back over SSH was right every time (not watched), and KWin's memory
+  was flat over the second 20 (the test image). The test image had the desktop up 14.7 s into its second start; the
+  GNOME test build's check read 20.0 s (which start that was is not on record; systemd's count, the kernel's own 5 s
+  not included).
 - **mpv plays 4K60 and HDR video without dropping frames (VID-6, VID-9).** The KDE edition's mpv script plays 4K and
   HDR video above 30 fps through KDE's video path. On the test image mpv dropped none of about 3,600 frames of 10-bit
   HDR10 HEVC, VP9 and AV1 4K60 clips and 2 of a heavy 8-bit AV1 stretch; mpv's default renderer on the GNOME test
@@ -50,13 +51,16 @@ counts are the players' own. KNOWN-ISSUES HW-3 lists what was and was not tested
   machine ID of its own for each board; the firmware package pinned and trimmed; Chromium as a first-click install.
   Not for the 5B: the 5 Plus's boot firmware, fan table and eMMC pins, and kernel patches 0044 and 0045, which are in
   the kernel but concern the 5 Plus's Realtek network card (the 5B's port is the chip's own controller).
-- **Checked on the 5B's own hardware.** Wi-Fi (AP6275P): the radio switched off and on seven times, four through
-  NetworkManager and three with airplane mode, back within 2 s each time with 18 or 19 networks found and no restart
-  needed; joining a network was not tried. Bluetooth: pairing and music to a streamer over A2DP (SBC-XQ), without
-  stutter by the maintainer's ear; off and on, it came back by itself in 15 to 17 s. Pure Audio ran on a 5B for the
-  first time: 24-bit/96 kHz and 24-bit/192 kHz to a USB-to-optical adapter, BIT-PERFECT on the phone page, from
-  memory, with no missed-packet or underrun line in the kernel log (the test image, and 24-bit/192 kHz again on the
-  release image). The maintainer played a video from Chrome with *Play with mpv* (the test image).
+- **Checked on the 5B's own hardware.** Wi-Fi (AP6275P): on the release image it joined a network that offers WPA2 and
+  WPA3, with WPA3 on 5 GHz, at a link rate of about 1 Gbit/s and with no packet loss to the router; switched off and
+  on twice, it rejoined within 5 s each time. On the test image the radio switched off and on seven times, four
+  through NetworkManager and three with airplane mode, back within 2 s each time with 18 or 19 networks found and no
+  restart needed (no network was joined on that image). Bluetooth: pairing and music to a streamer over A2DP (SBC-XQ),
+  without stutter by the maintainer's ear; off and on, it came back by itself in 15 to 17 s. Pure Audio ran on a 5B
+  for the first time: 24-bit/96 kHz and 24-bit/192 kHz to a USB-to-optical adapter; the phone page showed BIT-PERFECT,
+  from memory, with no missed-packet or underrun line in the kernel log (the test image, and 24-bit/192 kHz again on
+  the release image). The maintainer played one video from Chrome with *Play with mpv* (the test image); a page with
+  an hls.js player was not tried.
 
 ### New in this image (not in the 5 Plus's 9.0)
 - **Pure Audio gives cores 6 and 7 their speed tuning back (AUD-5,
@@ -76,14 +80,17 @@ counts are the players' own. KNOWN-ISSUES HW-3 lists what was and was not tested
 - **Chrome and Chromium drop frames of 10-bit HDR 4K60 video on KDE (VID-13).** Chromium 156 dropped 5.1 %, 12.6 % and
   14.6 % of 10-bit HDR10 HEVC, VP9 and AV1 4K60 clips with the screen at 60 Hz (6.6 %, 15.0 % and 18.6 % at 120 Hz),
   against 0.3 to 0.9 % on the GNOME test build (7.0 % in one of two AV1 rounds); Chrome 159 the same within a point.
-  8-bit 4K60 video came out about the same on both, and a 24 fps HDR film dropped nothing. Play such a video in mpv
-  instead: *Play link with mpv* in the right-click menu. The 5 Plus's 9.0 was not measured with this test.
+  8-bit 4K60 video came out about the same on both, and a 24 fps HDR film dropped nothing. mpv plays such video
+  without the drops: *Play link with mpv* on a link to it, or `mpv` with the stream's address (how the test ran). The
+  maintainer tried *Play with mpv* from Chrome on one video; a page with an hls.js player was not tried. The 5 Plus's
+  9.0 was not measured with this test.
 - **Firefox still drops most frames of heavy 4K60 AV1 (VID-11).** A heavy 8-bit AV1 4K60 stretch: 69 % on the test
   image, 72 and 73 % on the GNOME test build. A 10-bit HDR10 AV1 4K60 clip: 99.7 % on both, a frozen picture by the
   page's counters on the GNOME build.
 - **HDR output was not tried.** KDE's HDR setting is off on the image, so HDR video is shown tone-mapped to SDR.
-- **Not tested on a 5B with this image (HW-3):** the original Orange Pi 5, installing to the eMMC, DisplayPort,
-  joining a Wi-Fi network, Cinemosk and discs.
+- **Not tested on a 5B with this image (HW-3):** the original Orange Pi 5, installing this image to the eMMC, the
+  DisplayPort output, sound over HDMI and the headphone jack, Netflix and Prime Video, Cinemosk and discs, and HDR
+  output (above).
 - **YouTube in mpv needs Deno**, which is not in the image: Pro Updates offers it, ticked, the first time its window
   opens.
 - As in the 5 Plus's 9.0: what the mpv script costs (VID-6); Cinemosk's *Open a film* plays a copied DVD folder

@@ -5,7 +5,7 @@ This file exists on purpose. We'd rather tell you what's rough than let you find
 
 Current as of **Plaid Pi Plus 9.0** (the Orange Pi 5 Plus KDE image, 2026-12-24:
 176 of 177 first-boot checks on the very first boot, the desktop 0.2 s past the check's 30 s limit while the card was
-resized; 177 of 177 after a restart) and **Plaid Pi 9.0 for the Orange Pi 5B and 5** (the 5B's KDE image, 2026-12-25:
+resized; 177 of 177 after a restart) and **Plaid Pi 9.0 for the Orange Pi 5B and 5** (the 5B's KDE image, [[REL_DATE]]:
 180 of 181 first-boot checks on the very first boot, the desktop past the check's 30 s limit while the card was
 resized; [HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested) has what was and was not tested),
 with the findings of **Plaid Pi 6.0** (the last Orange Pi 5B GNOME image, 2026-10-26: 152 of 152; withdrawn) and of
@@ -22,9 +22,10 @@ and 5 is called the 5B's 9.0 image.
 Each entry applies to 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5 and 9.0 unless its status line says otherwise;
 GNOME-only entries (the dock, GDM, Settings, the screensaver service) do not apply to the 6.5, 7.0, 7.5, 8.0, 8.5 and
 9.0 KDE images. The 5B's 9.0 image is a KDE image on the Panthor driver too: GNOME-only entries and entries about
-Arm's Mali driver (VID-7, DSP-3, PWR-2 and DSK-1 among them) describe the 5B's images up to 6.0. Entries about the
-KDE images were found on the 5 Plus; expect them on the 5B's 9.0 image as well, unless they are about the 5 Plus's
-own hardware. Few were checked again on a 5B: [HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)
+Arm's Mali driver (VID-7, DSP-3 and DSK-1 among them) describe the 5B's images up to 6.0. Entries about the
+KDE images were found on the 5 Plus (VID-13: on the 5B); expect them on the 5B's 9.0 image as well, unless they are
+about the 5 Plus's own hardware. Few were checked again on a 5B:
+[HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)
 says which. Problems that 9.0 fixes are listed under [Fixed in 9.0](#fixed-in-90), those that 8.5 fixes under
 [Fixed in 8.5](#fixed-in-85), those that 8.0 fixes under
 [Fixed in 8.0](#fixed-in-80), those that 7.5 fixes under
@@ -579,10 +580,11 @@ Every run decoded on the video engine. In the 10-bit runs on KDE the GPU sat nea
 average), so the likely cost is the browser's own drawing of HDR video on Mesa's Panfrost driver; that was not taken
 apart. The 120 Hz screen explains only a little of it. The maintainer watched the runs; the counts are the browsers'.
 
-**Workaround:** play such a video in mpv: right-click it and choose *Play link with mpv* or *Play page with mpv*. On
-the same test image mpv, as the image ships it, dropped none of about 3,600 frames of each 10-bit clip
-([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). The maintainer played a video from Chrome with *Play with
-mpv* on that image (2026-12-25).
+**Workaround:** mpv plays such video without the drops: *Play link with mpv* on a link to it, or `mpv` with the
+stream's address (how the test ran). On the same test image mpv, as the image ships it, dropped none of about 3,600
+frames of each 10-bit clip
+([VID-6](#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). The maintainer tried *Play with mpv* from Chrome on
+one video on that image (2026-12-25); a page with an hls.js player was not tried.
 
 ---
 
@@ -1271,9 +1273,11 @@ on 6.0 keeps GNOME. Most of what it contains was tested on the 5 Plus, in the re
 
 - 180 of 180 checks of the image file; 180 of 181 first-boot checks on the very first boot (the desktop was up 46.6 s
   into the start, past the check's 30 s limit, while the card was resized; no second start was timed on this image).
-- Pure Audio from NFS shares to a USB-to-optical adapter at 24-bit/192 kHz: BIT-PERFECT on the phone page, played from
-  memory, no missed-packet or underrun line in the kernel log, and the CPU tuning back afterwards
+- Pure Audio from NFS shares to a USB-to-optical adapter at 24-bit/192 kHz: the phone page showed BIT-PERFECT, played
+  from memory, no missed-packet or underrun line in the kernel log, and the CPU tuning back afterwards
   ([AUD-5](#aud-5-after-pure-audio-cpu-cores-6-and-7-lose-their-speed-tuning-until-a-restart-70-to-90-on-the-5-plus)).
+- Wi-Fi (the onboard AP6275P) joined a network that offers WPA2 and WPA3, with WPA3 on 5 GHz: a link rate of about
+  1 Gbit/s and no packet loss to the router. Switched off and on twice, it rejoined within 5 s each time.
 
 **Checked on the test image** (built earlier the same day from the same recipe, except for Pure Audio's `tune` script:
 AUD-5's fix):
@@ -1284,16 +1288,16 @@ AUD-5's fix):
   the maintainer watched those runs.
 - The desktop up 14.7 s into its second start (systemd's count; the kernel's own 5 s is not included), and 4K at
   120 Hz picked by KDE itself on the HDMI 2.1 test monitor.
-- The screen switched off and on through KDE 40 times at 4K 120 Hz: the picture came back at 4K 120 Hz every time,
-  and KWin's memory grew by 3.1 MB over the first 20 and by 4 kB over the next 20.
+- The screen switched off and on through KDE 40 times at 4K 120 Hz: the mode read back over SSH was right every time
+  (not watched), and KWin's memory grew by 3.1 MB over the first 20 and by 4 kB over the next 20.
 - Wi-Fi (the onboard AP6275P): the radio switched off and on four times through NetworkManager and three times with
   airplane mode (rfkill); each time it was back within 2 s and found 18 or 19 networks on 2.4 and 5 GHz, with no
-  restart needed.
+  restart needed. No network was joined on this image.
 - Bluetooth: a scan, pairing with a streamer from the desktop, and music to it over A2DP with the SBC-XQ codec,
   without stutter by the maintainer's ear (Ethernet connected, Wi-Fi off). Switched off and on, Bluetooth came back
   by itself in 15 to 17 s.
-- Pure Audio's first run on a 5B: 24-bit/96 kHz and 24-bit/192 kHz files, BIT-PERFECT on the page, track changes
-  without trouble by ear, and back to the desktop with the page's Desktop button.
+- Pure Audio's first run on a 5B: 24-bit/96 kHz and 24-bit/192 kHz files, the phone page showed BIT-PERFECT, track
+  changes without trouble by ear, and back to the desktop with the page's Desktop button.
 - The first-click installs: Chrome, Chromium, Firefox, LibreOffice, VSCodium, Thunderbird, GIMP, Inkscape and the
   disc-support packages installed. The three browsers were then used in the tests; the others were not opened in a test.
 - *Play with mpv* from Chrome's right-click menu (the maintainer, one video).
@@ -1303,7 +1307,6 @@ AUD-5's fix):
 - The original Orange Pi 5 ([HW-1](#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us)).
 - Installing this image to the 5B's eMMC. [EMMC-INSTALL.md](EMMC-INSTALL.md) was written with the 5B's earlier images.
 - The DisplayPort output over USB-C.
-- Joining a Wi-Fi network, WPA3 included: only the radio switch and the scan were checked.
 - Cinemosk, DVDs and Blu-rays.
 - HDR output. KDE's HDR setting is off on the image, so HDR video is shown tone-mapped to SDR.
 - Spectacle on PrtScn, new in this image: the package and its shortcut are there (image and first-boot checks); the

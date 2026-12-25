@@ -68,20 +68,25 @@ for one Pure Audio script (the fix in [AUD-5](KNOWN-ISSUES.md#aud-5-after-pure-a
   ([VID-6](KNOWN-ISSUES.md#vid-6-10-bit-4k60-in-mpv-leaves-little-gpu-headroom)). Firefox 162 dropped 57 % of 10-bit VP9 on
   GNOME and 4.9 % on KDE. The KDE image had the desktop up 14.7 s into its second start (the GNOME build's check
   read 20.0 s; systemd's count, the kernel's own 5 s not included). What got worse: Chromium 156 and Chrome 159 drop 5 to
-  15 % of the frames of 10-bit HDR 4K60 video on KDE with the screen at 60 Hz (7 to 19 % at 120 Hz), about 1 % on
-  GNOME; *Play with mpv* plays such a video in mpv instead
+  15 % of the frames of 10-bit HDR 4K60 video on KDE with the screen at 60 Hz, 7 to 19 % at 120 Hz (KDE's own pick on
+  a 120 Hz screen), against 0.3 to 1.1 % on the GNOME build (about 7 % in one of its two AV1 rounds). mpv plays such
+  video without the drops: *Play link with mpv* on a link to it, or `mpv` with the stream's address
   ([VID-13](KNOWN-ISSUES.md#vid-13-chrome-and-chromium-drop-frames-of-10-bit-hdr-4k60-video-on-the-kde-image-90-measured-on-the-orange-pi-5b)).
   Firefox's 4K60 AV1 is as bad on KDE as on GNOME
   ([VID-11](KNOWN-ISSUES.md#vid-11-firefox-drops-frames-in-the-heaviest-4k60-av1-scenes-80)). KDE's HDR setting is off on the image, so HDR
-  video is shown tone-mapped to SDR; HDR output was not tried. Also checked on the 5B (2026-12-25): the Wi-Fi radio
-  switched off and on seven times with no restart needed, Bluetooth music to a streamer without stutter (by ear),
-  Pure Audio's first run on a 5B at 24-bit/192 kHz with the page showing BIT-PERFECT, 40 screen off-and-on cycles at
-  4K 120 Hz, and *Play with mpv* from Chrome. Not tried with this image: the Orange Pi 5, installing to the eMMC,
-  DisplayPort, joining a Wi-Fi network, Cinemosk and discs
+  video is shown tone-mapped to SDR; HDR output was not tried. Also checked on the 5B (2026-12-25): Wi-Fi joined a
+  WPA2/WPA3 network with WPA3 on 5 GHz (a link rate of about 1 Gbit/s, no packet loss to the router) and, switched
+  off and on twice, rejoined within 5 s each time (the release image); on the test image the Wi-Fi radio switched
+  off and on seven times with no restart needed; Bluetooth music to a streamer without stutter (by ear); Pure
+  Audio's first run on a 5B at 24-bit/192 kHz, the phone page showing BIT-PERFECT; the screen switched off and on 40
+  times at 4K 120 Hz, the mode read back over SSH right every time (not watched); and *Play with mpv* from Chrome,
+  on one video. Not tested on a 5B with this image: the Orange Pi 5, installing it to the eMMC, the DisplayPort
+  output, sound over HDMI and the headphone jack, Netflix and Prime Video, Cinemosk and discs, HDR output
   ([HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)).
-- **Pure Audio (new in 7.0): the 5 Plus as a quiet music player for a USB DAC that you run from a phone.** The Pure
-  Audio menu entry (or `pure-audio on`) closes the desktop, with no restart, and mpv plays your music straight to a
-  USB DAC: no PipeWire, no volume control on the board, no resampling when the DAC takes the file's rate, gapless,
+- **Pure Audio (new in 7.0 on the 5 Plus; on the 5B from its 9.0 image): the board as a quiet music player for a USB
+  DAC that you run from a phone.** The Pure Audio menu entry (or `pure-audio on`) closes the desktop, with no
+  restart, and mpv plays your music straight to a USB DAC: no PipeWire, no volume control on the board, no
+  resampling when the DAC takes the file's rate, gapless,
   from copies of the coming tracks in memory. You browse, queue and control it at `http://<board>:8930/` on a phone or
   tablet; the page shows BIT-PERFECT when nothing on the board changes the samples, or says what changed (it cannot
   see the USB link, the cable or the DAC itself). From 8.0 the queue is a playlist: save and load it, shuffle by track
@@ -103,7 +108,10 @@ for one Pure Audio script (the fix in [AUD-5](KNOWN-ISSUES.md#aud-5-after-pure-a
   [Pure-Audio-Guide-8.5.pdf](https://github.com/defcom5-rockchip/pi-desktop/releases/download/v8.5.0/Pure-Audio-Guide-8.5.pdf),
   and [KNOWN-ISSUES AUD-3](KNOWN-ISSUES.md#aud-3-pure-audio--what-to-know-70) has what to know (and
   [AUD-4](KNOWN-ISSUES.md#aud-4-pure-audio-stopped-once-with-the-usb-adapter-on-the-usb-c-port-85) the one time the
-  music stopped in 8.5's testing).
+  music stopped in 8.5's testing). On the 5B, from its 9.0 image: the first run on a 5B (2026-12-25) played
+  24-bit/192 kHz files to a USB-to-optical adapter; the phone page showed BIT-PERFECT, played from memory, and the
+  kernel log had no USB underrun line
+  ([HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)).
 - **The USB driver's recovery after a missed packet brought up to mainline (new in 7.0).** After a Missed Service Error
   followed by a ring underrun, the 6.1 xHCI driver skipped every queued isochronous transfer, so USB audio could lose packets
   with no ALSA xrun to show for it. Kernel patches 0030–0037 backport seven mainline fixes (6.11 to 6.15) and add one
@@ -169,8 +177,9 @@ for one Pure Audio script (the fix in [AUD-5](KNOWN-ISSUES.md#aud-5-after-pure-a
   On the 5 Plus, 4K at 120 Hz needs the first HDMI output (`kscreen-doctor -o` lists it as HDMI-A-1); if 3840×2160 at
   120 Hz is not offered, move the cable to the other HDMI output. The second output (HDMI-A-2) runs on a display channel
   that stops at 4K at 60 Hz, so there 120 Hz is offered only up to 2560×1440 (both outputs' limits checked on our board,
-  2026-12-03). On the 5B's 9.0 test image KDE picked 4K at 120 Hz by itself, and the screen came back at 4K 120 Hz
-  after each of 40 off-and-on cycles (2026-12-25).
+  2026-12-03). On the 5B's 9.0 test image KDE picked 4K at 120 Hz by itself, and the screen was switched off and on
+  40 times at 4K 120 Hz; the mode read back over SSH was right every time (not watched), and KWin's memory was flat
+  over the second 20 (2026-12-25).
 - **A flicker-free desktop and browser.** On the 6.0 image the GPU's proprietary user-space driver instead of Mesa
   panfork, on the 6.5, 7.0, 7.5, 8.0, 8.5 and 9.0 images Mesa's open Panfrost driver on the kernel's Panthor driver, and AFBC
   scanout rejected in the kernel (patch 0001) on all of them. The Chromium typing and thumbnail flicker of 2.0.x is
@@ -322,8 +331,9 @@ we'd rather tell you what's rough than let you find out. Suspend is disabled. 10
 Chromium, Chrome and mpv, and in Firefox (on the GNOME image through our launcher library; VID-5, VID-7); AV1 in Chromium
 can show a rare stale frame mid-stream; on 7.5, in the most demanding 4K60 AV1 scenes, Chrome and Chromium can flicker
 in the lower part of the picture ([VID-10](KNOWN-ISSUES.md#vid-10-chrome-and-chromium-flicker-in-the-lower-picture-in-demanding-4k60-av1-scenes-75), fixed in 8.0; Firefox is not affected).
-On the 5B's 9.0 image Chrome and Chromium drop 5 to 19 % of the frames of 10-bit HDR 4K60 video
-([VID-13](KNOWN-ISSUES.md#vid-13-chrome-and-chromium-drop-frames-of-10-bit-hdr-4k60-video-on-the-kde-image-90-measured-on-the-orange-pi-5b); the 5 Plus was not
+On the 5B's 9.0 image Chrome and Chromium drop 5 to 15 % of the frames of 10-bit HDR 4K60 video with the screen at
+60 Hz, 7 to 19 % at 120 Hz (KDE's own pick on a 120 Hz screen;
+[VID-13](KNOWN-ISSUES.md#vid-13-chrome-and-chromium-drop-frames-of-10-bit-hdr-4k60-video-on-the-kde-image-90-measured-on-the-orange-pi-5b); the 5 Plus was not
 measured), and Firefox drops frames in heavy 4K60 AV1 scenes on both boards, most of them in the 5B's test
 ([VID-11](KNOWN-ISSUES.md#vid-11-firefox-drops-frames-in-the-heaviest-4k60-av1-scenes-80)).
 With GNOME's HDR switch on, HDR on the maintainer's monitor stays pale, and that is the monitor
