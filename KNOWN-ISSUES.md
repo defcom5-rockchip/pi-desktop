@@ -5,7 +5,7 @@ This file exists on purpose. We'd rather tell you what's rough than let you find
 
 Current as of **Plaid Pi Plus 9.0** (the Orange Pi 5 Plus KDE image, 2026-12-24:
 176 of 177 first-boot checks on the very first boot, the desktop 0.2 s past the check's 30 s limit while the card was
-resized; 177 of 177 after a restart) and **Plaid Pi 9.0 for the Orange Pi 5B and 5** (the 5B's KDE image, [[REL_DATE]]:
+resized; 177 of 177 after a restart) and **Plaid Pi 9.0 for the Orange Pi 5B and 5** (the 5B's KDE image, 2026-12-25:
 180 of 181 first-boot checks on the very first boot, the desktop past the check's 30 s limit while the card was
 resized; [HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested) has what was and was not tested),
 with the findings of **Plaid Pi 6.0** (the last Orange Pi 5B GNOME image, 2026-10-26: 152 of 152; withdrawn) and of
@@ -1264,7 +1264,7 @@ withdrawn). [HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-n
 
 ### HW-3: Orange Pi 5B and 5 on 9.0 — KDE Plasma; what was and was not tested
 
-**Status:** the 5B's image from 9.0 ([[REL_DATE]]), tested on one Orange Pi 5B on 2026-12-25 · **Severity:** informational
+**Status:** the 5B's image from 9.0 (2026-12-25), tested on one Orange Pi 5B on 2026-12-25 · **Severity:** informational
 
 Plaid Pi 9.0 for the Orange Pi 5B and 5 is the 5 Plus's 9.0 recipe built for the 5B: KDE Plasma 6.6 on Mesa's Panfrost
 driver and the kernel's Panthor driver, where the 5B's images up to 6.0 were GNOME on Arm's Mali driver. The kernel

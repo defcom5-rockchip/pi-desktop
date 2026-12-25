@@ -1,6 +1,6 @@
 # Changelog
 
-## 9.0 for the Orange Pi 5B and 5 — [[REL_DATE]]
+## 9.0 for the Orange Pi 5B and 5 — 2026-12-25
 
 The Orange Pi 5B and 5 edition, **Plaid Pi 9.0**: the 5 Plus's 9.0 (the next entry) built for the 5B. The 5B's image
 moves from GNOME 50 on Arm's Mali driver (6.0, 2026-10-26, withdrawn) to KDE Plasma 6.6 on Mesa's open Panfrost

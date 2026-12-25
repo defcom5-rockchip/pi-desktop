@@ -1,7 +1,7 @@
 # Plaid Pi (formerly Pi-Desktop)
 ### The Orange Pi 5, 5B and 5 Plus, as a desktop computer.
 
-**Plaid Pi Plus 9.0** (Orange Pi 5 Plus) · **Plaid Pi 9.0** (Orange Pi 5B and 5; KDE Plasma, [[REL_DATE]]) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
+**Plaid Pi Plus 9.0** (Orange Pi 5 Plus) · **Plaid Pi 9.0** (Orange Pi 5B and 5; KDE Plasma, 2026-12-25) · [Download](#download) · [Every feature on one page](https://defcom5-rockchip.github.io/pi-desktop/features.html) · [Known issues](KNOWN-ISSUES.md) · [Changelog](CHANGELOG.md) ·
 [Privacy](PRIVACY.md) · [Legal](LEGAL.md) · [Security](SECURITY.md) · [Website](https://defcom5-rockchip.github.io/pi-desktop/)
 
 > The 2.0.x line on `ubuntu-rockchip` was retired at v2.0.2 (2026-09-23); 4.0 was its successor on a new base; 5.0
@@ -12,7 +12,7 @@
 > both root-password prompts are left empty and gave Pure Audio playlists, 8.5 (2026-12-16) kept Chrome 160 on the
 > video engine and stopped the 5 Plus's wired network from stalling, and 9.0 (2026-12-24) lets mpv keep
 > up with 4K and HDR video on the 5 Plus, adds *Play with mpv* to Chrome and Chromium and gives every board written
-> from it its own machine ID. Plaid Pi 9.0 for the Orange Pi 5B and 5 ([[REL_DATE]]) is that 9.0 built for the 5B, which
+> from it its own machine ID. Plaid Pi 9.0 for the Orange Pi 5B and 5 (2026-12-25) is that 9.0 built for the 5B, which
 > moves the 5B's image from GNOME to KDE Plasma — see the [CHANGELOG](CHANGELOG.md).
 
 Two desktop images built from Ubuntu 26.04 packages with the Armbian build framework, on Armbian's Rockchip vendor
@@ -56,7 +56,7 @@ second count). Most of its board tests ran earlier the same day on a test image 
 for one Pure Audio script (the fix in [AUD-5](KNOWN-ISSUES.md#aud-5-after-pure-audio-cpu-cores-6-and-7-lose-their-speed-tuning-until-a-restart-70-to-90-on-the-5-plus)); the first item below and
 [KNOWN-ISSUES HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested) say what was checked on which, and what was not.
 
-- **The Orange Pi 5B and 5 move to KDE Plasma (Plaid Pi 9.0 for those boards, [[REL_DATE]]).** The 5B's image is now the
+- **The Orange Pi 5B and 5 move to KDE Plasma (Plaid Pi 9.0 for those boards, 2026-12-25).** The 5B's image is now the
   5 Plus's 9.0 built for the 5B: KDE Plasma 6.6 on Mesa's open Panfrost driver and the kernel's Panthor driver, the
   same kernel, video driver 7.5.0, the mpv script, *Play with mpv*, Pro Updates 2.0.0, Pure Audio and Cinemosk. Up to
   6.0 it was GNOME on Arm's Mali driver. It is a new image: writing it erases the card, there is no upgrade in place,
