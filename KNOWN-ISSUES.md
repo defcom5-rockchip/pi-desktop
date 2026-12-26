@@ -283,6 +283,14 @@ at its top clock at 93 to 100 % load. That build dropped far more than 6.0 did o
 to 8 of about 1,200 frames; AV1 was already poor on 6.0: VID-9). The two were not compared like for like (6.0: files,
 20 s, the screen at 120 Hz, driver 3.5.0, mpv 0.41), and why they differ is not known.
 
+The script's output was also run on the GNOME build, set by hand (`--vo=dmabuf-wayland --vd-queue-enable=yes`), in
+unattended runs. On the three 10-bit HDR clips and the 24 fps HDR film it dropped 0 frames (counted, not watched: whether the 10-bit
+picture was right on the Mali driver was not seen, VID-7), with mpv's processes at 34 to 62 % of one core. On the three 8-bit streams (the 1080p60 ladder, 4K60 H.264 and the heavy AV1 stretch) the desktop
+refused mpv's pictures (mpv's log: "failed to import supplied dmabufs: Arguments are inconsistent") and mpv stopped
+answering, so no frames were counted; nobody was at the screen. That output therefore could not be the default on the
+GNOME build as it was; why GNOME refused the 8-bit pictures was not looked into. Under KDE, on Mesa's driver, the same output plays
+8-bit and 10-bit video (the table).
+
 ---
 
 ### VID-7: Zero-copy 10-bit video draws near-black on the Mali driver

@@ -36,7 +36,8 @@ on a 5B.
   HDR10 HEVC, VP9 and AV1 4K60 clips and 2 of a heavy 8-bit AV1 stretch; mpv's default renderer on the GNOME test
   build dropped 29.5 %, 31.9 %, 33.9 % and 17 % of them. For HDR video the gain is the script's path through KDE, not
   the GPU driver: with mpv's own renderer chosen (`--vo=gpu-next`) the test image dropped 38 to 43 % of the 10-bit
-  clips (of the heavy 8-bit AV1 stretch it dropped fewer than the GNOME test build: VID-6). What the script costs is
+  clips (of the heavy 8-bit AV1 stretch it dropped fewer than the GNOME test build: VID-6). The script's output (`--vo=dmabuf-wayland`), set by hand on the GNOME test build, also dropped none of the 10-bit
+  frames (counted, not watched), but GNOME refused its 8-bit pictures, so it could not be the default there (VID-6). What the script costs is
   in VID-6: KDE draws those videos, and with its HDR setting off, as on the image, it shows HDR video tone-mapped to
   SDR. HDR output was not tried.
 - **Firefox plays 10-bit VP9 at 4K60.** Firefox 162 dropped 58 and 57 % of a 10-bit HDR10 VP9 4K60 clip on the GNOME
