@@ -81,7 +81,8 @@ for one Pure Audio script (the fix in [AUD-5](KNOWN-ISSUES.md#aud-5-after-pure-a
   off and on seven times with no restart needed; Bluetooth music to a streamer without stutter (by ear); Pure
   Audio's first run on a 5B at 24-bit/192 kHz, the phone page showing BIT-PERFECT; the screen switched off and on 40
   times at 4K 120 Hz, the mode read back over SSH right every time (not watched); and *Play with mpv* from Chrome,
-  on one video. Not tested on a 5B with this image: the Orange Pi 5, installing it to the eMMC, the DisplayPort
+  on one video. Installed to the 5B's eMMC once after the release (2026-12-26, with `flash-emmc.sh`; the maintainer
+  reported the board up from it). Not tested on a 5B with this image: the Orange Pi 5, the DisplayPort
   output, sound over HDMI and the headphone jack, Netflix and Prime Video, Cinemosk and discs, HDR output
   ([HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)).
 - **Pure Audio (new in 7.0 on the 5 Plus; on the 5B from its 9.0 image): the board as a quiet music player for a USB
@@ -367,7 +368,7 @@ screen already shows a `root@` prompt, type `exit` first) and it starts again; n
 question ([SYS-6](KNOWN-ISSUES.md#sys-6-the-first-boot-accepts-an-empty-password)). Step by step on the [download
 page](https://defcom5-rockchip.github.io/pi-desktop/download.html).
 
-**Installing to eMMC? Read [EMMC-INSTALL.md](EMMC-INSTALL.md) first** (written for the 5B's onboard eMMC with the images up to 6.0; not yet tried with the 5B's 9.0 image; untested on the 5 Plus). Copying a root filesystem onto eMMC does
+**Installing to eMMC? Read [EMMC-INSTALL.md](EMMC-INSTALL.md) first** (written for the 5B's onboard eMMC with the images up to 6.0; its `flash-emmc.sh` route was run once with the 5B's 9.0 image, on 2026-12-26: [HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested); untested on the 5 Plus). Copying a root filesystem onto eMMC does
 *not* install a bootloader — the guide covers the correct install, wiping a factory-Android eMMC, and maskrom
 recovery.
 

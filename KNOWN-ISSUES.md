@@ -1272,7 +1272,7 @@ withdrawn). [HW-3](#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-n
 
 ### HW-3: Orange Pi 5B and 5 on 9.0 — KDE Plasma; what was and was not tested
 
-**Status:** the 5B's image from 9.0 (2026-12-25), tested on one Orange Pi 5B on 2026-12-25 · **Severity:** informational
+**Status:** the 5B's image from 9.0 (2026-12-25), tested on one Orange Pi 5B on 2026-12-25 (eMMC install: 2026-12-26) · **Severity:** informational
 
 Plaid Pi 9.0 for the Orange Pi 5B and 5 is the 5 Plus's 9.0 recipe built for the 5B: KDE Plasma 6.6 on Mesa's Panfrost
 driver and the kernel's Panthor driver, where the 5B's images up to 6.0 were GNOME on Arm's Mali driver. The kernel
@@ -1288,6 +1288,15 @@ on 6.0 keeps GNOME. Most of what it contains was tested on the 5 Plus, in the re
   ([AUD-5](#aud-5-after-pure-audio-cpu-cores-6-and-7-lose-their-speed-tuning-until-a-restart-70-to-90-on-the-5-plus)).
 - Wi-Fi (the onboard AP6275P) joined a network that offers WPA2 and WPA3, with WPA3 on 5 GHz: a link rate of about
   1 Gbit/s and no packet loss to the router. Switched off and on twice, it rejoined within 5 s each time.
+- Installing to the 5B's eMMC (2026-12-26, the maintainer, once): from this image running on a microSD card, with the
+  release's `flash-emmc.sh` after `sudo apt install zstd` (the image has no `zstd`). The maintainer reported that the
+  script ended with its OK line (the eMMC read back equal to the image) and that the board, with the card removed, is
+  up from the eMMC; the script's output was not kept and the root device was not read back. During the first start
+  from the eMMC the screen was at a text `login:` prompt; whether the setup had started and stopped before that was
+  not noted. The README's step for that case was given (log in as `root`, password 1234 or the root password already
+  typed); what the setup showed then was not recorded. No first-boot check was run on that install, and the plain
+  `dd` line, Armbian's installer, the wipe (Method B) and the maskrom route were not tried
+  ([EMMC-INSTALL.md](EMMC-INSTALL.md)).
 
 **Checked on the test image** (built earlier the same day from the same recipe, except for Pure Audio's `tune` script:
 AUD-5's fix):
@@ -1315,7 +1324,6 @@ AUD-5's fix):
 **Not tested on a 5B with this image:**
 
 - The original Orange Pi 5 ([HW-1](#hw-1-orange-pi-5-the-original-not-the-b--supported-runs-the-5b-image-untested-by-us)).
-- Installing this image to the 5B's eMMC. [EMMC-INSTALL.md](EMMC-INSTALL.md) was written with the 5B's earlier images.
 - The DisplayPort output over USB-C.
 - Cinemosk, DVDs and Blu-rays.
 - HDR output. KDE's HDR setting is off on the image, so HDR video is shown tone-mapped to SDR.

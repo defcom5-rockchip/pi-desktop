@@ -1,9 +1,12 @@
 # Installing to eMMC on the Orange Pi 5B — and cleaning it first
 
 > **Orange Pi 5B from Plaid Pi 9.0:** the image is `Plaid-Pi-9.0-orangepi5b.img.zst` (KDE Plasma; 6.0's GNOME image was
-> withdrawn). This guide and `flash-emmc.sh` were written with the 5B's images up to 6.0. Installing the 9.0 image to the
-> eMMC has not been tried yet ([KNOWN-ISSUES HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)):
-> nothing in the steps is about the desktop, but treat them as untested with 9.0.
+> withdrawn). This guide and `flash-emmc.sh` were written with the 5B's images up to 6.0. Route A2 with `flash-emmc.sh`
+> was run once with the 9.0 image (2026-12-26, from 9.0 on a microSD card): the maintainer reported that the script
+> ended with its OK line and that the board, with the card removed, is up from the eMMC
+> ([KNOWN-ISSUES HW-3](KNOWN-ISSUES.md#hw-3-orange-pi-5b-and-5-on-90--kde-plasma-what-was-and-was-not-tested)).
+> Nothing else in this guide was run with 9.0: not the plain `dd` line of A2, route A1 (Armbian's installer), Method B
+> or the maskrom route.
 
 > **Orange Pi 5 Plus (Plaid Pi Plus 6.5 to 9.0):** this guide and `flash-emmc.sh` were written for the 5B's onboard eMMC and
 > have not been run on a 5 Plus. The test board boots from microSD; its eMMC module is found (HS400 Enhanced Strobe, 233 GiB)
@@ -34,12 +37,14 @@ The loader sits in the first megabytes of the device, before the partitions. Rea
 (replace `mmcblk0` with the eMMC if yours is numbered differently; see the `lsblk` step below):
 
 ```sh
-sudo head -c 16M /dev/mmcblk0 | strings -n 10 | grep -m1 'U-Boot SPL'
+sudo head -c 16M /dev/mmcblk0 | strings -n 10 | grep -m1 'U-Boot SPL 20'
 ```
 
 A Plaid Pi (4.0 or later) loader reports Armbian's build, which looks like
 `U-Boot SPL 2017.09_armbian-2017.09-S39cd-…-Bxxxx (a 2026 date - …)`. The "2017.09" is what Rockchip's
-U-Boot fork calls itself; the date and the `armbian` tag are what matter. An Android or Rockchip vendor
+U-Boot fork calls itself; the date and the `armbian` tag are what matter. (The pattern ends in `20`, the start of
+the version number: the loader also holds the plain text `U-Boot SPL board init`, which the shorter pattern
+`U-Boot SPL` prints instead; both were run against the 5B's 9.0 image file.) An Android or Rockchip vendor
 string, a much older date, or nothing at all means you are booting a foreign loader — use **Method A**.
 
 The package that owns the loader on a Plaid Pi system is `linux-u-boot-orangepi5b-vendor`; it is held,
@@ -80,17 +85,22 @@ occasion. It can be removed again afterwards.)
 ### A2 — the exact release image (a clean copy, nothing carried over)
 
 ```sh
+sudo apt update && sudo apt install zstd   # needs the network; the 6.0 and 9.0 images have no zstd, and flash-emmc.sh needs it too
 zstd -dc Plaid-Pi-9.0-orangepi5b.img.zst | sudo dd of=/dev/mmcblk0 bs=4M status=progress conv=fsync
 sync
 ```
 
 This writes bootloader, kernel and root filesystem exactly as released; the first boot on the eMMC runs the setup
-wizard again. The `flash-emmc.sh` script published with each release does the same with guard rails: put it in the
+wizard again. The `flash-emmc.sh` script published with each release does the same write with guard rails: put it in the
 folder with the image and its `.sha256` file and run `sudo bash flash-emmc.sh`. Keep only the image you mean to write
 in that folder: the script takes the first `Plaid-Pi-*.img.zst` it finds and shows its name before it asks. It refuses
 the device you are running from, checks the image's SHA-256 first, asks for a typed confirmation and reads the eMMC
 back to verify the write. (The copy published with 4.0 also asked for a second checksum file that was never uploaded;
 use the copy from 5.0 or later.)
+
+After either way of writing: shut down, **remove the microSD card**, power on. With the card left in, the board starts
+from the card again (see the trap above). A card written from the same image file also carries the same filesystem ID
+(UUID) as the eMMC; starting the board with that card in afterwards was not tried.
 
 **From a PC instead:** put the board in **maskrom mode** (hold MASKROM while applying power, USB-C to the
 PC) and write the image with Rockchip's `rkdeveloptool` or the RKDevTool GUI. Use this when the board won't
@@ -151,7 +161,10 @@ Boards recovered this way come back fully. Keep this section in mind *before* yo
 ## After installing
 
 - **The first boot takes longer** — the filesystem expands to fill the eMMC — and with route A2 the
-  setup wizard runs again (user, password, computer name).
+  setup wizard runs again (user, password, computer name). If the screen stops at a text `login:` prompt (seen once
+  on the test board with 9.0; whether the setup had started before that is not known), log in as `root` (password
+  1234, or the root password you typed if the setup had already asked for it) and the setup starts again, as in the
+  README's first-boot steps.
 - Verify the loader with the **"Which loader am I actually running?"** command above. If it still reports
   something foreign, the loader sectors weren't written — repeat with **Method B**, then **A**.
 - Keep a microSD with a known-good image around. It is the fastest way to rescue or re-flash an eMMC.

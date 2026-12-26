@@ -92,9 +92,12 @@ on a 5B.
   image, 72 and 73 % on the GNOME test build. A 10-bit HDR10 AV1 4K60 clip: 99.7 % on both, a frozen picture by the
   page's counters on the GNOME build.
 - **HDR output was not tried.** KDE's HDR setting is off on the image, so HDR video is shown tone-mapped to SDR.
-- **Not tested on a 5B with this image (HW-3):** the original Orange Pi 5, installing this image to the eMMC, the
+- **Not tested on a 5B with this image (HW-3):** the original Orange Pi 5, the
   DisplayPort output, sound over HDMI and the headphone jack, Netflix and Prime Video, Cinemosk and discs, and HDR
   output (above).
+- **Installing to the 5B's eMMC was tried after the release (2026-12-26):** once, with `flash-emmc.sh` from this image
+  on a microSD card; the maintainer reported that the script's read-back check passed and that the board is up from
+  the eMMC with the card out. The image has no `zstd`: run `sudo apt install zstd` first (EMMC-INSTALL.md).
 - **YouTube in mpv needs Deno**, which is not in the image: Pro Updates offers it, ticked, the first time its window
   opens.
 - As in the 5 Plus's 9.0: what the mpv script costs (VID-6); Cinemosk's *Open a film* plays a copied DVD folder
